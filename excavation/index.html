@@ -12,247 +12,684 @@ breadcrumbs:
 ---
 <script type="application/ld+json">
 {
-"@context": "https://schema.org",
-"@type": "SoftwareApplication",
-"name": "TradeConvert Excavation Calculator",
-"applicationCategory": "BusinessApplication",
-"operatingSystem": "Web Browser",
-"url": "https://tradeconvert.pro/excavation/",
-"description": "Professional earthwork excavation volume and soil swell hauling estimator.",
-"offers": {
-  "@type": "Offer",
-  "price": "0",
-  "priceCurrency": "USD"
-}
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TradeConvert Excavation & Backfill Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://tradeconvert.pro/excavation/",
+  "description": "Excavation calculator: bank cubic yards, loose cubic yards with soil swell, compacted backfill volume, dump truck loads, haul weight, and the backfill balance for any dig.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": "Bank cubic yards from length width and depth, loose cubic yards with soil swell factor, compacted backfill volume, dump truck loads by truck size, haul weight by soil density, backfill import balance, soil swell reference table"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between bank cubic yards and loose cubic yards?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Bank cubic yards (BCY) is the volume of soil in its natural, undisturbed state in the ground — the size of the hole you dig. Loose cubic yards (LCY) is the same soil after excavation: digging breaks it up and adds air, so it swells and takes up more room. A 40 by 20 by 5 ft dig is 148.1 bank yards but 185.2 loose yards in common earth at 25% swell. Dump trucks are loaded and billed in loose yards, so always size the haul on LCY, never BCY." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many dump truck loads do I need for a 40 by 20 by 5 ft dig?",
+      "acceptedAnswer": { "@type": "Answer", "text": "19 loads in a 10 cubic yard tandem dump truck, in common earth. The hole is 40 × 20 × 5 ft = 4,000 cubic feet, or 148.1 bank cubic yards. At 25% swell that becomes 185.2 loose cubic yards, and 185.2 divided by 10 is 18.5 — round up to 19 loads. A 16 cubic yard tri-axle would cut it to 12 loads; a 6 cubic yard single-axle would need 31." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a cubic yard of dirt weigh?",
+      "acceptedAnswer": { "@type": "Answer", "text": "About 1.4 US tons per bank cubic yard for common earth (2,800 lb per yard in place), so the 148.1 yard dig on this page weighs about 207 tons. Dry sand and gravel run about 1.5 tons per yard (3,000 lb), heavy clay about 1.6 tons (3,200 lb), and blasted rock about 2.2 tons (4,400 lb). Loose dirt weighs less per yard than bank dirt because the same weight is spread over more volume — common earth is about 2,550 lb loose per yard." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does dirt swell when you dig it?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Digging breaks the soil structure apart and introduces air voids, so the same dirt takes up more space. How much it swells depends on the material: dry sand and gravel only 10–15%, common earth and topsoil 20–25%, heavy clay 25–40%, and blasted rock 30–50%. The published tables disagree — Caterpillar and the FHWA give different figures for the same soil — so treat any single number as a mid-range estimate and check the geotech report for your site." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to bring in fill to backfill the hole?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Usually yes, if you compact the backfill. Your excavated soil compacts to less than the hole it came from: a 40 by 20 by 5 ft dig gives 148.1 bank yards, which compacts to 125.9 yards at 15% compaction — 22.2 yards short of refilling the hole. You would need to import about 32.7 loose yards of fill to make up the difference. If you do not compact the backfill, the loose soil settles on its own and the hole fills, but the surface will sink over time." }
+    },
+    {
+      "@type": "Question",
+      "name": "What size dump truck should I order for excavation?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A single-axle dump truck carries 5–6 cubic yards, a standard tandem 10–12 (up to 14), and a tri-axle or semi 15–18. For most residential digs a 10 cubic yard tandem is the default. Order by loose yards, not bank yards, and remember dense material can hit the truck's weight limit before the box is full — blasted rock at 2.2 tons per yard fills a weight-limited truck fast." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tradeconvert.pro/" },
+    { "@type": "ListItem", "position": 2, "name": "Excavation & Backfill Calculator", "item": "https://tradeconvert.pro/excavation/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://tradeconvert.pro/excavation/",
+  "url": "https://tradeconvert.pro/excavation/",
+  "name": "Excavation Spoil & Backfill Calculator | TradeConvert",
+  "description": "Calculate bank cubic yards versus loose yards using swell factor coefficients. Estimate dump truck haul cycles and backfill compaction requirements.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-06"
+}
+</script>
+
+<div class="tce-page" data-theme="ember">
+<style>
+/* ---- TradeConvert excavation — page-scoped styles (all under .tce-page) ---- */
+.tce-page{box-sizing:border-box;max-width:1080px;margin:0 auto;padding:clamp(16px,4vw,40px);border-radius:20px;background:var(--tce-bg);color:var(--tce-text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.tce-page *{box-sizing:border-box}
+.tce-page[data-theme="ember"]{--tce-bg:#232323;--tce-bg2:#2B2724;--tce-card:#2E2A26;--tce-text:#EDE3CE;--tce-muted:#C9BFA6;--tce-border:#4A4238;--tce-accent:#C75B2A;--tce-accent-ink:#FFFFFF;--tce-accent-soft:rgba(199,91,42,.16);--tce-focus:#F5EFE0;--tce-chip-bg:#191613}
+.tce-page[data-theme="cream"]{--tce-bg:#F6F1E7;--tce-bg2:#EFE7D6;--tce-card:#FFFDF7;--tce-text:#141414;--tce-muted:#5C5546;--tce-border:#D8CDB2;--tce-accent:#C75B2A;--tce-accent-ink:#FFFFFF;--tce-accent-soft:rgba(199,91,42,.12);--tce-focus:#141414;--tce-chip-bg:#141414}
+.tce-page[data-theme="navy"]{--tce-bg:#FFFFFF;--tce-bg2:#F2F5F9;--tce-card:#FFFFFF;--tce-text:#0F2A4A;--tce-muted:#4A6076;--tce-border:#CBD8E4;--tce-accent:#FF2E7E;--tce-accent-ink:#FFFFFF;--tce-accent-soft:rgba(255,46,126,.10);--tce-focus:#0F2A4A;--tce-chip-bg:#0F2A4A}
+.tce-page[data-theme="blue"]{--tce-bg:#232323;--tce-bg2:#262B33;--tce-card:#2A2F38;--tce-text:#EDE3CE;--tce-muted:#C9BFA6;--tce-border:#3E4756;--tce-accent:#2563EB;--tce-accent-ink:#FFFFFF;--tce-accent-soft:rgba(37,99,235,.20);--tce-focus:#F5EFE0;--tce-chip-bg:#191613}
+.tce-page a{color:var(--tce-accent)}
+.tce-page :focus-visible{outline:3px solid var(--tce-focus);outline-offset:2px;border-radius:4px}
+.tce-page h1.tce-h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.15;margin:.35rem 0 .6rem;letter-spacing:-.01em}
+.tce-page h2{font-size:1.35rem;line-height:1.3;margin:2.4rem 0 .6rem;display:flex;align-items:center;gap:.55rem}
+.tce-page h2::before{content:"";width:11px;height:11px;background:var(--tce-accent);border-radius:50%;flex:none}
+.tce-page p{margin:.5rem 0 1rem}
+.tce-page .tce-eyebrow{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tce-accent)}
+.tce-page .tce-lede{font-size:1.08rem;color:var(--tce-muted);max-width:62ch;margin-bottom:1.2rem}
+/* theme switcher */
+.tce-page .tce-themes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 1.6rem}
+.tce-page .tce-themes-label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tce-muted);margin-right:4px}
+.tce-page .tce-theme-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--tce-border);border-radius:999px;background:transparent;color:var(--tce-text);font:inherit;font-size:.9rem;cursor:pointer}
+.tce-page .tce-theme-btn[aria-pressed="true"]{border-color:var(--tce-accent);background:var(--tce-accent-soft)}
+.tce-page .tce-swatch{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid var(--tce-border)}
+/* quick-answer strip + three-state bar */
+.tce-page .tce-strip{background:var(--tce-card);border:1px solid var(--tce-border);border-left:6px solid var(--tce-accent);border-radius:16px;padding:clamp(18px,3vw,28px);margin:0 0 1.6rem}
+.tce-page .tce-strip-kicker{margin:0 0 .3rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tce-accent)}
+.tce-page .tce-strip-big{font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:1.3;margin:0 0 .6rem}
+.tce-page .tce-strip-sub{margin:0 0 1.1rem;color:var(--tce-muted);font-size:.98rem}
+.tce-page .tce-states{display:grid;gap:8px}
+.tce-page .tce-state{display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:12px}
+.tce-page .tce-state-label{font-size:.86rem;font-weight:700;white-space:nowrap}
+.tce-page .tce-state-label small{display:block;font-weight:400;color:var(--tce-muted);font-size:.78rem}
+.tce-page .tce-state-track{height:20px;background:var(--tce-bg2);border:1px solid var(--tce-border);border-radius:999px;overflow:hidden}
+.tce-page .tce-state-fill{display:block;height:100%;border-radius:999px;transition:width .35s ease}
+.tce-page .tce-state-fill.bank{background:var(--tce-muted)}
+.tce-page .tce-state-fill.loose{background:var(--tce-accent)}
+.tce-page .tce-state-fill.compact{background:repeating-linear-gradient(-45deg,var(--tce-accent) 0 6px,transparent 6px 12px);border-right:2px solid var(--tce-accent)}
+.tce-page .tce-state-val{font-size:.92rem;font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* tool card */
+.tce-page .tce-tool{background:var(--tce-card);border:1px solid var(--tce-border);border-radius:16px;padding:clamp(18px,3vw,28px);margin:0 0 1.6rem}
+.tce-page .tce-tool-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:1.1rem}
+.tce-page .tce-tool-title{font-size:1.2rem;font-weight:800}
+.tce-page .tce-tool-sub{color:var(--tce-muted);font-size:.92rem}
+.tce-page .tce-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.tce-page .tce-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.tce-page .tce-field label{display:block;font-size:.86rem;font-weight:700;margin-bottom:6px}
+.tce-page .tce-field input,.tce-page .tce-field select{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--tce-border);border-radius:10px;background:var(--tce-bg);color:var(--tce-text);font:inherit;font-size:1rem}
+.tce-page .tce-field .tce-hint{font-size:.8rem;color:var(--tce-muted);margin:5px 0 0}
+.tce-page .tce-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.tce-page .tce-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--tce-accent);background:var(--tce-accent);color:var(--tce-accent-ink);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.tce-page .tce-btn.ghost{background:transparent;color:var(--tce-text);border-color:var(--tce-border)}
+.tce-page .tce-empty{display:none;background:var(--tce-bg2);border:1px dashed var(--tce-border);border-radius:12px;padding:16px;margin-top:14px;color:var(--tce-muted)}
+.tce-page .tce-empty[hidden]{display:none}
+.tce-page .tce-empty.show{display:block}
+/* haul ticket result panel */
+.tce-page .tce-ticket{background:var(--tce-bg2);border:1px solid var(--tce-border);border-radius:14px;padding:clamp(16px,3vw,24px);margin-top:18px}
+.tce-page .tce-ticket-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;border-bottom:2px dashed var(--tce-border);padding-bottom:10px;margin-bottom:12px}
+.tce-page .tce-ticket-title{font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--tce-accent)}
+.tce-page .tce-ticket-job{font-size:.86rem;color:var(--tce-muted)}
+.tce-page .tce-loads{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin:0 0 4px}
+.tce-page .tce-loads-num{font-size:clamp(2.6rem,8vw,3.6rem);line-height:1;font-weight:800;color:var(--tce-accent);font-variant-numeric:tabular-nums}
+.tce-page .tce-loads-cap{font-size:1.05rem;font-weight:700}
+.tce-page .tce-ticket-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:12px}
+.tce-page .tce-ticket-rows>*{min-width:0}
+.tce-page .tce-ticket-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:9px 0;border-bottom:1px dashed var(--tce-border);font-size:.96rem}
+.tce-page .tce-ticket-row span:first-child{color:var(--tce-muted)}
+.tce-page .tce-ticket-row span:last-child{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.tce-page .tce-ticket-row.hl span:last-child{color:var(--tce-accent)}
+.tce-page .tce-trucks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tce-page .tce-truck-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--tce-border);border-radius:999px;background:var(--tce-card);font-size:.88rem;font-weight:700;white-space:nowrap}
+.tce-page .tce-truck-chip.sel{border-color:var(--tce-accent);background:var(--tce-accent-soft)}
+.tce-page .tce-ticket-note{margin:12px 0 0;font-size:.88rem;color:var(--tce-muted)}
+/* waterfall: how it was worked out */
+.tce-page .tce-fall{display:flex;align-items:flex-end;gap:clamp(10px,3vw,28px);margin:1.2rem 0 .4rem;min-height:230px}
+.tce-page .tce-fall-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.tce-page .tce-fall-val{font-weight:800;font-size:clamp(1rem,2.6vw,1.3rem);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tce-page .tce-fall-bar{width:100%;max-width:150px;border-radius:10px 10px 0 0;transition:height .35s ease}
+.tce-page .tce-fall-bar.bank{background:var(--tce-muted)}
+.tce-page .tce-fall-bar.loose{background:var(--tce-accent)}
+.tce-page .tce-fall-bar.compact{background:repeating-linear-gradient(-45deg,var(--tce-accent) 0 6px,var(--tce-accent-soft) 6px 12px);border:1px solid var(--tce-accent);border-bottom:0}
+.tce-page .tce-fall-cap{font-size:.86rem;font-weight:700;text-align:center}
+.tce-page .tce-fall-cap small{display:block;font-weight:400;color:var(--tce-muted);font-size:.78rem}
+.tce-page .tce-fall-arrow{align-self:center;font-size:1.4rem;color:var(--tce-accent);font-weight:800;padding-bottom:52px}
+.tce-page .tce-steps{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:10px}
+.tce-page .tce-steps li{background:var(--tce-card);border:1px solid var(--tce-border);border-radius:12px;padding:12px 16px}
+.tce-page .tce-steps li strong{display:block;font-size:1rem}
+.tce-page .tce-steps li .tce-step-note{color:var(--tce-muted);font-size:.9rem;margin:2px 0 0}
+/* trust strip */
+.tce-page .tce-trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin:1.4rem 0 0;padding:12px 0;border-top:1px solid var(--tce-border);border-bottom:1px solid var(--tce-border);font-size:.9rem;color:var(--tce-muted)}
+.tce-page .tce-trust b{color:var(--tce-text)}
+/* tables */
+.tce-page .tce-table-wrap{overflow-x:auto;margin:0 0 1rem}
+.tce-page table.tce-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tce-page table.tce-table caption{caption-side:top;text-align:left;font-size:.86rem;color:var(--tce-muted);padding:0 0 8px}
+.tce-page table.tce-table th,.tce-page table.tce-table td{padding:10px 12px;border-bottom:1px solid var(--tce-border);text-align:left;vertical-align:top}
+.tce-page table.tce-table th{background:var(--tce-bg2);font-size:.85rem;letter-spacing:.02em}
+.tce-page table.tce-table td.mono,.tce-page .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tce-page table.tce-table tr.tce-row-hl td{background:var(--tce-accent-soft)}
+.tce-page .tce-table-note{font-size:.86rem;color:var(--tce-muted);margin:.2rem 0 1.4rem}
+/* honesty + worked example + guide */
+.tce-page .tce-callout{background:var(--tce-accent-soft);border:1px solid var(--tce-border);border-left:6px solid var(--tce-accent);border-radius:12px;padding:16px 20px;margin:1rem 0}
+.tce-page .tce-callout p{margin:.4rem 0}
+.tce-page .tce-worked{background:var(--tce-card);border:1px solid var(--tce-border);border-radius:14px;padding:clamp(16px,3vw,24px);margin:1rem 0}
+.tce-page .tce-worked ol{margin:.4rem 0 .2rem;padding-left:1.3rem}
+.tce-page .tce-worked li{margin:.45rem 0}
+.tce-page .tce-guide{counter-reset:tce-step;list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:10px}
+.tce-page .tce-guide li{counter-increment:tce-step;background:var(--tce-card);border:1px solid var(--tce-border);border-radius:12px;padding:12px 16px 12px 52px;position:relative}
+.tce-page .tce-guide li::before{content:counter(tce-step);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--tce-accent);color:var(--tce-accent-ink);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+/* FAQ */
+.tce-page .tce-faq details{background:var(--tce-card);border:1px solid var(--tce-border);border-radius:12px;padding:14px 18px;margin:0 0 10px}
+.tce-page .tce-faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tce-page .tce-faq summary::-webkit-details-marker{display:none}
+.tce-page .tce-faq p{margin:.6rem 0 .2rem;color:var(--tce-muted)}
+/* sticky phone bar */
+.tce-page .tce-sticky{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--tce-chip-bg);color:var(--tce-text);border:1px solid var(--tce-border);border-radius:999px;padding:10px 16px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:.92rem}
+.tce-page .tce-sticky b{color:var(--tce-accent);white-space:nowrap}
+.tce-page .tce-sticky .tce-sticky-tag{color:var(--tce-muted);white-space:nowrap}
+/* responsive */
+@media (max-width:768px){
+  .tce-page .tce-grid{grid-template-columns:1fr}
+  .tce-page .tce-grid3{grid-template-columns:1fr}
+  .tce-page .tce-ticket-rows{grid-template-columns:1fr}
+  .tce-page .tce-sticky{display:flex}
+  .tce-page .tce-fall{min-height:190px}
+  .tce-page .tce-fall-arrow{padding-bottom:44px}
+}
+@media (max-width:640px){
+  .tce-page .tce-state{grid-template-columns:110px 1fr 84px;gap:8px}
+  .tce-page table.tce-table,.tce-page table.tce-table tbody,.tce-page table.tce-table tr,.tce-page table.tce-table td{display:block;width:100%}
+  .tce-page table.tce-table caption{display:block;width:100%}
+  .tce-page table.tce-table thead{display:none}
+  .tce-page table.tce-table tr{border:1px solid var(--tce-border);border-radius:10px;margin-bottom:10px;overflow:hidden}
+  .tce-page table.tce-table td{border-bottom:1px solid var(--tce-border);padding:8px 12px}
+  .tce-page table.tce-table td:last-child{border-bottom:0}
+  .tce-page table.tce-table td::before{content:attr(data-label);display:block;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tce-muted);margin-bottom:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tce-page *{transition:none!important;animation:none!important}
+}
+</style>
+
+<p class="tce-eyebrow">TradeConvert · Building · Excavation</p>
+<h1 class="tce-h1">Excavation &amp; Backfill Calculator — Dirt Volume &amp; Hauling Estimator</h1>
+<p class="tce-lede">Calculate trench, hole, or foundation excavation volume in cubic yards. Adjusts for bank soil density, spoil swell expansion, and backfill compaction requirements.</p>
+
+<div class="tce-themes" role="group" aria-label="Colour theme">
+  <span class="tce-themes-label">Theme</span>
+  <button type="button" class="tce-theme-btn" data-tce-theme="ember" aria-pressed="true"><span class="tce-swatch" style="background:#232323"></span>Charcoal &amp; Orange</button>
+  <button type="button" class="tce-theme-btn" data-tce-theme="cream" aria-pressed="false"><span class="tce-swatch" style="background:#F6F1E7"></span>Cream &amp; Orange</button>
+  <button type="button" class="tce-theme-btn" data-tce-theme="navy" aria-pressed="false"><span class="tce-swatch" style="background:#FFFFFF"></span>White &amp; Pink</button>
+  <button type="button" class="tce-theme-btn" data-tce-theme="blue" aria-pressed="false"><span class="tce-swatch" style="background:#2563EB"></span>Charcoal &amp; Blue</button>
+</div>
+
+<div class="tce-strip" aria-label="Quick answer">
+  <p class="tce-strip-kicker">Quick answer</p>
+  <p class="tce-strip-big" id="tce-qa-big">A 40 × 20 × 5 ft dig in common earth is <strong>148.1 bank yards</strong> — <strong>185.2 loose yards</strong> to haul, <strong>19 tandem loads</strong>.</p>
+  <p class="tce-strip-sub">One cubic yard is 27 cubic feet. Loose volume is bank volume × (1 + swell). Truck loads always round up — a half-full truck still counts as a trip.</p>
+  <div class="tce-states" aria-label="The three states of your dirt">
+    <div class="tce-state">
+      <span class="tce-state-label">Bank <small>in the ground</small></span>
+      <span class="tce-state-track"><span class="tce-state-fill bank" id="tce-bar-bank" style="width:80%"></span></span>
+      <span class="tce-state-val" id="tce-bar-bank-val">148.1 BCY</span>
+    </div>
+    <div class="tce-state">
+      <span class="tce-state-label">Loose <small>in the truck</small></span>
+      <span class="tce-state-track"><span class="tce-state-fill loose" id="tce-bar-loose" style="width:100%"></span></span>
+      <span class="tce-state-val" id="tce-bar-loose-val">185.2 LCY</span>
+    </div>
+    <div class="tce-state">
+      <span class="tce-state-label">Compacted <small>backfilled</small></span>
+      <span class="tce-state-track"><span class="tce-state-fill compact" id="tce-bar-compact" style="width:68%"></span></span>
+      <span class="tce-state-val" id="tce-bar-compact-val">125.9 CCY</span>
+    </div>
+  </div>
+</div>
+
+<div class="tce-tool">
+  <div class="tce-tool-head">
+    <span class="tce-tool-title">Excavation Volume Calculator</span>
+    <span class="tce-tool-sub">Bank vs. Loose vs. Compacted</span>
+  </div>
+  <div class="tce-grid">
+    <div class="tce-field">
+      <label for="tce-l">Excavation Length (ft)</label>
+      <input id="tce-l" type="number" min="0" step="any" value="40" inputmode="decimal" aria-label="Excavation length in feet">
+    </div>
+    <div class="tce-field">
+      <label for="tce-w">Excavation Width (ft)</label>
+      <input id="tce-w" type="number" min="0" step="any" value="20" inputmode="decimal" aria-label="Excavation width in feet">
+    </div>
+  </div>
+  <div class="tce-grid">
+    <div class="tce-field">
+      <label for="tce-d">Excavation Depth (ft)</label>
+      <input id="tce-d" type="number" min="0" step="any" value="5" inputmode="decimal" aria-label="Excavation depth in feet">
+    </div>
+    <div class="tce-field">
+      <label for="tce-soil">Soil / Material Class</label>
+      <select id="tce-soil" aria-label="Soil or material class">
+        <option value="12" data-density="3000">Dry Sand (12% Swell)</option>
+        <option value="12" data-density="3000">Sand &amp; Gravel (12% Swell)</option>
+        <option value="25" data-density="2800" selected>Common Earth / Topsoil (25% Swell)</option>
+        <option value="30" data-density="3200">Heavy Clay (30% Swell)</option>
+        <option value="40" data-density="4400">Hard Rock / Blasted (40% Swell)</option>
+      </select>
+      <p class="tce-hint">Swell values are mid-range published figures (Caterpillar / FHWA / Army TM 3-34.62) — see the table below.</p>
+    </div>
+  </div>
+  <div class="tce-grid">
+    <div class="tce-field">
+      <label for="tce-compact">Compaction Factor (%)</label>
+      <input id="tce-compact" type="number" min="0" max="60" step="any" value="15" inputmode="decimal" aria-label="Compaction factor in percent">
+      <p class="tce-hint">How much the soil shrinks when compacted back into the hole.</p>
+    </div>
+    <div class="tce-field">
+      <label for="tce-truck">Truck Capacity (yd³)</label>
+      <input id="tce-truck" type="number" min="1" step="any" value="10" inputmode="decimal" aria-label="Dump truck capacity in cubic yards">
+      <p class="tce-hint">Tandem dump trucks typically hold 10–14 yd³.</p>
+    </div>
+  </div>
+  <div class="tce-actions">
+    <button type="button" class="tce-btn" id="tce-copy">Copy result</button>
+    <button type="button" class="tce-btn ghost" id="tce-reset">Reset to example</button>
+  </div>
+  <div class="tce-empty" id="tce-empty" hidden>Enter a length, width and depth greater than zero to see your excavation volumes.</div>
+
+  <div class="tce-ticket" id="tce-ticket" aria-live="polite">
+    <div class="tce-ticket-head">
+      <span class="tce-ticket-title">Haul ticket</span>
+      <span class="tce-ticket-job" id="tce-ticket-job">40 × 20 × 5 ft · Common Earth / Topsoil</span>
+    </div>
+    <p class="tce-loads"><span class="tce-loads-num" id="tce-loads">19</span><span class="tce-loads-cap" id="tce-loads-cap">loads at 10 yd³ per truck</span></p>
+    <div class="tce-ticket-rows">
+      <div class="tce-ticket-row"><span>Bank volume (in the ground)</span><span id="tce-stat-bank">148.1 BCY · 4,000 ft³</span></div>
+      <div class="tce-ticket-row hl"><span>Loose volume (in the truck)</span><span id="tce-stat-loose">185.2 LCY · 5,000 ft³</span></div>
+      <div class="tce-ticket-row"><span>Compacted backfill</span><span id="tce-stat-compact">125.9 CCY · 3,400 ft³</span></div>
+      <div class="tce-ticket-row"><span>Haul weight</span><span id="tce-stat-weight">≈ 207.4 tons</span></div>
+      <div class="tce-ticket-row"><span>Swell added</span><span id="tce-swell-line">+37.0 yd³ (+25%)</span></div>
+      <div class="tce-ticket-row hl"><span>Backfill balance</span><span id="tce-backfill-line">−22.2 yd³ short · import 32.7 LCY</span></div>
+    </div>
+    <div class="tce-trucks" id="tce-trucks" aria-label="Loads by truck size"></div>
+    <p class="tce-ticket-note" id="tce-verdict">A 16 yd³ tri-axle would cut this job to 12 loads. Dense material can hit a truck's weight limit before the box is full — check the weight line.</p>
+  </div>
+</div>
+
+<h2>How it was worked out</h2>
+<p>Soil has three volumes, and this page tracks all three. The same dirt is 148.1 yards in the ground, 185.2 yards in the truck, and 125.9 yards once compacted back in — three numbers for one hole.</p>
+<div class="tce-fall" aria-label="Volume waterfall">
+  <div class="tce-fall-col">
+    <span class="tce-fall-val" id="tce-fall-bank-val">148.1 BCY</span>
+    <span class="tce-fall-bar bank" id="tce-fall-bank" style="height:144px"></span>
+    <span class="tce-fall-cap">1 · Dig<small>bank volume</small></span>
+  </div>
+  <span class="tce-fall-arrow" aria-hidden="true">→</span>
+  <div class="tce-fall-col">
+    <span class="tce-fall-val" id="tce-fall-loose-val">185.2 LCY</span>
+    <span class="tce-fall-bar loose" id="tce-fall-loose" style="height:180px"></span>
+    <span class="tce-fall-cap">2 · Swell<small>+25% air voids</small></span>
+  </div>
+  <span class="tce-fall-arrow" aria-hidden="true">→</span>
+  <div class="tce-fall-col">
+    <span class="tce-fall-val" id="tce-fall-compact-val">125.9 CCY</span>
+    <span class="tce-fall-bar compact" id="tce-fall-compact" style="height:122px"></span>
+    <span class="tce-fall-cap">3 · Compact<small>−15% shrinkage</small></span>
+  </div>
+</div>
+<ul class="tce-steps">
+  <li><strong id="tce-st-1">Bank: 40 × 20 × 5 ft = 4,000 ft³ = 148.1 BCY</strong><p class="tce-step-note">Length × width × depth, divided by 27 — one cubic yard is 27 cubic feet (NIST Handbook 44).</p></li>
+  <li><strong id="tce-st-2">Loose: 148.1 × 1.25 = 185.2 LCY</strong><p class="tce-step-note">Bank × (1 + swell). Common earth swells 20–25% (Caterpillar / FHWA / Army TM 3-34.62); this job uses 25%.</p></li>
+  <li><strong id="tce-st-3">Compacted: 148.1 × 0.85 = 125.9 CCY · 19 loads</strong><p class="tce-step-note">Bank × (1 − compaction). Loads = ceil(185.2 ÷ 10) = 19. Weight = 148.1 × 2,800 lb ÷ 2,000 = 207.4 tons.</p></li>
+</ul>
+
+<div class="tce-trust"><span><b>Free to use</b></span><span><b>No sign-up</b></span><span>Swell factors: <b>Caterpillar / FHWA / Army TM 3-34.62</b></span><span><b>Reviewed Dec 2026</b></span></div>
+
+<h2>Loads by truck size</h2>
+<p>Same loose volume, different trucks. The highlighted row is your selected truck.</p>
+<div class="tce-table-wrap">
+<table class="tce-table">
+<caption id="tce-sens-cap">Loads for 185.2 loose cubic yards — 40 × 20 × 5 ft, common earth, 25% swell.</caption>
+<thead><tr><th>Truck</th><th>Capacity</th><th>Loads</th><th>Trips saved vs single-axle</th></tr></thead>
+<tbody id="tce-sens-body"></tbody>
+</table>
+</div>
+
+<h2>Soil swell, shrink &amp; density by material</h2>
+<div class="tce-table-wrap">
+<table class="tce-table">
+<caption>Typical field ranges. Checked Dec 2026 — sources: Caterpillar load-factor table, FHWA Exhibit 5.1 A, Army TM 3-34.62 Table 1-1, Centex field guide.</caption>
+<thead><tr><th>Material</th><th>Swell</th><th>Shrink when compacted</th><th>Bank density</th><th>This calculator uses</th></tr></thead>
+<tbody>
+<tr><td data-label="Material" style="font-weight:600;">Dry sand</td><td data-label="Swell" class="mono">10–12%</td><td data-label="Shrink when compacted" class="mono">10–12%</td><td data-label="Bank density" class="mono">3,000 lb/yd³</td><td data-label="This calculator uses" class="mono">12%</td></tr>
+<tr><td data-label="Material" style="font-weight:600;">Sand &amp; gravel</td><td data-label="Swell" class="mono">10–15%</td><td data-label="Shrink when compacted" class="mono">10–15%</td><td data-label="Bank density" class="mono">3,000 lb/yd³</td><td data-label="This calculator uses" class="mono">12%</td></tr>
+<tr><td data-label="Material" style="font-weight:600;">Common earth / topsoil</td><td data-label="Swell" class="mono">20–25%</td><td data-label="Shrink when compacted" class="mono">15–20%</td><td data-label="Bank density" class="mono">2,800 lb/yd³</td><td data-label="This calculator uses" class="mono">25%</td></tr>
+<tr><td data-label="Material" style="font-weight:600;">Heavy clay</td><td data-label="Swell" class="mono">25–40%</td><td data-label="Shrink when compacted" class="mono">20–25%</td><td data-label="Bank density" class="mono">3,200 lb/yd³</td><td data-label="This calculator uses" class="mono">30%</td></tr>
+<tr><td data-label="Material" style="font-weight:600;">Hard rock / blasted</td><td data-label="Swell" class="mono">30–50%</td><td data-label="Shrink when compacted" class="mono">0% (rock doesn't shrink)</td><td data-label="Bank density" class="mono">4,400 lb/yd³</td><td data-label="This calculator uses" class="mono">40%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tce-table-note">Caterpillar and the FHWA disagree on clay — Caterpillar gives 22% for natural-bed clay, the FHWA 50% dry and 67% damp. The 25–40% range above spans both; pick the high end when the clay is dry.</p>
+
+<h2>Common excavation sizes</h2>
+<div class="tce-table-wrap">
+<table class="tce-table">
+<caption>Bank and loose yards at 25% swell (common earth), loads at 10 yd³ per truck. Checked Dec 2026.</caption>
+<thead><tr><th>Excavation</th><th>Cubic feet</th><th>Bank (BCY)</th><th>Loose @ 25% (LCY)</th><th>10 yd³ loads</th></tr></thead>
+<tbody>
+<tr><td data-label="Excavation" style="font-weight:600;">8 × 4 × 4 ft</td><td data-label="Cubic feet" class="mono">128 ft³</td><td data-label="Bank (BCY)" class="mono">4.7</td><td data-label="Loose @ 25% (LCY)" class="mono">5.9</td><td data-label="10 yd³ loads" class="mono">1</td></tr>
+<tr><td data-label="Excavation" style="font-weight:600;">10 × 10 × 2 ft</td><td data-label="Cubic feet" class="mono">200 ft³</td><td data-label="Bank (BCY)" class="mono">7.4</td><td data-label="Loose @ 25% (LCY)" class="mono">9.3</td><td data-label="10 yd³ loads" class="mono">1</td></tr>
+<tr><td data-label="Excavation" style="font-weight:600;">20 × 15 × 4 ft</td><td data-label="Cubic feet" class="mono">1,200 ft³</td><td data-label="Bank (BCY)" class="mono">44.4</td><td data-label="Loose @ 25% (LCY)" class="mono">55.6</td><td data-label="10 yd³ loads" class="mono">6</td></tr>
+<tr><td data-label="Excavation" style="font-weight:600;">30 × 20 × 6 ft</td><td data-label="Cubic feet" class="mono">3,600 ft³</td><td data-label="Bank (BCY)" class="mono">133.3</td><td data-label="Loose @ 25% (LCY)" class="mono">166.7</td><td data-label="10 yd³ loads" class="mono">17</td></tr>
+<tr><td data-label="Excavation" style="font-weight:600;">40 × 30 × 4 ft</td><td data-label="Cubic feet" class="mono">4,800 ft³</td><td data-label="Bank (BCY)" class="mono">177.8</td><td data-label="Loose @ 25% (LCY)" class="mono">222.2</td><td data-label="10 yd³ loads" class="mono">23</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Truck capacities</h2>
+<div class="tce-table-wrap">
+<table class="tce-table">
+<caption>Typical heaped box capacities. Checked Dec 2026 — sources: TradeConvert sidebar, Centex field guide, SmartCrew.</caption>
+<thead><tr><th>Truck</th><th>Capacity</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td data-label="Truck" style="font-weight:600;">Single-axle dump</td><td data-label="Capacity" class="mono">5–6 yd³</td><td data-label="Best for">Tight sites, small digs, residential streets</td></tr>
+<tr><td data-label="Truck" style="font-weight:600;">Standard tandem</td><td data-label="Capacity" class="mono">10–12 yd³</td><td data-label="Best for">The default for most excavation work</td></tr>
+<tr><td data-label="Truck" style="font-weight:600;">Large tandem</td><td data-label="Capacity" class="mono">14 yd³</td><td data-label="Best for">Bigger residential and light commercial digs</td></tr>
+<tr><td data-label="Truck" style="font-weight:600;">Tri-axle / semi</td><td data-label="Capacity" class="mono">15–18 yd³</td><td data-label="Best for">Large commercial jobs with good site access</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>When the estimate runs short</h2>
+<div class="tce-callout">
+<p><strong>Swell varies with moisture.</strong> The same clay can swell 22% (Caterpillar) or 50–67% (FHWA, dry vs damp) — the published tables disagree by up to 2×. If the material is dry and chunky, use the high end of the range.</p>
+<p><strong>Rock doesn't compact.</strong> Blasted rock holds its voids, so the compaction factor does nothing for it — and at 4,400 lb per yard it can hit a truck's weight limit before the box is full.</p>
+<p><strong>Irregular ground and over-dig.</strong> Real holes are never perfect rectangles: sloped sides, over-excavation at the edges and spillage add 5–10% on top of the swell figure.</p>
+<p><strong>The old 15% earth figure understated hauling.</strong> This page previously used 15% swell for common earth; the published range is 20–25%. At 15% the canonical dig showed 18 loads — at the corrected 25% it is 19.</p>
+</div>
+
+<h2>Worked example: the 40 × 20 × 5 ft dig</h2>
+<div class="tce-worked">
+<ol>
+<li><strong>Bank volume.</strong> 40 × 20 × 5 = 4,000 ft³. Divide by 27 → <strong>148.1 BCY</strong>.</li>
+<li><strong>Loose volume.</strong> Common earth swells 25%: 148.1 × 1.25 = <strong>185.2 LCY</strong> (5,000 ft³).</li>
+<li><strong>Compacted backfill.</strong> At 15% compaction: 148.1 × 0.85 = <strong>125.9 CCY</strong> (3,400 ft³).</li>
+<li><strong>Truck loads.</strong> 185.2 ÷ 10 = 18.5 → round up to <strong>19 loads</strong> in a 10 yd³ tandem.</li>
+<li><strong>Weight and backfill.</strong> 148.1 × 2,800 lb ÷ 2,000 = <strong>207.4 tons</strong>. The hole needs 148.1 yards of compacted fill but your soil only compacts to 125.9 — you are <strong>22.2 yards short</strong> and need about <strong>32.7 loose yards</strong> of import fill.</li>
+</ol>
+</div>
+
+<h2>How to estimate an excavation in 4 steps</h2>
+<ol class="tce-guide">
+<li><strong>Measure the hole.</strong> Length, width and depth in feet — measure the depth at several spots and average them, because the bottom is never level.</li>
+<li><strong>Pick the soil class.</strong> Sand and gravel swell least (10–15%), earth and topsoil 20–25%, clay 25–40%, blasted rock 30–50%. When in doubt, take the higher number.</li>
+<li><strong>Size the haul on loose yards.</strong> Multiply bank by (1 + swell), then divide by the truck size and round up. Never bid truckloads on bank yards.</li>
+<li><strong>Check the backfill balance.</strong> Compacted soil is less than the hole — work out the shortfall before you order, or you will be a truck short on the last day.</li>
+</ol>
+
+<h2>Understanding soil swell and dirt removal logistics</h2>
+<p>A reliable <strong>dirt removal calculator</strong> must account for soil swell. Experienced site superintendents know that dirt occupies entirely different physical space depending on its compaction state: bank soil in the ground, loose soil in the truck, and compacted soil back in the hole are three different numbers for the same dig.</p>
+<p><strong>What is LCY meaning in construction?</strong> LCY stands for <strong>Loose Cubic Yards</strong>. When earth is excavated from its compacted, natural state (Bank Cubic Yards or BCY), it expands as air is introduced. This expansion is called "swell." You must calculate the LCY to know exactly how much volume of dirt you are hauling away — dump trucks are sized by LCY, not BCY. If you bid a hauling job using the BCY from your blueprint without adjusting for swell, you will underestimate the number of dump trucks required and lose money on the excavation.</p>
+<div class="tce-callout">
+<p><strong>Key volume equations:</strong><br>
+<span class="mono">Bank Volume (BCY) = (Length × Width × Depth) ÷ 27</span><br>
+<span class="mono">Loose Volume (LCY) = Bank Volume × (1 + (Swell% ÷ 100))</span><br>
+<span class="mono">Compacted Volume (CCY) = Bank Volume × (1 − (Compaction% ÷ 100))</span><br>
+<span class="mono">Dump Truck Loads = Ceil( Loose Volume (LCY) ÷ Truck Capacity )</span><br>
+<span class="mono">Haul Weight (tons) = Bank Volume (BCY) × Bank Density (lb/yd³) ÷ 2,000</span></p>
+</div>
+
+<h2>Frequently asked questions</h2>
+<div class="tce-faq">
+<details><summary>What is the difference between bank cubic yards and loose cubic yards?</summary><p>Bank cubic yards (BCY) is the volume of soil in its natural, undisturbed state in the ground — the size of the hole you dig. Loose cubic yards (LCY) is the same soil after excavation: digging breaks it up and adds air, so it swells and takes up more room. A 40 by 20 by 5 ft dig is 148.1 bank yards but 185.2 loose yards in common earth at 25% swell. Dump trucks are loaded and billed in loose yards, so always size the haul on LCY, never BCY.</p></details>
+<details><summary>How many dump truck loads do I need for a 40 by 20 by 5 ft dig?</summary><p>19 loads in a 10 cubic yard tandem dump truck, in common earth. The hole is 40 × 20 × 5 ft = 4,000 cubic feet, or 148.1 bank cubic yards. At 25% swell that becomes 185.2 loose cubic yards, and 185.2 divided by 10 is 18.5 — round up to 19 loads. A 16 cubic yard tri-axle would cut it to 12 loads; a 6 cubic yard single-axle would need 31.</p></details>
+<details><summary>How much does a cubic yard of dirt weigh?</summary><p>About 1.4 US tons per bank cubic yard for common earth (2,800 lb per yard in place), so the 148.1 yard dig on this page weighs about 207 tons. Dry sand and gravel run about 1.5 tons per yard (3,000 lb), heavy clay about 1.6 tons (3,200 lb), and blasted rock about 2.2 tons (4,400 lb). Loose dirt weighs less per yard than bank dirt because the same weight is spread over more volume — common earth is about 2,550 lb loose per yard.</p></details>
+<details><summary>Why does dirt swell when you dig it?</summary><p>Digging breaks the soil structure apart and introduces air voids, so the same dirt takes up more space. How much it swells depends on the material: dry sand and gravel only 10–15%, common earth and topsoil 20–25%, heavy clay 25–40%, and blasted rock 30–50%. The published tables disagree — Caterpillar and the FHWA give different figures for the same soil — so treat any single number as a mid-range estimate and check the geotech report for your site.</p></details>
+<details><summary>Do I need to bring in fill to backfill the hole?</summary><p>Usually yes, if you compact the backfill. Your excavated soil compacts to less than the hole it came from: a 40 by 20 by 5 ft dig gives 148.1 bank yards, which compacts to 125.9 yards at 15% compaction — 22.2 yards short of refilling the hole. You would need to import about 32.7 loose yards of fill to make up the difference. If you do not compact the backfill, the loose soil settles on its own and the hole fills, but the surface will sink over time.</p></details>
+<details><summary>What size dump truck should I order for excavation?</summary><p>A single-axle dump truck carries 5–6 cubic yards, a standard tandem 10–12 (up to 14), and a tri-axle or semi 15–18. For most residential digs a 10 cubic yard tandem is the default. Order by loose yards, not bank yards, and remember dense material can hit the truck's weight limit before the box is full — blasted rock at 2.2 tons per yard fills a weight-limited truck fast.</p></details>
+</div>
+
+<div class="tce-sticky" aria-hidden="true"><span><b id="tce-sticky-text">19 loads · 185.2 LCY</b></span><span class="tce-sticky-tag">Excavation</span></div>
+</div>
+
 <script>
-  function calcEx() {
-    const length = parseFloat(document.getElementById('ex-l').value) || 0;
-    const width = parseFloat(document.getElementById('ex-w').value) || 0;
-    const depth = parseFloat(document.getElementById('ex-d').value) || 0;
-    const swell = parseFloat(document.getElementById('ex-soil').value) || 15;
-    const compaction = parseFloat(document.getElementById('ex-compact').value) || 15;
-    const truckCap = parseFloat(document.getElementById('ex-truck').value) || 10;
+(function () {
+  'use strict';
+  var TRUCKS = [6, 10, 12, 14, 16, 18];
+  var CANON = { l: 40, w: 20, d: 5, swell: 25, comp: 15, truck: 10, density: 2800 };
 
-    if (length <= 0 || width <= 0 || depth <= 0) return;
+  function r1(x) { return Math.round(x * 10) / 10; }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function fmtInt(x) { return Math.round(x).toLocaleString('en-US'); }
 
-    // 1. Calculate bank volume in cubic feet and cubic yards
-    const bankCF = length * width * depth;
-    const bankCY = bankCF / 27;
-
-    // 2. Loose volume with swell factor
-    const looseCF = bankCF * (1 + (swell / 100));
-    const looseCY = bankCY * (1 + (swell / 100));
-
-    // 3. Compacted volume under backfill compression
-    const compactCF = bankCF * (1 - (compaction / 100));
-
-    // 4. Dump truck loads (rounded up)
-    const loadsNeeded = Math.ceil(looseCY / truckCap);
-
-    // 5. Outputs writing
-    document.getElementById('out-ex-bank-cf').textContent = bankCF.toLocaleString() + " ft³";
-    document.getElementById('out-ex-bank-cy').textContent = bankCY.toFixed(1) + " BCY";
-    document.getElementById('out-ex-loose-cf').textContent = Math.round(looseCF).toLocaleString() + " ft³";
-    document.getElementById('out-ex-loose-cy').textContent = looseCY.toFixed(1) + " LCY";
-    document.getElementById('out-ex-compact-cf').textContent = Math.round(compactCF).toLocaleString() + " ft³";
-    document.getElementById('out-ex-loads').textContent = loadsNeeded + " Load" + (loadsNeeded !== 1 ? "s" : "");
-
-    const swellDiff = looseCY - bankCY;
-    document.getElementById('out-ex-advice').textContent = `Loose spoil swells by ${swellDiff.toFixed(1)} yd³ from bank excavation.`;
+  function tceCalc(o) {
+    var l = +o.l || 0, w = +o.w || 0, d = +o.d || 0;
+    var swell = (+o.swell || 0), comp = (+o.comp || 0), truck = (+o.truck || 0);
+    var density = (+o.density || 0);
+    if (swell < 0) swell = 0; if (swell > 100) swell = 100;
+    if (comp < 0) comp = 0; if (comp > 60) comp = 60;
+    if (l <= 0 || w <= 0 || d <= 0 || truck <= 0) {
+      return { empty: true, bankCF: 0, bankCY: 0, looseCF: 0, looseCY: 0, compactCF: 0, compactCY: 0, loads: 0, diff: 0, weight: 0, short: 0, impLoose: 0, barBank: 0, barCompact: 0 };
+    }
+    var bankCF = l * w * d;
+    var bankCY = bankCF / 27;
+    var looseCF = bankCF * (1 + swell / 100);
+    var looseCY = bankCY * (1 + swell / 100);
+    var compactCF = bankCF * (1 - comp / 100);
+    var compactCY = bankCY * (1 - comp / 100);
+    var loads = Math.ceil(looseCY / truck);
+    var diff = looseCY - bankCY;
+    var weight = bankCY * density / 2000;
+    var short = bankCY - compactCY;
+    var impLoose = short > 0 ? short / (1 - comp / 100) * (1 + swell / 100) : 0;
+    return {
+      empty: false,
+      bankCF: Math.round(bankCF), bankCY: r1(bankCY),
+      looseCF: Math.round(looseCF), looseCY: r1(looseCY),
+      compactCF: Math.round(compactCF), compactCY: r1(compactCY),
+      loads: loads, diff: r1(diff), weight: r1(weight),
+      short: r1(short), impLoose: r1(impLoose),
+      barBank: r1(bankCY / looseCY * 100), barCompact: r1(compactCY / looseCY * 100)
+    };
   }
 
-  window.addEventListener('DOMContentLoaded', calcEx);
+  function tceSensitivity(o) {
+    var base = tceCalc({ l: o.l, w: o.w, d: o.d, swell: o.swell, comp: o.comp, truck: 10, density: 2800 });
+    var out = [];
+    if (base.empty) return out;
+    var looseCY = (o.l * o.w * o.d / 27) * (1 + (+o.swell || 0) / 100);
+    var first = Math.ceil(looseCY / TRUCKS[0]);
+    TRUCKS.forEach(function (t) {
+      var loads = Math.ceil(looseCY / t);
+      out.push({ truck: t, loads: loads, saved: first - loads });
+    });
+    return out;
+  }
+
+  function tceCommonSizes() {
+    var rows = [[8, 4, 4], [10, 10, 2], [20, 15, 4], [30, 20, 6], [40, 30, 4]];
+    return rows.map(function (r) {
+      var c = tceCalc({ l: r[0], w: r[1], d: r[2], swell: 25, comp: 15, truck: 10, density: 2800 });
+      return { l: r[0], w: r[1], d: r[2], cf: c.bankCF, bcy: c.bankCY, lcy: c.looseCY, loads: c.loads };
+    });
+  }
+
+  function tceSoilTable() {
+    return [
+      { name: 'Dry sand', swell: '10–12%', shrink: '10–12%', density: 3000, select: 12 },
+      { name: 'Sand & gravel', swell: '10–15%', shrink: '10–15%', density: 3000, select: 12 },
+      { name: 'Common earth / topsoil', swell: '20–25%', shrink: '15–20%', density: 2800, select: 25 },
+      { name: 'Heavy clay', swell: '25–40%', shrink: '20–25%', density: 3200, select: 30 },
+      { name: 'Hard rock / blasted', swell: '30–50%', shrink: '0% (rock doesn\u2019t shrink)', density: 4400, select: 40 }
+    ];
+  }
+
+  window.__tce = {
+    tceCalc: tceCalc, tceSensitivity: tceSensitivity,
+    tceCommonSizes: tceCommonSizes, tceSoilTable: tceSoilTable,
+    tceRound1: r1, tceRound2: r2, TRUCKS: TRUCKS, CANON: CANON
+  };
+
+  /* ---- DOM wiring (skipped when the page is not present, e.g. math tests) ---- */
+  var page = document.querySelector('.tce-page');
+  if (!page || !document.getElementById('tce-l')) return;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    l: $('tce-l'), w: $('tce-w'), d: $('tce-d'), soil: $('tce-soil'),
+    comp: $('tce-compact'), truck: $('tce-truck'),
+    qa: $('tce-qa-big'), ticketJob: $('tce-ticket-job'),
+    loads: $('tce-loads'), loadsCap: $('tce-loads-cap'),
+    bank: $('tce-stat-bank'), loose: $('tce-stat-loose'), compact: $('tce-stat-compact'),
+    weight: $('tce-stat-weight'), swellLine: $('tce-swell-line'), backfill: $('tce-backfill-line'),
+    verdict: $('tce-verdict'), trucks: $('tce-trucks'),
+    barBank: $('tce-bar-bank'), barLoose: $('tce-bar-loose'), barCompact: $('tce-bar-compact'),
+    barBankVal: $('tce-bar-bank-val'), barLooseVal: $('tce-bar-loose-val'), barCompactVal: $('tce-bar-compact-val'),
+    fallBank: $('tce-fall-bank'), fallLoose: $('tce-fall-loose'), fallCompact: $('tce-fall-compact'),
+    fallBankVal: $('tce-fall-bank-val'), fallLooseVal: $('tce-fall-loose-val'), fallCompactVal: $('tce-fall-compact-val'),
+    st1: $('tce-st-1'), st2: $('tce-st-2'), st3: $('tce-st-3'),
+    sensCap: $('tce-sens-cap'), sensBody: $('tce-sens-body'),
+    empty: $('tce-empty'), ticket: $('tce-ticket'),
+    copy: $('tce-copy'), reset: $('tce-reset'), sticky: $('tce-sticky-text')
+  };
+
+  function readInputs() {
+    var opt = els.soil.options[els.soil.selectedIndex];
+    return {
+      l: parseFloat(els.l.value), w: parseFloat(els.w.value), d: parseFloat(els.d.value),
+      swell: parseFloat(els.soil.value) || 15,
+      comp: parseFloat(els.comp.value),
+      truck: parseFloat(els.truck.value),
+      density: parseInt(opt.getAttribute('data-density') || '2800', 10),
+      soilName: opt.textContent.replace(/\s*\(\d+% Swell\)\s*$/, '')
+    };
+  }
+
+  function render() {
+    var inp = readInputs();
+    var r = tceCalc({ l: inp.l, w: inp.w, d: inp.d, swell: inp.swell, comp: inp.comp, truck: inp.truck, density: inp.density });
+    if (r.empty) {
+      els.empty.hidden = false; els.empty.classList.add('show');
+      els.ticket.style.display = 'none';
+      els.sticky.textContent = 'Enter dimensions to calculate';
+      return;
+    }
+    els.empty.hidden = true; els.empty.classList.remove('show');
+    els.ticket.style.display = '';
+    var comp = isNaN(inp.comp) ? 15 : inp.comp;
+    var truck = isNaN(inp.truck) ? 10 : inp.truck;
+
+    els.qa.innerHTML = 'A ' + inp.l + ' × ' + inp.w + ' × ' + inp.d + ' ft dig in ' + inp.soilName.toLowerCase() + ' is <strong>' + r.bankCY.toFixed(1) + ' bank yards</strong> — <strong>' + r.looseCY.toFixed(1) + ' loose yards</strong> to haul, <strong>' + r.loads + ' tandem loads</strong>.';
+    els.ticketJob.textContent = inp.l + ' × ' + inp.w + ' × ' + inp.d + ' ft · ' + inp.soilName;
+    els.loads.textContent = r.loads;
+    els.loadsCap.textContent = 'loads at ' + truck + ' yd³ per truck';
+    els.bank.textContent = r.bankCY.toFixed(1) + ' BCY · ' + fmtInt(r.bankCF) + ' ft³';
+    els.loose.textContent = r.looseCY.toFixed(1) + ' LCY · ' + fmtInt(r.looseCF) + ' ft³';
+    els.compact.textContent = r.compactCY.toFixed(1) + ' CCY · ' + fmtInt(r.compactCF) + ' ft³';
+    els.weight.textContent = '≈ ' + r.weight.toFixed(1) + ' tons';
+    els.swellLine.textContent = '+' + r.diff.toFixed(1) + ' yd³ (+' + inp.swell + '%)';
+    els.backfill.textContent = r.short > 0
+      ? '−' + r.short.toFixed(1) + ' yd³ short · import ' + r.impLoose.toFixed(1) + ' LCY'
+      : 'Balanced — your soil refills the hole exactly';
+    els.sticky.textContent = r.loads + ' loads · ' + r.looseCY.toFixed(1) + ' LCY';
+
+    els.barBank.style.width = r.barBank + '%';
+    els.barLoose.style.width = '100%';
+    els.barCompact.style.width = r.barCompact + '%';
+    els.barBankVal.textContent = r.bankCY.toFixed(1) + ' BCY';
+    els.barLooseVal.textContent = r.looseCY.toFixed(1) + ' LCY';
+    els.barCompactVal.textContent = r.compactCY.toFixed(1) + ' CCY';
+
+    els.fallBank.style.height = (r.barBank * 1.8) + 'px';
+    els.fallLoose.style.height = '180px';
+    els.fallCompact.style.height = (r.barCompact * 1.8) + 'px';
+    els.fallBankVal.textContent = r.bankCY.toFixed(1) + ' BCY';
+    els.fallLooseVal.textContent = r.looseCY.toFixed(1) + ' LCY';
+    els.fallCompactVal.textContent = r.compactCY.toFixed(1) + ' CCY';
+
+    els.st1.textContent = 'Bank: ' + inp.l + ' × ' + inp.w + ' × ' + inp.d + ' ft = ' + fmtInt(r.bankCF) + ' ft³ = ' + r.bankCY.toFixed(1) + ' BCY';
+    els.st2.textContent = 'Loose: ' + r.bankCY.toFixed(1) + ' × 1.' + (inp.swell < 10 ? '0' + inp.swell : inp.swell) + ' = ' + r.looseCY.toFixed(1) + ' LCY';
+    els.st3.textContent = 'Compacted: ' + r.bankCY.toFixed(1) + ' × ' + (1 - comp / 100).toFixed(2) + ' = ' + r.compactCY.toFixed(1) + ' CCY · ' + r.loads + ' loads';
+
+    var sens = tceSensitivity({ l: inp.l, w: inp.w, d: inp.d, swell: inp.swell, comp: comp });
+    els.sensCap.textContent = 'Loads for ' + r.looseCY.toFixed(1) + ' loose cubic yards — ' + inp.l + ' × ' + inp.w + ' × ' + inp.d + ' ft, ' + inp.soilName.toLowerCase() + ', ' + inp.swell + '% swell.';
+    els.sensBody.innerHTML = sens.map(function (s) {
+      var hl = s.truck === truck ? ' class="tce-row-hl"' : '';
+      var label = s.truck === 6 ? 'Single-axle' : s.truck === 10 || s.truck === 12 ? 'Tandem' : s.truck === 14 ? 'Large tandem' : 'Tri-axle / semi';
+      return '<tr' + hl + '><td data-label="Truck">' + label + '</td><td data-label="Capacity" class="mono">' + s.truck + ' yd³</td><td data-label="Loads" class="mono">' + s.loads + '</td><td data-label="Trips saved vs single-axle" class="mono">' + s.saved + '</td></tr>';
+    }).join('');
+    els.trucks.innerHTML = sens.map(function (s) {
+      var sel = s.truck === truck ? ' sel' : '';
+      return '<span class="tce-truck-chip' + sel + '">' + s.truck + ' yd³ · ' + s.loads + ' loads</span>';
+    }).join('');
+
+    var bigger = null;
+    TRUCKS.forEach(function (t) {
+      if (t > truck) {
+        var l2 = Math.ceil((r.looseCY) / t);
+        if (!bigger && l2 < r.loads) bigger = { truck: t, loads: l2 };
+      }
+    });
+    els.verdict.textContent = bigger
+      ? 'A ' + bigger.truck + ' yd³ ' + (bigger.truck >= 16 ? 'tri-axle' : bigger.truck >= 14 ? 'large tandem' : 'tandem') + ' would cut this job to ' + bigger.loads + ' loads. Dense material can hit a truck\u2019s weight limit before the box is full — check the weight line.'
+      : 'You\u2019re already on the biggest truck — ' + r.loads + ' loads is the floor for this loose volume.';
+  }
+
+  function resetToExample() {
+    els.l.value = CANON.l; els.w.value = CANON.w; els.d.value = CANON.d;
+    els.soil.selectedIndex = 2; els.comp.value = CANON.comp; els.truck.value = CANON.truck;
+    render();
+  }
+
+  ['tce-l', 'tce-w', 'tce-d', 'tce-soil', 'tce-compact', 'tce-truck'].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+  els.reset.addEventListener('click', resetToExample);
+  els.copy.addEventListener('click', function () {
+    var inp = readInputs();
+    var r = tceCalc({ l: inp.l, w: inp.w, d: inp.d, swell: inp.swell, comp: inp.comp, truck: inp.truck, density: inp.density });
+    var text = r.empty
+      ? 'TradeConvert Excavation Calculator: enter length, width and depth to calculate bank, loose and compacted cubic yards.'
+      : inp.l + ' × ' + inp.w + ' × ' + inp.d + ' ft dig in ' + inp.soilName + ': ' + r.bankCY.toFixed(1) + ' bank yd³, ' + r.looseCY.toFixed(1) + ' loose yd³, ' + r.loads + ' loads at ' + (isNaN(inp.truck) ? 10 : inp.truck) + ' yd³, ≈ ' + r.weight.toFixed(1) + ' tons — TradeConvert Excavation Calculator';
+    var done = function (ok) {
+      els.copy.textContent = ok ? 'Copied' : 'Copy failed — select the text manually';
+      setTimeout(function () { els.copy.textContent = 'Copy result'; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else { done(false); }
+  });
+
+  /* theme switcher */
+  var themeBtns = page.querySelectorAll('[data-tce-theme]');
+  function applyTheme(name, save) {
+    page.setAttribute('data-theme', name);
+    themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tce-theme') === name)); });
+    if (save) { try { localStorage.setItem('tce-theme', name); } catch (e) { /* private mode */ } }
+  }
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyTheme(b.getAttribute('data-tce-theme'), true); });
+  });
+  try {
+    var saved = localStorage.getItem('tce-theme');
+    if (saved && ['ember', 'cream', 'navy', 'blue'].indexOf(saved) !== -1) applyTheme(saved, false);
+  } catch (e) { /* private mode */ }
+
+  render();
+})();
 </script>
-
-<main class="site-wrapper">
-    <div class="page-hero">
-      <h1>Excavation &amp; Backfill Calculator — Dirt Volume &amp; Hauling Estimator</h1>
-      <p class="hero-desc">Calculate trench, hole, or foundation excavation volume in cubic yards. Adjusts for bank soil density, spoil swell expansion, and backfill compaction requirements.</p>
-    </div>
-
-    <div class="answer-capsule">
-      <p>Soil in its natural undisturbed state is measured in <strong>Bank Cubic Yards (BCY)</strong>. Once excavated, dirt expands to a larger volume measured in <strong>Loose Cubic Yards (LCY)</strong> due to added air (spoil swell). A standard dump truck holds exactly <strong>10 cubic yards</strong>.</p>
-    </div>
-
-    <div class="content-grid">
-      <main>
-        <div class="tool-card">
-          <div class="tool-card-header">
-            <div class="tool-card-title">Excavation Volume Calculator</div>
-            <div class="tool-card-sub">Bank vs. Loose Density Sizing</div>
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px">
-            <div class="input-group">
-              <label class="input-label" for="ex-l">Excavation Length (ft)</label>
-              <input data-agent-input="ex-l" aria-label="Input field for Excavation Length (ft)" class="input-field" id="ex-l" type="number" value="40" oninput="calcEx()">
-            </div>
-            <div class="input-group">
-              <label class="input-label" for="ex-w">Excavation Width (ft)</label>
-              <input data-agent-input="ex-w" aria-label="Input field for Excavation Width (ft)" class="input-field" id="ex-w" type="number" value="20" oninput="calcEx()">
-            </div>
-          </div>
-          
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px">
-            <div class="input-group">
-              <label class="input-label" for="ex-d">Excavation Depth (ft)</label>
-              <input data-agent-input="ex-d" aria-label="Input field for Excavation Depth (ft)" class="input-field" id="ex-d" type="number" value="5" oninput="calcEx()">
-            </div>
-            <div class="input-group">
-              <label class="input-label" for="ex-soil">Soil/Material Class</label>
-              <select class="input-field" id="ex-soil" onchange="calcEx()">
-                <option value="15" selected="">Standard Earth / Clay (15% Swell)</option>
-                <option value="25">Sand &amp; Gravel (25% Swell)</option>
-                <option value="35">Hard Rock / Caliche (35% Swell)</option>
-                <option value="10">Dry Sand (10% Swell)</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px; margin-bottom:20px">
-            <div class="input-group">
-              <label class="input-label" for="ex-compact">Compaction Factor (%)</label>
-              <input data-agent-input="ex-compact" aria-label="Input field for Compaction Factor (%)" class="input-field" id="ex-compact" type="number" value="15" oninput="calcEx()">
-            </div>
-            <div class="input-group">
-              <label class="input-label" for="ex-truck">Truck Capacity (yd³)</label>
-              <input data-agent-input="ex-truck" aria-label="Input field for Truck Capacity (yd³)" class="input-field" id="ex-truck" type="number" value="10" oninput="calcEx()">
-            </div>
-            <div class="input-group">
-              <label class="input-label" style="opacity:0.5;">Target standard</label>
-              <input class="input-field" style="background:var(--paper3); color:var(--ink3)" disabled="" value="Bank / Spoil Logistics">
-            </div>
-          </div>
-          
-          <div class="section-head">Earthwork Material Output</div>
-          <div class="chart-grid">
-            <div class="chart-cell header">Volume Class</div>
-            <div class="chart-cell header">Cubic Feet (ft³)</div>
-            <div class="chart-cell header">Cubic Yards (yd³)</div>
-            <div class="chart-cell header">Required Material / Loads</div>
-            
-            <div class="chart-cell"><span class="cv-from">Bank Volume (Undisturbed)</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-ex-bank-cf">4,000 ft³</span></div>
-            <div class="chart-cell"><span class="cv-from">Bank Cubic Yards (BCY)</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-ex-bank-cy">148.1 BCY</span></div>
-            
-            <div class="chart-cell"><span class="cv-from">Loose Spoil Volume (+Swell)</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-ex-loose-cf">4,600 ft³</span></div>
-            <div class="chart-cell"><span class="cv-from">Loose Cubic Yards (LCY)</span></div>
-            <div class="chart-cell"><span class="cv-to" style="font-weight:700; color:var(--accent);" id="out-ex-loose-cy">170.4 LCY</span></div>
-
-            <div class="chart-cell"><span class="cv-from">Compacted Backfill (-Compaction)</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-ex-compact-cf">3,400 ft³</span></div>
-            <div class="chart-cell"><span class="cv-from">Dump Truck Loads Needed</span></div>
-            <div class="chart-cell"><span class="cv-to" style="font-weight:700; color:#15803d;" id="out-ex-loads">18 Loads</span></div>
-          </div>
-
-          <div style="margin-top:20px; padding:12px; background:var(--paper3); border-radius:4px; font-size:12px; display:flex; justify-content:space-between; border:1px solid var(--rule);">
-            <span><strong>Soil Swell advisory:</strong> <span id="out-ex-advice">Loose dirt swells by 22.2 yd³ from bank excavation.</span></span>
-            <span style="font-weight:700; color:#15803d;">✔ EARTHWORK STABLE</span>
-          </div>
-        </div>
-
-        <h2>Understanding Soil Swell and Dirt Removal Logistics</h2>
-        <p>A reliable <strong>dirt removal calculator</strong> must account for soil swell. Experienced site superintendents know that dirt occupies entirely different physical space depending on its compaction state:</p>
-        <ul>
-          <li><strong>What is LCY meaning in construction?</strong> LCY stands for <strong>Loose Cubic Yards</strong>. When earth is excavated from its compacted, natural state (Bank Cubic Yards or BCY), it expands as air is introduced. This expansion is called "swell." You must calculate the LCY to know exactly how much volume of dirt you are hauling away.</li>
-          <li><strong>Hauling Based on LCY:</strong> Dump trucks are sized by LCY, not BCY. If you bid a hauling job using the BCY from your blueprint without using a <strong>spoil calculator</strong> or adjusting for the 15-30% swell factor, you will underestimate the number of dump trucks required and lose money on the excavation.</li>
-        </ul>
-        <div class="formula-box">
-          <strong>Key Volume Equations:</strong><br>
-          <span class="mono">Bank Volume (BCY) = (Length × Width × Depth) ÷ 27</span><br>
-          <span class="mono">Loose Volume (LCY) = Bank Volume × (1 + (Swell% ÷ 100))</span><br>
-          <span class="mono">Compacted Volume (CCY) = Bank Volume × (1 - (Compaction% ÷ 100))</span><br>
-          <span class="mono">Dump Truck Loads = Ceil( Loose Volume (LCY) ÷ Truck Capacity )</span>
-        </div>
-
-        <h2>Standard Soil Density &amp; Swell Chart</h2>
-        <div class="ref-table-wrap">
-          <table class="ref-table">
-            <thead>
-              <tr>
-                <th>Soil Classification</th>
-                <th>Swell Factor %</th>
-                <th>Compaction Shrink %</th>
-                <th>Common Application</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style="font-weight:600;">Clean Sand / Gravel</td>
-                <td class="mono">10% - 15%</td>
-                <td class="mono">10% - 15%</td>
-                <td>Backfilling slabs, foundation drainage.</td>
-              </tr>
-              <tr>
-                <td style="font-weight:600;">Common Earth / Topsoil</td>
-                <td class="mono">15% - 20%</td>
-                <td class="mono">15% - 20%</td>
-                <td>Standard residential lawn &amp; general site prep.</td>
-              </tr>
-              <tr>
-                <td style="font-weight:600;">Heavy Clay</td>
-                <td class="mono">20% - 25%</td>
-                <td class="mono">20% - 25%</td>
-                <td>Ponds, structural sub-bases. High expansion danger.</td>
-              </tr>
-              <tr>
-                <td style="font-weight:600;">Hard Rock / Blast Spoil</td>
-                <td class="mono">30% - 40%</td>
-                <td class="mono">0% (Varies)</td>
-                <td>Rock fill layers, retaining walls. Very high swell.</td>
-              </tr>
-            </tbody>
-            <caption>Soil weight expansion ratios verified under construction standards.</caption>
-          </table>
-        </div>
-
-        <div class="prose" style="margin-top: 32px;">
-          <h2>Understanding Soil Swell and Excavation Volume</h2>
-          <p>Excavation is rarely as simple as multiplying the length, width, and depth of a hole. When undisturbed earth (Bank Volume) is excavated, it introduces air voids and expands. This expansion is known as "soil swell," and calculating it accurately is critical for determining how many dump trucks are required to haul the spoil away.</p>
-          
-          <h3>Bank Volume vs. Loose Volume</h3>
-          <p>There are two primary measurements in earthwork:</p>
-          <ul>
-            <li><strong>Bank Cubic Yards (BCY):</strong> The volume of the soil in its natural, undisturbed state before excavation. This is the volume of the actual hole in the ground.</li>
-            <li><strong>Loose Cubic Yards (LCY):</strong> The volume of the soil after it has been excavated and loaded into a truck. This number is always larger than the BCY due to swell.</li>
-          </ul>
-
-          <h3>Common Soil Swell Factors</h3>
-          <p>Different materials expand at vastly different rates when disturbed. Sand and gravel have low swell factors (typically 10% to 15%) because their granular nature limits air voids. Topsoil and common earth typically swell by 20% to 25%. Hard clays and blasted rock, however, can swell by up to 40% to 50% because the irregular chunks create massive voids when piled.</p>
-
-          <h3>Hauling Logistics and Truck Sizing</h3>
-          <p>A standard tandem-axle dump truck generally holds between 10 and 14 Loose Cubic Yards (LCY). When estimating excavation costs, failing to account for a 30% clay swell factor means you will underestimate the required number of trucks by nearly a third, destroying the profit margin on the dirt removal phase of the project.</p>
-        </div>
-      </main>
-
-      <aside class="sidebar">
-        <div class="sidebar-card gold-top">
-          <div class="sidebar-title">Code Reference</div>
-          <div class="prose" style="font-size:12px">
-            <p>Need exact earthwork swell factors, haul-off calculations, bank vs loose yards, or truck capacities? Read our brand new comprehensive research guide: <a href="/blog/excavation-volume-spoil-hauling-guide-2026/">Excavation Material Calculator: Dirt Volume, Spoil &amp; Truck Loads 2026</a>.</p>
-          </div>
-        </div>
-        <div class="sidebar-card gold-top" style="margin-top:16px">
-          <div class="sidebar-title">Hauling Metrics</div>
-          <div class="prose" style="font-size:12px">
-            <p><strong>Truck capacities:</strong>
-              </p><ul>
-                <li><strong>Single Axle:</strong> 5 - 6 Cubic Yards</li>
-                <li><strong>Standard Tandem:</strong> 10 - 12 Cubic Yards</li>
-                <li><strong>Tri-Axle / Semi:</strong> 15 - 18 Cubic Yards</li>
-              </ul>
-            <p></p>
-          </div>
-        </div>
-        <div class="trade-tip">
-          <strong>Field Note</strong>
-          Never bid excavation hauling costs based on Bank Volume! Always compute Loose Volume (LCY) to bid truck rentals, or you will run out of dump truck budget halfway through the dig!
-        </div>
-      </aside>
-    </div>
-  </main>
-
-  

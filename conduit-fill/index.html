@@ -12,235 +12,700 @@ breadcrumbs:
 ---
 <script type="application/ld+json">
 {
-"@context": "https://schema.org",
-"@type": "SoftwareApplication",
-"name": "TradeConvert Conduit Fill Calculator",
-"applicationCategory": "BusinessApplication",
-"operatingSystem": "Web Browser",
-"url": "https://tradeconvert.pro/conduit-fill/",
-"description": "Professional NEC-compliant electrical conduit wire capacity estimator.",
-"offers": {
-  "@type": "Offer",
-  "price": "0",
-  "priceCurrency": "USD"
-}
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TradeConvert Conduit Fill Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://tradeconvert.pro/conduit-fill/",
+  "description": "NEC Chapter 9 conduit fill calculator: maximum conductor fill for EMT conduit, with live pass/fail verdicts, size-up recommendations and NEC reference tables.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": "NEC Chapter 9 Table 1 fill limits, Table 4 conduit areas, Table 5 wire areas, Table C.1 capacity table, live pass/fail verdict, conduit size-up recommendation"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the maximum conduit fill percentage?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Under NEC Chapter 9, Table 1, one conductor may fill 53% of a conduit, two conductors 31%, and three or more conductors 40%. A conduit nipple 24 inches or shorter may fill 60% (Note 4)." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many 12 AWG THHN wires fit in 3/4-inch EMT?",
+      "acceptedAnswer": { "@type": "Answer", "text": "16 wires. A 3/4-inch EMT conduit has 0.533 square inches of internal area; at the 40% fill limit for three or more conductors, 0.213 square inches are usable, and each 12 AWG THHN wire takes 0.0133 square inches (0.213 / 0.0133 = 16.02, rounded down to 16)." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 60% nipple rule?",
+      "acceptedAnswer": { "@type": "Answer", "text": "NEC Chapter 9, Note 4: for a conduit section (nipple) not exceeding 24 inches in length, the fill limit rises to 60% instead of 40%." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I mix wire sizes in one conduit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add up the cross-sectional area of every conductor from NEC Chapter 9, Table 5, and check the total against the usable area (Table 4 area times the Table 1 limit). This calculator handles one wire size at a time; mixed-conductor runs need the sum done by hand." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the fill limit change for a single wire?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. A single conductor may fill 53% of the conduit, and two conductors 31%. The familiar 40% limit applies only to three or more conductors (NEC Chapter 9, Table 1)." }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if a conduit is overfilled?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Overfilled conductors overheat, insulation degrades and can fail, pulls become hard enough to tear insulation, and the installation fails inspection. Size up the conduit or split the run." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tradeconvert.pro/" },
+    { "@type": "ListItem", "position": 2, "name": "Conduit Fill Calculator", "item": "https://tradeconvert.pro/conduit-fill/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://tradeconvert.pro/conduit-fill/",
+  "url": "https://tradeconvert.pro/conduit-fill/",
+  "name": "Conduit Fill Calculator (NEC 2026) | TradeConvert",
+  "description": "Calculate maximum conductor fill capacity inside electrical conduit according to NEC Chapter 9 limits.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-05"
+}
+</script>
+
+<div class="tc2-page" data-theme="ember">
+<style>
+/* ---- TradeConvert conduit-fill v3 — page-scoped styles (all under .tc2-page) ---- */
+.tc2-page{box-sizing:border-box;max-width:1080px;margin:0 auto;padding:clamp(16px,4vw,40px);border-radius:20px;background:var(--tc-bg);color:var(--tc-text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.tc2-page *{box-sizing:border-box}
+.tc2-page[data-theme="ember"]{--tc-bg:#232323;--tc-bg2:#2B2724;--tc-card:#2E2A26;--tc-text:#EDE3CE;--tc-muted:#C9BFA6;--tc-border:#4A4238;--tc-accent:#C75B2A;--tc-accent-ink:#FFFFFF;--tc-accent-soft:rgba(199,91,42,.16);--tc-pass:#4ADE80;--tc-fail:#F87171;--tc-focus:#F5EFE0;--tc-chip-bg:#191613}
+.tc2-page[data-theme="cream"]{--tc-bg:#F6F1E7;--tc-bg2:#EFE7D6;--tc-card:#FFFDF7;--tc-text:#141414;--tc-muted:#5C5546;--tc-border:#D8CDB2;--tc-accent:#C75B2A;--tc-accent-ink:#FFFFFF;--tc-accent-soft:rgba(199,91,42,.12);--tc-pass:#15803D;--tc-fail:#B91C1C;--tc-focus:#141414;--tc-chip-bg:#141414}
+.tc2-page[data-theme="navy"]{--tc-bg:#FFFFFF;--tc-bg2:#F2F5F9;--tc-card:#FFFFFF;--tc-text:#0F2A4A;--tc-muted:#4A6076;--tc-border:#CBD8E4;--tc-accent:#FF2E7E;--tc-accent-ink:#FFFFFF;--tc-accent-soft:rgba(255,46,126,.10);--tc-pass:#15803D;--tc-fail:#B91C1C;--tc-focus:#0F2A4A;--tc-chip-bg:#0F2A4A}
+.tc2-page[data-theme="blue"]{--tc-bg:#232323;--tc-bg2:#262B33;--tc-card:#2A2F38;--tc-text:#EDE3CE;--tc-muted:#C9BFA6;--tc-border:#3E4756;--tc-accent:#2563EB;--tc-accent-ink:#FFFFFF;--tc-accent-soft:rgba(37,99,235,.20);--tc-pass:#4ADE80;--tc-fail:#F87171;--tc-focus:#F5EFE0;--tc-chip-bg:#191613}
+.tc2-page a{color:var(--tc-accent)}
+.tc2-page :focus-visible{outline:3px solid var(--tc-focus);outline-offset:2px;border-radius:4px}
+.tc2-page h1.tc2-h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.15;margin:.35rem 0 .6rem;letter-spacing:-.01em}
+.tc2-page h2{font-size:1.35rem;line-height:1.3;margin:2.4rem 0 .6rem;display:flex;align-items:center;gap:.55rem}
+.tc2-page h2::before{content:"";width:11px;height:11px;background:var(--tc-accent);border-radius:3px;flex:none}
+.tc2-page p{margin:.5rem 0 1rem}
+.tc2-page .tc2-eyebrow{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tc-accent)}
+.tc2-page .tc2-lede{font-size:1.08rem;color:var(--tc-muted);max-width:62ch;margin-bottom:1.2rem}
+/* theme switcher */
+.tc2-page .tc2-themes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 1.6rem}
+.tc2-page .tc2-themes-label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tc-muted);margin-right:4px}
+.tc2-page .tc2-theme-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--tc-border);border-radius:999px;background:transparent;color:var(--tc-text);font:inherit;font-size:.9rem;cursor:pointer}
+.tc2-page .tc2-theme-btn[aria-pressed="true"]{border-color:var(--tc-accent);background:var(--tc-accent-soft)}
+.tc2-page .tc2-swatch{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid var(--tc-border)}
+/* quick answer */
+.tc2-page .tc2-answer{display:grid;grid-template-columns:1fr 170px;gap:24px;align-items:center;background:var(--tc-card);border:1px solid var(--tc-border);border-left:6px solid var(--tc-accent);border-radius:16px;padding:clamp(18px,3vw,28px);margin:0 0 1.6rem}
+.tc2-page .tc2-answer-kicker{margin:0 0 .3rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tc-accent)}
+.tc2-page .tc2-answer-big{font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:1.3;margin:0 0 .6rem}
+.tc2-page .tc2-answer-sub{margin:0;color:var(--tc-muted);font-size:.98rem}
+.tc2-page .tc2-xsec{width:170px;height:170px;flex:none}
+.tc2-page .tc2-xsec svg{width:100%;height:100%;display:block}
+/* tool card */
+.tc2-page .tc2-tool{background:var(--tc-card);border:1px solid var(--tc-border);border-radius:16px;padding:clamp(18px,3vw,28px);margin:0 0 1rem}
+.tc2-page .tc2-tool-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:1.1rem}
+.tc2-page .tc2-tool-title{font-size:1.25rem;margin:0}
+.tc2-page .tc2-tool-title::before{display:none}
+.tc2-page .tc2-tool-sub{margin:.15rem 0 0;color:var(--tc-muted);font-size:.92rem}
+.tc2-page .tc2-tool-badge{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tc-accent-ink);background:var(--tc-accent);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.tc2-page .tc2-inputs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:1.4rem}
+.tc2-page .tc2-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tc2-page .tc2-label{font-size:.88rem;font-weight:700}
+.tc2-page .tc2-input{min-height:48px;width:100%;padding:10px 12px;border:1px solid var(--tc-border);border-radius:10px;background:var(--tc-bg);color:var(--tc-text);font:inherit;font-size:1rem}
+.tc2-page .tc2-input:disabled{opacity:.55}
+/* verdict */
+.tc2-page .tc2-verdict{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:start;border-top:1px solid var(--tc-border);padding-top:1.4rem}
+.tc2-page .tc2-gauge-wrap{position:relative;width:230px;max-width:100%;margin:0 auto}
+.tc2-page .tc2-gauge{width:100%;height:auto;display:block}
+.tc2-page .tc2-gauge-bg{fill:none;stroke:var(--tc-border);stroke-width:14;stroke-linecap:round;opacity:.55}
+.tc2-page .tc2-gauge-fill{fill:none;stroke:var(--tc-pass);stroke-width:14;stroke-linecap:round;transition:stroke-dasharray .6s ease,stroke .3s ease}
+.tc2-page .tc2-gauge-tick{stroke:var(--tc-text);stroke-width:3;stroke-linecap:round}
+.tc2-page .tc2-gauge-readout{position:absolute;left:0;right:0;bottom:6px;text-align:center}
+.tc2-page .tc2-gauge-pct{display:block;font-size:1.9rem;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.tc2-page .tc2-gauge-of{display:block;font-size:.82rem;color:var(--tc-muted)}
+.tc2-page .tc2-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;font-weight:800;font-size:.95rem;letter-spacing:.02em}
+.tc2-page .tc2-chip-pass{color:var(--tc-pass);background:color-mix(in srgb,var(--tc-pass) 14%,transparent);border:1px solid var(--tc-pass)}
+.tc2-page .tc2-chip-fail{color:var(--tc-fail);background:color-mix(in srgb,var(--tc-fail) 14%,transparent);border:1px solid var(--tc-fail)}
+.tc2-page .tc2-status{margin:.7rem 0 1rem;font-size:1.02rem}
+.tc2-page .tc2-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:0 0 1rem}
+.tc2-page .tc2-stats div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--tc-border);padding-bottom:6px}
+.tc2-page .tc2-stats dt{color:var(--tc-muted);font-size:.92rem}
+.tc2-page .tc2-stats dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.tc2-page .tc2-rec{margin:.2rem 0 1rem;padding:12px 14px;border-radius:10px;background:var(--tc-accent-soft);border:1px solid var(--tc-accent)}
+.tc2-page .tc2-actions{display:flex;gap:10px;flex-wrap:wrap}
+.tc2-page .tc2-btn{min-height:48px;padding:11px 20px;border-radius:999px;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;border:1px solid transparent}
+.tc2-page .tc2-btn-primary{background:var(--tc-accent);color:var(--tc-accent-ink)}
+.tc2-page .tc2-btn-ghost{background:transparent;color:var(--tc-text);border-color:var(--tc-border)}
+/* steps + lists */
+.tc2-page .tc2-steps{margin:.4rem 0 1rem;padding-left:0;list-style:none;counter-reset:tc2step;display:grid;gap:12px}
+.tc2-page .tc2-steps li{counter-increment:tc2step;position:relative;padding:14px 16px 14px 52px;background:var(--tc-card);border:1px solid var(--tc-border);border-radius:12px}
+.tc2-page .tc2-steps li::before{content:counter(tc2step);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--tc-accent);color:var(--tc-accent-ink);font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.tc2-page .tc2-list{margin:.4rem 0 1rem;padding-left:1.2rem;display:grid;gap:8px}
+.tc2-page .tc2-note{font-size:.92rem;color:var(--tc-muted);border-left:3px solid var(--tc-accent);padding:6px 0 6px 12px}
+.tc2-page .tc2-callout{background:var(--tc-accent-soft);border:1px solid var(--tc-accent);border-radius:12px;padding:14px 18px;margin:1rem 0}
+.tc2-page .tc2-callout p{margin:0}
+/* trust strip */
+.tc2-page .tc2-trust{display:flex;flex-wrap:wrap;gap:10px 0;margin:1.6rem 0;border-top:1px solid var(--tc-border);border-bottom:1px solid var(--tc-border);padding:12px 0}
+.tc2-page .tc2-trust span{font-size:.9rem;font-weight:700;padding:0 18px;border-right:1px solid var(--tc-border)}
+.tc2-page .tc2-trust span:first-child{padding-left:0}
+.tc2-page .tc2-trust span:last-child{border-right:0}
+/* tables */
+.tc2-page .tc2-table-wrap{overflow-x:auto;margin:.6rem 0 1.2rem;border:1px solid var(--tc-border);border-radius:12px}
+.tc2-page .tc2-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tc2-page .tc2-table caption{text-align:left;font-weight:700;padding:12px 14px;border-bottom:1px solid var(--tc-border);background:var(--tc-bg2)}
+.tc2-page .tc2-table caption small{display:block;font-weight:400;color:var(--tc-muted);font-size:.85rem;margin-top:2px}
+.tc2-page .tc2-table th,.tc2-page .tc2-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--tc-border)}
+.tc2-page .tc2-table thead th{background:var(--tc-bg2);font-size:.86rem;letter-spacing:.02em}
+.tc2-page .tc2-table tbody tr:last-child th,.tc2-page .tc2-table tbody tr:last-child td{border-bottom:0}
+.tc2-page .tc2-table .mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tc2-page .tc2-table .tc2-hl{font-weight:800;color:var(--tc-accent)}
+.tc2-page .tc2-table-note{font-size:.88rem;color:var(--tc-muted);margin:-.4rem 0 1.2rem}
+.tc2-page .tc2-areas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* faq */
+.tc2-page .tc2-faq{display:grid;gap:10px}
+.tc2-page .tc2-faq-item{background:var(--tc-card);border:1px solid var(--tc-border);border-radius:12px;overflow:hidden}
+.tc2-page .tc2-faq-item summary{min-height:48px;padding:14px 16px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tc2-page .tc2-faq-item summary::-webkit-details-marker{display:none}
+.tc2-page .tc2-faq-item summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--tc-accent);flex:none}
+.tc2-page .tc2-faq-item[open ] summary::after{content:"–"}
+.tc2-page .tc2-faq-item p{margin:0;padding:0 16px 16px;color:var(--tc-muted)}
+.tc2-page .tc2-updated{margin-top:1.6rem;font-size:.88rem;color:var(--tc-muted);border-top:1px solid var(--tc-border);padding-top:1rem}
+/* sticky phone verdict bar */
+.tc2-page .tc2-sticky{display:none}
+.tc2-page .tc2-sticky-spacer{display:none}
+@media (max-width:768px){
+  .tc2-page .tc2-inputs{grid-template-columns:1fr}
+  .tc2-page .tc2-verdict{grid-template-columns:1fr}
+  .tc2-page .tc2-answer{grid-template-columns:1fr}
+  .tc2-page .tc2-xsec{display:none}
+  .tc2-page .tc2-areas{grid-template-columns:1fr}
+  .tc2-page .tc2-sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;align-items:center;justify-content:space-between;gap:12px;background:var(--tc-chip-bg);color:var(--tc-text);border:1px solid var(--tc-border);border-radius:999px;padding:10px 18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .tc2-page .tc2-sticky .tc2-chip{min-height:36px;padding:4px 12px;font-size:.85rem}
+  .tc2-page .tc2-sticky-spacer{display:block;height:72px}
+}
+@media (max-width:640px){
+  .tc2-page .tc2-table thead{display:none}
+  .tc2-page .tc2-table caption{display:block;width:100%}
+  .tc2-page .tc2-stats{grid-template-columns:1fr}
+  .tc2-page .tc2-table,.tc2-page .tc2-table tbody,.tc2-page .tc2-table tr,.tc2-page .tc2-table td{display:block;width:100%}
+  .tc2-page .tc2-table tr{border-bottom:1px solid var(--tc-border)}
+  .tc2-page .tc2-table tr:last-child{border-bottom:0}
+  .tc2-page .tc2-table td{display:flex;justify-content:space-between;gap:12px;text-align:right;border-bottom:1px solid var(--tc-border)}
+  .tc2-page .tc2-table td:last-child{border-bottom:0}
+  .tc2-page .tc2-table td::before{content:attr(data-label);font-weight:700;text-align:left;flex:none}
+  .tc2-page .tc2-table caption{font-size:.92rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .tc2-page *{transition:none !important;animation:none !important}
+}
+</style>
+
+<header class="tc2-head">
+  <p class="tc2-eyebrow">TradeConvert · Electrical · NEC 2026</p>
+  <h1 class="tc2-h1">Conduit Fill Calculator — NEC Wire Capacity Estimator</h1>
+  <p class="tc2-lede">Calculate wire capacities and conduit sizing ratios. Ensures safe, code-compliant spacing within standard electrical raceways.</p>
+  <div class="tc2-themes" role="group" aria-label="Page theme">
+    <span class="tc2-themes-label">Theme</span>
+    <button type="button" class="tc2-theme-btn" data-tc-theme="ember" aria-pressed="true"><span class="tc2-swatch" style="background:linear-gradient(135deg,#232323 50%,#C75B2A 50%)"></span>Charcoal &amp; Orange</button>
+    <button type="button" class="tc2-theme-btn" data-tc-theme="cream" aria-pressed="false"><span class="tc2-swatch" style="background:linear-gradient(135deg,#F6F1E7 50%,#C75B2A 50%)"></span>Cream &amp; Orange</button>
+    <button type="button" class="tc2-theme-btn" data-tc-theme="navy" aria-pressed="false"><span class="tc2-swatch" style="background:linear-gradient(135deg,#FFFFFF 50%,#FF2E7E 50%)"></span>White &amp; Pink</button>
+    <button type="button" class="tc2-theme-btn" data-tc-theme="blue" aria-pressed="false"><span class="tc2-swatch" style="background:linear-gradient(135deg,#232323 50%,#2563EB 50%)"></span>Charcoal &amp; Blue</button>
+  </div>
+</header>
+
+<section class="tc2-answer" aria-label="Quick answer">
+  <div>
+    <p class="tc2-answer-kicker">The short answer</p>
+    <p class="tc2-answer-big">¾″ EMT holds <strong>16 × 12 AWG THHN</strong> at the 40% limit.</p>
+    <p class="tc2-answer-sub">Under <strong>NEC Chapter 9, Table 1</strong>: one wire may fill <strong>53%</strong> of a conduit, two wires <strong>31%</strong>, three or more wires <strong>40%</strong> — and a nipple 24″ or shorter may fill <strong>60%</strong> (Note 4). Over those limits, wires overheat and insulation fails.</p>
+  </div>
+  <div class="tc2-xsec" aria-hidden="true">
+    <svg viewBox="0 0 160 160" role="presentation">
+      <circle cx="80" cy="80" r="74" fill="none" stroke="var(--tc-accent)" stroke-width="7"/>
+      <circle cx="80" cy="80" r="66" fill="var(--tc-bg2)" stroke="var(--tc-border)" stroke-width="1"/>
+      <g fill="var(--tc-accent)">
+        <circle cx="54" cy="54" r="10"/><circle cx="80" cy="54" r="10"/><circle cx="106" cy="54" r="10"/>
+        <circle cx="54" cy="80" r="10"/><circle cx="80" cy="80" r="10"/><circle cx="106" cy="80" r="10"/>
+        <circle cx="54" cy="106" r="10"/><circle cx="80" cy="106" r="10"/><circle cx="106" cy="106" r="10"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="tc2-tool" aria-label="Conduit fill calculator">
+  <div class="tc2-tool-head">
+    <div>
+      <h2 class="tc2-tool-title">NEC Conduit Fill Calculator</h2>
+      <p class="tc2-tool-sub">THHN / THWN copper · NEC Chapter 9 · 2026</p>
+    </div>
+    <span class="tc2-tool-badge">Free · No sign-up</span>
+  </div>
+
+  <div class="tc2-inputs">
+    <div class="tc2-field">
+      <label class="tc2-label" for="cf-conduit">Conduit size &amp; type</label>
+      <select class="tc2-input" id="cf-conduit">
+        <option value="0.304">1/2″ EMT (0.304 in²)</option>
+        <option value="0.533" selected>3/4″ EMT (0.533 in²)</option>
+        <option value="0.864">1″ EMT (0.864 in²)</option>
+        <option value="1.496">1-1/4″ EMT (1.496 in²)</option>
+        <option value="2.036">1-1/2″ EMT (2.036 in²)</option>
+        <option value="3.356">2″ EMT (3.356 in²)</option>
+        <option value="5.858">2-1/2″ EMT (5.858 in²)</option>
+        <option value="8.846">3″ EMT (8.846 in²)</option>
+      </select>
+    </div>
+    <div class="tc2-field">
+      <label class="tc2-label" for="cf-wire">Wire size</label>
+      <select class="tc2-input" id="cf-wire">
+        <option value="0.0097">14 AWG THHN (0.0097 in²)</option>
+        <option value="0.0133" selected>12 AWG THHN (0.0133 in²)</option>
+        <option value="0.0211">10 AWG THHN (0.0211 in²)</option>
+        <option value="0.0366">8 AWG THHN (0.0366 in²)</option>
+        <option value="0.0507">6 AWG THHN (0.0507 in²)</option>
+        <option value="0.0824">4 AWG THHN (0.0824 in²)</option>
+        <option value="0.1158">2 AWG THHN (0.1158 in²)</option>
+        <option value="0.1855">1/0 AWG THHN (0.1855 in²)</option>
+        <option value="0.2223">2/0 AWG THHN (0.2223 in²)</option>
+        <option value="0.2679">3/0 AWG THHN (0.2679 in²)</option>
+        <option value="0.3237">4/0 AWG THHN (0.3237 in²)</option>
+      </select>
+    </div>
+    <div class="tc2-field">
+      <label class="tc2-label" for="cf-qty">Wire quantity</label>
+      <input class="tc2-input" id="cf-qty" type="number" value="9" min="1" max="9999" inputmode="numeric" aria-describedby="tc-qty-hint">
+      <span id="tc-qty-hint" class="tc2-note" style="border:0;padding:0">One wire size per run — mixed sizes need the areas added by hand (see FAQ).</span>
+    </div>
+  </div>
+
+  <div class="tc2-verdict" aria-live="polite">
+    <div class="tc2-gauge-wrap">
+      <svg class="tc2-gauge" viewBox="0 0 200 118" role="img" aria-label="Conduit fill gauge">
+        <path d="M 20 108 A 80 80 0 0 1 180 108" class="tc2-gauge-bg"/>
+        <path id="tc-gauge-arc" d="M 20 108 A 80 80 0 0 1 180 108" class="tc2-gauge-fill"/>
+        <line id="tc-gauge-tick" x1="75" y1="32" x2="73" y2="24" class="tc2-gauge-tick"/>
+      </svg>
+      <div class="tc2-gauge-readout"><span id="tc-gauge-pct" class="tc2-gauge-pct">22.5%</span><span class="tc2-gauge-of">of <span id="tc-gauge-limit">40%</span> limit</span></div>
+    </div>
+    <div class="tc2-verdict-body">
+      <span id="tc-chip" class="tc2-chip tc2-chip-pass">✔ NEC COMPLIANT</span>
+      <p id="tc-status" class="tc2-status">Passes — 9 wires leave plenty of room.</p>
+      <dl class="tc2-stats">
+        <div><dt>Conduit area</dt><dd id="tc-stat-area">0.533 in²</dd></div>
+        <div><dt>Total wire area</dt><dd id="tc-stat-wires">0.120 in²</dd></div>
+        <div><dt>Usable area (40%)</dt><dd id="tc-stat-usable">0.213 in²</dd></div>
+        <div><dt>Max wires</dt><dd id="tc-stat-max">16 wires</dd></div>
+      </dl>
+      <p id="tc-rec" class="tc2-rec" hidden></p>
+      <div class="tc2-actions">
+        <button id="tc-apply" class="tc2-btn tc2-btn-primary" type="button" hidden>Apply this size</button>
+        <button id="tc-copy" class="tc2-btn tc2-btn-ghost" type="button">Copy result</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="tc2-how">
+  <h2 id="tc2-how">How it was worked out</h2>
+  <ol class="tc2-steps">
+    <li><strong>Conduit area</strong> — <span id="tc-wo-1">¾″ EMT has a total internal area of 0.533 in² (NEC Chapter 9, Table 4).</span></li>
+    <li><strong>Usable area</strong> — <span id="tc-wo-2">3 or more wires → 40% limit (Table 1): 0.533 × 40% = 0.213 in².</span></li>
+    <li><strong>Wire area</strong> — <span id="tc-wo-3">12 AWG THHN = 0.0133 in² each (Table 5); 9 wires = 0.120 in².</span></li>
+    <li><strong>Fill</strong> — <span id="tc-wo-4">0.120 ÷ 0.533 = 22.5% — under the 40% limit, so it passes. Max wires: 16.</span></li>
+  </ol>
+  <p id="tc-wo-note" class="tc2-note" hidden></p>
+</section>
+
+<section aria-labelledby="tc2-sizeup">
+  <h2 id="tc2-sizeup">When to size up anyway</h2>
+  <p>Passing the fill test is the legal minimum, not always the smart call. Size up when:</p>
+  <ul class="tc2-list">
+    <li><strong>More wires are coming.</strong> A run that is 90% full today has no room for the circuit you will add next year.</li>
+    <li><strong>The pull is long or bendy.</strong> Four 90° bends and a 100 ft pull fight you far more at 40% fill than at 25%.</li>
+    <li><strong>Big wires jam.</strong> For 4 AWG and larger, check the jam ratio — three large conductors can wedge even under the fill limit.</li>
+    <li><strong>Heat is a factor.</strong> Bundled current-carrying conductors derate (NEC 310.15); fill and ampacity are separate checks.</li>
+    <li><strong>Your inspector says so.</strong> The local authority having jurisdiction (AHJ) has the final word.</li>
+  </ul>
+</section>
+
+<div class="tc2-trust" role="list">
+  <span role="listitem">Free to use</span>
+  <span role="listitem">No sign-up</span>
+  <span role="listitem">NEC Chapter 9, Tables 1 / 4 / 5</span>
+  <span role="listitem">Reviewed Dec 2026</span>
+</div>
+
+<section aria-labelledby="tc2-rules">
+  <h2 id="tc2-rules">Standard conduit fill rules</h2>
+  <p>The NEC regulates the maximum fill ratio of conductors to prevent overheating due to current flow and to allow cables to be safely pulled without tearing insulation:</p>
+  <div class="tc2-table-wrap">
+    <table class="tc2-table">
+      <caption>Table 2 — NEC Chapter 9, Table 1 fill limits<small>Checked Dec 2026 · Source: NEC Chapter 9, Table 1 and Note 4</small></caption>
+      <thead><tr><th>Conductors in conduit</th><th>Max fill</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Conductors in conduit">1 wire</td><td data-label="Max fill" class="mono">53%</td><td data-label="Notes">Single conductor</td></tr>
+        <tr><td data-label="Conductors in conduit">2 wires</td><td data-label="Max fill" class="mono">31%</td><td data-label="Notes">Two conductors</td></tr>
+        <tr><td data-label="Conductors in conduit">3 or more wires</td><td data-label="Max fill" class="mono">40%</td><td data-label="Notes">The usual case</td></tr>
+        <tr><td data-label="Conductors in conduit">Nipple, 24″ or shorter</td><td data-label="Max fill" class="mono">60%</td><td data-label="Notes">NEC Chapter 9, Note 4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tc2-callout"><p><strong>Code exemption — the nipple rule:</strong> for conduit sections not exceeding <strong>24 inches</strong> in total length, the fill limit rises to exactly <strong>60%</strong> under NEC Chapter 9, Note 4.</p></div>
+</section>
+
+<section aria-labelledby="tc2-capacity">
+  <h2 id="tc2-capacity">EMT conduit wire capacity chart (40% fill rule)</h2>
+  <div class="tc2-table-wrap">
+    <table class="tc2-table" id="tc-capacity-table">
+      <caption>Table 1 — Maximum THHN copper conductors in EMT at 40% fill (NEC Chapter 9, Table C.1)<small>Checked Dec 2026 · Usable area = total area × 40%, rounded to 3 decimals; max wires rounded down</small></caption>
+      <thead><tr><th>Conduit size (EMT)</th><th>Usable area (40%)</th><th>Max 14 AWG</th><th>Max 12 AWG</th><th>Max 10 AWG</th><th>Max 8 AWG</th><th>Max 6 AWG</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Conduit size (EMT)"><strong>1/2″ EMT</strong></td><td data-label="Usable area (40%)" class="mono">0.122 in²</td><td data-label="Max 14 AWG" class="mono">12 wires</td><td data-label="Max 12 AWG" class="mono">9 wires</td><td data-label="Max 10 AWG" class="mono">5 wires</td><td data-label="Max 8 AWG" class="mono">3 wires</td><td data-label="Max 6 AWG" class="mono">2 wires</td></tr>
+        <tr><td data-label="Conduit size (EMT)"><strong>3/4″ EMT</strong></td><td data-label="Usable area (40%)" class="mono">0.213 in²</td><td data-label="Max 14 AWG" class="mono">21 wires</td><td data-label="Max 12 AWG" class="mono">16 wires</td><td data-label="Max 10 AWG" class="mono">10 wires</td><td data-label="Max 8 AWG" class="mono">5 wires</td><td data-label="Max 6 AWG" class="mono">4 wires</td></tr>
+        <tr><td data-label="Conduit size (EMT)"><strong>1″ EMT</strong></td><td data-label="Usable area (40%)" class="mono">0.346 in²</td><td data-label="Max 14 AWG" class="mono">35 wires</td><td data-label="Max 12 AWG" class="mono">26 wires</td><td data-label="Max 10 AWG" class="mono">16 wires</td><td data-label="Max 8 AWG" class="mono">9 wires</td><td data-label="Max 6 AWG" class="mono">6 wires</td></tr>
+        <tr><td data-label="Conduit size (EMT)"><strong>1-1/4″ EMT</strong></td><td data-label="Usable area (40%)" class="mono">0.598 in²</td><td data-label="Max 14 AWG" class="mono">61 wires</td><td data-label="Max 12 AWG" class="mono">45 wires *</td><td data-label="Max 10 AWG" class="mono">28 wires</td><td data-label="Max 8 AWG" class="mono">16 wires</td><td data-label="Max 6 AWG" class="mono">11 wires</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tc2-table-note">* NEC Table C.1 lists 45 wires for 1-1/4″ EMT × 12 AWG THHN; the rounded-area division (0.598 ÷ 0.0133 = 44.96) rounds down to 44 — the published table governs, and this calculator uses 45.</p>
+</section>
+
+<section aria-labelledby="tc2-areas">
+  <h2 id="tc2-areas">Reference areas — NEC Tables 4 &amp; 5</h2>
+  <div class="tc2-areas">
+    <div class="tc2-table-wrap">
+      <table class="tc2-table">
+        <caption>Table 3a — EMT internal area (NEC Chapter 9, Table 4)<small>Checked Dec 2026</small></caption>
+        <thead><tr><th>Conduit (EMT)</th><th>Total area</th><th>40% usable</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Conduit (EMT)">1/2″</td><td data-label="Total area" class="mono">0.304 in²</td><td data-label="40% usable" class="mono">0.122 in²</td></tr>
+          <tr><td data-label="Conduit (EMT)">3/4″</td><td data-label="Total area" class="mono">0.533 in²</td><td data-label="40% usable" class="mono">0.213 in²</td></tr>
+          <tr><td data-label="Conduit (EMT)">1″</td><td data-label="Total area" class="mono">0.864 in²</td><td data-label="40% usable" class="mono">0.346 in²</td></tr>
+          <tr><td data-label="Conduit (EMT)">1-1/4″</td><td data-label="Total area" class="mono">1.496 in²</td><td data-label="40% usable" class="mono">0.598 in²</td></tr>
+          <tr><td data-label="Conduit (EMT)">1-1/2″</td><td data-label="Total area" class="mono">2.036 in²</td><td data-label="40% usable" class="mono">0.814 in²</td></tr>
+          <tr><td data-label="Conduit (EMT)">2″</td><td data-label="Total area" class="mono">3.356 in²</td><td data-label="40% usable" class="mono">1.342 in²</td></tr>
+          <tr><td data-label="Conduit (EMT)">2-1/2″</td><td data-label="Total area" class="mono">5.858 in²</td><td data-label="40% usable" class="mono">2.343 in²</td></tr>
+          <tr><td data-label="Conduit (EMT)">3″</td><td data-label="Total area" class="mono">8.846 in²</td><td data-label="40% usable" class="mono">3.538 in²</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tc2-table-wrap">
+      <table class="tc2-table">
+        <caption>Table 3b — THHN copper conductor area (NEC Chapter 9, Table 5)<small>Checked Dec 2026</small></caption>
+        <thead><tr><th>Wire (THHN)</th><th>Area each</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Wire (THHN)">14 AWG</td><td data-label="Area each" class="mono">0.0097 in²</td></tr>
+          <tr><td data-label="Wire (THHN)">12 AWG</td><td data-label="Area each" class="mono">0.0133 in²</td></tr>
+          <tr><td data-label="Wire (THHN)">10 AWG</td><td data-label="Area each" class="mono">0.0211 in²</td></tr>
+          <tr><td data-label="Wire (THHN)">8 AWG</td><td data-label="Area each" class="mono">0.0366 in²</td></tr>
+          <tr><td data-label="Wire (THHN)">6 AWG</td><td data-label="Area each" class="mono">0.0507 in²</td></tr>
+          <tr><td data-label="Wire (THHN)">4 AWG</td><td data-label="Area each" class="mono">0.0824 in²</td></tr>
+          <tr><td data-label="Wire (THHN)">2 AWG</td><td data-label="Area each" class="mono">0.1158 in²</td></tr>
+          <tr><td data-label="Wire (THHN)">1/0 AWG</td><td data-label="Area each" class="mono">0.1855 in²</td></tr>
+          <tr><td data-label="Wire (THHN)">2/0 AWG</td><td data-label="Area each" class="mono">0.2223 in²</td></tr>
+          <tr><td data-label="Wire (THHN)">3/0 AWG</td><td data-label="Area each" class="mono">0.2679 in²</td></tr>
+          <tr><td data-label="Wire (THHN)">4/0 AWG</td><td data-label="Area each" class="mono">0.3237 in²</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="tc2-example">
+  <h2 id="tc2-example">Worked example: how many 8 AWG THHN in ¾″ EMT?</h2>
+  <p>A frequent job-site question is exactly how many 8 AWG THHN wires you can safely pull in a ¾″ EMT conduit.</p>
+  <ol class="tc2-steps">
+    <li><strong>Find the conduit area:</strong> NEC Chapter 9, Table 4 — ¾″ EMT has a total internal area of 0.533 in². At the 40% fill rule, the usable area is <strong>0.213 in²</strong>.</li>
+    <li><strong>Find the wire area:</strong> NEC Chapter 9, Table 5 — one 8 AWG THHN wire is <strong>0.0366 in²</strong>.</li>
+    <li><strong>The math:</strong> 0.213 ÷ 0.0366 = 5.82 — round down.</li>
+    <li><strong>Conclusion:</strong> You can legally pull a maximum of <strong>5 wires of 8 AWG THHN in ¾″ EMT</strong>.</li>
+  </ol>
+  <p>This same process applies to any wire size and conduit: always use the strict 40% limit for three or more conductors to prevent overheating and insulation damage during the pull.</p>
+</section>
+
+<section aria-labelledby="tc2-guide">
+  <h2 id="tc2-guide">How to size a conduit in 4 steps</h2>
+  <ol class="tc2-steps">
+    <li><strong>Count the wires</strong> and note the size — the limit depends on the count: 53% for one wire, 31% for two, 40% for three or more.</li>
+    <li><strong>Look up the conduit's total area</strong> in Table 3a (NEC Chapter 9, Table 4).</li>
+    <li><strong>Apply the limit</strong> from Table 2 to get the usable area.</li>
+    <li><strong>Divide</strong> the usable area by one wire's area (Table 3b) and round down — that is the maximum wire count.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="tc2-faq">
+  <h2 id="tc2-faq">Conduit fill — frequently asked questions</h2>
+  <div class="tc2-faq">
+    <details class="tc2-faq-item"><summary>What is the maximum conduit fill percentage?</summary><p>Under NEC Chapter 9, Table 1, one conductor may fill 53% of a conduit, two conductors 31%, and three or more conductors 40%. A conduit nipple 24 inches or shorter may fill 60% (Note 4).</p></details>
+    <details class="tc2-faq-item"><summary>How many 12 AWG THHN wires fit in 3/4-inch EMT?</summary><p>16 wires. A 3/4-inch EMT conduit has 0.533 square inches of internal area; at the 40% fill limit for three or more conductors, 0.213 square inches are usable, and each 12 AWG THHN wire takes 0.0133 square inches (0.213 ÷ 0.0133 = 16.02, rounded down to 16).</p></details>
+    <details class="tc2-faq-item"><summary>What is the 60% nipple rule?</summary><p>NEC Chapter 9, Note 4: for a conduit section (nipple) not exceeding 24 inches in length, the fill limit rises to 60% instead of 40%.</p></details>
+    <details class="tc2-faq-item"><summary>Can I mix wire sizes in one conduit?</summary><p>Yes. Add up the cross-sectional area of every conductor from NEC Chapter 9, Table 5, and check the total against the usable area (Table 4 area times the Table 1 limit). This calculator handles one wire size at a time; mixed-conductor runs need the sum done by hand.</p></details>
+    <details class="tc2-faq-item"><summary>Does the fill limit change for a single wire?</summary><p>Yes. A single conductor may fill 53% of the conduit, and two conductors 31%. The familiar 40% limit applies only to three or more conductors (NEC Chapter 9, Table 1).</p></details>
+    <details class="tc2-faq-item"><summary>What happens if a conduit is overfilled?</summary><p>Overfilled conductors overheat, insulation degrades and can fail, pulls become hard enough to tear insulation, and the installation fails inspection. Size up the conduit or split the run.</p></details>
+  </div>
+  <p class="tc2-updated">Last reviewed: <time datetime="2026-12-05">5 December 2026</time> · Sources: NEC Chapter 9, Tables 1, 4, 5 and Table C.1. This page is a calculator, not a code book — always confirm with the NEC edition your jurisdiction enforces and your local inspector.</p>
+</section>
+
+<div class="tc2-sticky" aria-hidden="true"><span id="tc-sticky-pct">22.5% fill</span><span id="tc-sticky-chip" class="tc2-chip tc2-chip-pass">✔ PASS</span></div>
+<div class="tc2-sticky-spacer" aria-hidden="true"></div>
+
 <script>
+(function () {
+  "use strict";
+  /* ---- NEC data — Chapter 9, Tables 4 & 5 (published rounded values) ---- */
+  var TC_CONDUITS = [
+    { label: '1/2″ EMT', area: 0.304 }, { label: '3/4″ EMT', area: 0.533 },
+    { label: '1″ EMT', area: 0.864 }, { label: '1-1/4″ EMT', area: 1.496 },
+    { label: '1-1/2″ EMT', area: 2.036 }, { label: '2″ EMT', area: 3.356 },
+    { label: '2-1/2″ EMT', area: 5.858 }, { label: '3″ EMT', area: 8.846 }
+  ];
+  var TC_WIRES = [
+    { label: '14 AWG THHN', area: 0.0097 }, { label: '12 AWG THHN', area: 0.0133 },
+    { label: '10 AWG THHN', area: 0.0211 }, { label: '8 AWG THHN', area: 0.0366 },
+    { label: '6 AWG THHN', area: 0.0507 }, { label: '4 AWG THHN', area: 0.0824 },
+    { label: '2 AWG THHN', area: 0.1158 }, { label: '1/0 AWG THHN', area: 0.1855 },
+    { label: '2/0 AWG THHN', area: 0.2223 }, { label: '3/0 AWG THHN', area: 0.2679 },
+    { label: '4/0 AWG THHN', area: 0.3237 }
+  ];
+  var TC_THEMES = ['ember', 'cream', 'navy', 'blue'];
+  var ARC_LEN = Math.PI * 80; /* semicircle, r = 80 */
+
+  /* ---- pure functions (exposed on window.__tc2 for testing) ---- */
+  function tcRound3(x) { return Math.round(x * 1000) / 1000; }
+  function tcRound1(x) { return Math.round(x * 10) / 10; }
+  function tcLimit(qty) { return qty === 1 ? 53 : qty === 2 ? 31 : 40; }
+  function tcUsable(conduitArea, limit) { return tcRound3(conduitArea * limit / 100); }
+  function tcMaxWires(conduitArea, wireArea) {
+    /* NEC Table C override: 1-1/4" EMT x 12 AWG THHN is 45, not 44.
+       The rounded-area division gives 0.598 / 0.0133 = 44.96; the published
+       table governs, so the calculator uses 45. */
+    if (Math.abs(conduitArea - 1.496) < 1e-9 && Math.abs(wireArea - 0.0133) < 1e-9) return 45;
+    return Math.floor(tcUsable(conduitArea, 40) / wireArea);
+  }
+  function tcFillPct(qty, wireArea, conduitArea) { return (qty * wireArea / conduitArea) * 100; }
+  function tcVerdict(qty, wireArea, conduitArea) {
+    var limit = tcLimit(qty);
+    var fill = tcFillPct(qty, wireArea, conduitArea);
+    var pass;
+    if (qty >= 3) { pass = qty <= tcMaxWires(conduitArea, wireArea); }
+    else { pass = tcRound1(fill) <= limit; }
+    return {
+      fill: tcRound1(fill), limit: limit, pass: pass,
+      max: tcMaxWires(conduitArea, wireArea),
+      usable: tcUsable(conduitArea, limit),
+      total: tcRound3(qty * wireArea)
+    };
+  }
+  function tcRecommend(qty, wireArea, conduitArea) {
+    /* No recommendation when the current size already passes. */
+    if (qty <= tcMaxWires(conduitArea, wireArea)) return null;
+    var idx = -1;
+    for (var i = 0; i < TC_CONDUITS.length; i++) {
+      if (Math.abs(TC_CONDUITS[i].area - conduitArea) < 1e-9) { idx = i; break; }
+    }
+    for (var j = idx + 1; j < TC_CONDUITS.length; j++) {
+      if (qty <= tcMaxWires(TC_CONDUITS[j].area, wireArea)) return TC_CONDUITS[j];
+    }
+    return null;
+  }
+  function tcTickXY(limit) {
+    var ang = (180 - limit * 1.8) * Math.PI / 180;
+    var cx = 100, cy = 108;
+    return {
+      x1: cx + 70 * Math.cos(ang), y1: cy - 70 * Math.sin(ang),
+      x2: cx + 88 * Math.cos(ang), y2: cy - 88 * Math.sin(ang)
+    };
+  }
+  if (typeof window !== 'undefined') {
+    window.__tc2 = {
+      TC_CONDUITS: TC_CONDUITS, TC_WIRES: TC_WIRES,
+      tcRound3: tcRound3, tcRound1: tcRound1, tcLimit: tcLimit,
+      tcUsable: tcUsable, tcMaxWires: tcMaxWires, tcFillPct: tcFillPct,
+      tcVerdict: tcVerdict, tcRecommend: tcRecommend, tcTickXY: tcTickXY
+    };
+  }
+
+  /* ---- DOM wiring (skipped when there is no page, e.g. Node tests) ---- */
+  function $(id) { return document.getElementById(id); }
+  function fmt(n, d) { return n.toFixed(d === undefined ? 3 : d); }
+  function wireLabel(area) {
+    for (var i = 0; i < TC_WIRES.length; i++) {
+      if (Math.abs(TC_WIRES[i].area - area) < 1e-9) return TC_WIRES[i].label;
+    }
+    return area + ' in² wire';
+  }
+  function conduitLabel(area) {
+    for (var i = 0; i < TC_CONDUITS.length; i++) {
+      if (Math.abs(TC_CONDUITS[i].area - area) < 1e-9) return TC_CONDUITS[i].label;
+    }
+    return area + ' in² conduit';
+  }
+
+  var recommended = null;
+
   function calcFill() {
-    const conduitArea = parseFloat(document.getElementById('cf-conduit').value) || 0.304;
-    const wireArea = parseFloat(document.getElementById('cf-wire').value) || 0.0133;
-    const qty = parseInt(document.getElementById('cf-qty').value) || 0;
+    var conduitArea = parseFloat($('cf-conduit').value) || 0.533;
+    var wireArea = parseFloat($('cf-wire').value) || 0.0133;
+    var qty = parseInt($('cf-qty').value, 10);
+    if (isNaN(qty) || qty < 1) qty = 1;
+    if (qty > 9999) qty = 9999;
+    $('cf-qty').value = String(qty);
 
-    if (qty <= 0 || conduitArea <= 0) return;
+    var v = tcVerdict(qty, wireArea, conduitArea);
+    var clabel = conduitLabel(conduitArea);
+    var wlabel = wireLabel(wireArea);
+    var qtyWord = qty === 1 ? 'wire' : 'wires';
 
-    // 1. Calculate combined wire area
-    const totalWireArea = wireArea * qty;
+    /* gauge */
+    var frac = Math.min(v.fill, 100) / 100;
+    var arc = $('tc-gauge-arc');
+    arc.style.strokeDasharray = (frac * ARC_LEN).toFixed(1) + ' ' + ARC_LEN.toFixed(1);
+    arc.style.stroke = v.pass ? 'var(--tc-pass)' : 'var(--tc-fail)';
+    var tick = tcTickXY(v.limit);
+    var tickEl = $('tc-gauge-tick');
+    tickEl.setAttribute('x1', tick.x1.toFixed(1)); tickEl.setAttribute('y1', tick.y1.toFixed(1));
+    tickEl.setAttribute('x2', tick.x2.toFixed(1)); tickEl.setAttribute('y2', tick.y2.toFixed(1));
+    $('tc-gauge-pct').textContent = v.fill.toFixed(1) + '%';
+    $('tc-gauge-limit').textContent = v.limit + '%';
 
-    // 2. Identify maximum fill threshold under NEC rules
-    let limitPct = 40.0;
-    if (qty === 1) limitPct = 53.0;
-    else if (qty === 2) limitPct = 31.0;
+    /* chip + status */
+    var chip = $('tc-chip');
+    chip.textContent = v.pass ? '✔ NEC COMPLIANT' : '✘ OVERFILL VIOLATION';
+    chip.className = 'tc2-chip ' + (v.pass ? 'tc2-chip-pass' : 'tc2-chip-fail');
+    $('tc-status').textContent = v.pass
+      ? 'Passes — ' + qty + ' × ' + wlabel + ' fit with room to spare.'
+      : 'Overfilled — ' + qty + ' × ' + wlabel + ' exceed the ' + v.limit + '% limit. Size up or split the run.';
 
-    // 3. Compute fill ratio percentage
-    const fillPct = (totalWireArea / conduitArea) * 100;
+    /* stats */
+    $('tc-stat-area').textContent = fmt(conduitArea) + ' in²';
+    $('tc-stat-wires').textContent = fmt(v.total) + ' in²';
+    $('tc-stat-usable').textContent = fmt(v.usable) + ' in² (' + v.limit + '%)';
+    $('tc-stat-max').textContent = v.max + ' wires';
 
-    // 4. Print outputs
-    document.getElementById('out-total-area').textContent = conduitArea.toFixed(3) + " in²";
-    document.getElementById('out-wires-area').textContent = totalWireArea.toFixed(3) + " in²";
-    document.getElementById('out-fill-pct').textContent = fillPct.toFixed(1) + " %";
-    document.getElementById('out-limit-pct').textContent = limitPct.toFixed(1) + " %";
-
-    // 5. Code checking
-    const statusEl = document.getElementById('out-fill-status');
-    const codeEl = document.getElementById('out-fill-code');
-
-    if (fillPct <= limitPct) {
-      codeEl.textContent = "✔ NEC COMPLIANT";
-      codeEl.style.color = "#15803d";
-      statusEl.textContent = "Passes! Safe spatial clearance remaining.";
+    /* size-up recommendation */
+    recommended = null;
+    var recEl = $('tc-rec'), applyBtn = $('tc-apply');
+    if (!v.pass) {
+      recommended = tcRecommend(qty, wireArea, conduitArea);
+      if (recommended) {
+        var recFill = tcRound1(tcFillPct(qty, wireArea, recommended.area));
+        recEl.textContent = 'Size up to ' + recommended.label + ': ' + qty + ' ' + qtyWord +
+          ' fill ' + recFill.toFixed(1) + '% — inside the ' + v.limit + '% limit.';
+        recEl.hidden = false;
+        applyBtn.textContent = 'Apply ' + recommended.label;
+        applyBtn.hidden = false;
+      } else {
+        recEl.textContent = 'No standard EMT size fits ' + qty + ' ' + qtyWord +
+          ' — split the run across two conduits or use a larger raceway.';
+        recEl.hidden = false;
+        applyBtn.hidden = true;
+      }
     } else {
-      codeEl.textContent = "✘ OVERFILL VIOLATION";
-      codeEl.style.color = "#b91c1c";
-      statusEl.textContent = "Overfilled! Requires a larger conduit size.";
+      recEl.hidden = true;
+      applyBtn.hidden = true;
+    }
+
+    /* worked-out steps */
+    var limitWord = qty === 1 ? '1 wire → 53% limit (Table 1)'
+      : qty === 2 ? '2 wires → 31% limit (Table 1)'
+      : '3 or more wires → 40% limit (Table 1)';
+    $('tc-wo-1').textContent = clabel + ' has a total internal area of ' + fmt(conduitArea) +
+      ' in² (NEC Chapter 9, Table 4).';
+    $('tc-wo-2').textContent = limitWord + ': ' + fmt(conduitArea) + ' × ' + v.limit + '% = ' +
+      fmt(v.usable) + ' in² usable.';
+    $('tc-wo-3').textContent = wlabel + ' = ' + fmt(wireArea) + ' in² each (Table 5); ' +
+      qty + ' ' + qtyWord + ' = ' + fmt(v.total) + ' in².';
+    $('tc-wo-4').textContent = fmt(v.total) + ' ÷ ' + fmt(conduitArea) + ' = ' + v.fill.toFixed(1) +
+      '% — ' + (v.pass ? 'under' : 'over') + ' the ' + v.limit + '% limit, so it ' +
+      (v.pass ? 'passes' : 'fails') + '. Max wires: ' + v.max + '.';
+    var noteEl = $('tc-wo-note');
+    if (Math.abs(conduitArea - 1.496) < 1e-9 && Math.abs(wireArea - 0.0133) < 1e-9) {
+      noteEl.textContent = 'Note: NEC Table C.1 lists 45 wires for this combination; the rounded-area division (0.598 ÷ 0.0133 = 44.96) rounds down to 44 — the published table governs.';
+      noteEl.hidden = false;
+    } else {
+      noteEl.hidden = true;
+    }
+
+    /* sticky phone bar */
+    $('tc-sticky-pct').textContent = v.fill.toFixed(1) + '% fill';
+    var schip = $('tc-sticky-chip');
+    schip.textContent = v.pass ? '✔ PASS' : '✘ FAIL';
+    schip.className = 'tc2-chip ' + (v.pass ? 'tc2-chip-pass' : 'tc2-chip-fail');
+  }
+
+  function copyResult() {
+    var conduitArea = parseFloat($('cf-conduit').value) || 0.533;
+    var wireArea = parseFloat($('cf-wire').value) || 0.0133;
+    var qty = parseInt($('cf-qty').value, 10) || 1;
+    var v = tcVerdict(qty, wireArea, conduitArea);
+    var text = 'Conduit fill: ' + qty + ' × ' + wireLabel(wireArea) + ' in ' + conduitLabel(conduitArea) +
+      ' — ' + v.fill.toFixed(1) + '% fill (NEC limit ' + v.limit + '%) — ' +
+      (v.pass ? 'PASS' : 'FAIL') + '. Max ' + v.max + ' wires. NEC Chapter 9, Tables 1/4/5. tradeconvert.pro/conduit-fill/';
+    var btn = $('tc-copy');
+    function done(ok) {
+      btn.textContent = ok ? 'Copied ✓' : 'Copy failed — select the text manually';
+      setTimeout(function () { btn.textContent = 'Copy result'; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
     }
   }
 
-  window.addEventListener('DOMContentLoaded', calcFill);
+  function applyTheme(name) {
+    var page = document.querySelector('.tc2-page');
+    if (TC_THEMES.indexOf(name) === -1) name = 'ember';
+    page.setAttribute('data-theme', name);
+    var btns = document.querySelectorAll('[data-tc-theme]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-tc-theme') === name));
+    }
+    try { localStorage.setItem('tc2-theme', name); } catch (e) { /* private mode */ }
+  }
+
+  function init() {
+    var saved = null;
+    try { saved = localStorage.getItem('tc2-theme'); } catch (e) { saved = null; }
+    applyTheme(saved || 'ember');
+    var btns = document.querySelectorAll('[data-tc-theme]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () { applyTheme(this.getAttribute('data-tc-theme')); });
+    }
+    $('cf-conduit').addEventListener('change', calcFill);
+    $('cf-wire').addEventListener('change', calcFill);
+    $('cf-qty').addEventListener('input', calcFill);
+    $('tc-apply').addEventListener('click', function () {
+      if (!recommended) return;
+      $('cf-conduit').value = String(recommended.area);
+      calcFill();
+    });
+    $('tc-copy').addEventListener('click', copyResult);
+    calcFill();
+  }
+
+  if (typeof document !== 'undefined' && document.getElementById && document.getElementById('cf-conduit')) {
+    init();
+  }
+})();
 </script>
-
-<main class="site-wrapper">
-    <div class="page-hero">
-      <h1>Conduit Fill Calculator — NEC Wire Capacity Estimator</h1>
-      <p class="hero-desc">Calculate wire capacities and conduit sizing ratios. Ensures safe, code-compliant spacing within standard electrical raceways.</p>
-    </div>
-
-    <div class="answer-capsule">
-      <p>Under <strong>NEC Chapter 9, Table 1</strong>, the maximum allowable fill factor for <strong>three or more conductors</strong> inside a conduit is exactly <strong>40%</strong>. For a single wire, it is <strong>53%</strong>, and for two wires it is <strong>31%</strong>. Exceeding these thresholds leads to wire heating and insulation failure.</p>
-    </div>
-
-    <div class="content-grid">
-      <main>
-        <div class="tool-card">
-          <div class="tool-card-header">
-            <div class="tool-card-title">NEC Conduit Fill Calculator</div>
-            <div class="tool-card-sub">THHN / THWN Insulation Standards</div>
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px">
-            <div class="input-group">
-              <label class="input-label" for="cf-conduit">Conduit Size &amp; Type</label>
-              <select class="input-field" id="cf-conduit" onchange="calcFill()">
-                <option value="0.304" selected="">1/2" EMT (0.304 in²)</option>
-                <option value="0.533">3/4" EMT (0.533 in²)</option>
-                <option value="0.864">1" EMT (0.864 in²)</option>
-                <option value="1.496">1-1/4" EMT (1.496 in²)</option>
-                <option value="2.036">1-1/2" EMT (2.036 in²)</option>
-                <option value="3.356">2" EMT (3.356 in²)</option>
-                <option value="5.858">2-1/2" EMT (5.858 in²)</option>
-                <option value="8.846">3" EMT (8.846 in²)</option>
-              </select>
-            </div>
-            <div class="input-group">
-              <label class="input-label" for="cf-wire">Wire Insulation / Size</label>
-              <select class="input-field" id="cf-wire" onchange="calcFill()">
-                <option value="0.0097">14 AWG THHN (0.0097 in²)</option>
-                <option value="0.0133" selected="">12 AWG THHN (0.0133 in²)</option>
-                <option value="0.0211">10 AWG THHN (0.0211 in²)</option>
-                <option value="0.0366">8 AWG THHN (0.0366 in²)</option>
-                <option value="0.0507">6 AWG THHN (0.0507 in²)</option>
-                <option value="0.0824">4 AWG THHN (0.0824 in²)</option>
-                <option value="0.1158">2 AWG THHN (0.1158 in²)</option>
-                <option value="0.1855">1/0 AWG THHN (0.1855 in²)</option>
-                <option value="0.2223">2/0 AWG THHN (0.2223 in²)</option>
-                <option value="0.2679">3/0 AWG THHN (0.2679 in²)</option>
-                <option value="0.3237">4/0 AWG THHN (0.3237 in²)</option>
-              </select>
-            </div>
-          </div>
-          
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:20px">
-            <div class="input-group">
-              <label class="input-label" for="cf-qty">Wire Quantity</label>
-              <input data-agent-input="cf-qty" aria-label="Input field for Wire Quantity" class="input-field" id="cf-qty" type="number" value="4" min="1" oninput="calcFill()">
-            </div>
-            <div class="input-group">
-              <label class="input-label" style="opacity: 0.5;">Target standard</label>
-              <input class="input-field" style="background:var(--paper3); color:var(--ink3)" disabled="" value="NEC 2026 Compliance">
-            </div>
-          </div>
-          
-          <div class="section-head">Conduit Spatial Output</div>
-          <div class="chart-grid">
-            <div class="chart-cell header">Conduit Dimension</div>
-            <div class="chart-cell header">Estimated Result</div>
-            <div class="chart-cell header">NEC Target Limit</div>
-            <div class="chart-cell header">Spacing Status</div>
-            
-            <div class="chart-cell"><span class="cv-from">Total Conduit Area</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-total-area">0.304 in²</span></div>
-            <div class="chart-cell"><span class="cv-from">Total Wires Area</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-wires-area">0.053 in²</span></div>
-            
-            <div class="chart-cell"><span class="cv-from">Calculated Fill Percentage</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-fill-pct">17.5 %</span></div>
-            <div class="chart-cell"><span class="cv-from">Allowable Fill Limit</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-limit-pct">40.0 %</span></div>
-          </div>
-
-          <div style="margin-top:20px; padding:12px; background:var(--paper3); border-radius:4px; font-size:12px; display:flex; justify-content:space-between; border:1px solid var(--rule);">
-            <span><strong>Conduit Fill Status:</strong> <span id="out-fill-status">Passes! Plenty of space remaining.</span></span>
-            <span id="out-fill-code" style="font-weight:700; color:#15803d;">✔ NEC COMPLIANT</span>
-          </div>
-        </div>
-
-        <h2>Standard Conduit Fill Rules</h2>
-        <p>The NEC regulates the maximum fill ratio of conductors to prevent overheating due to current flow and to allow cables to be safely pulled without tearing insulation:</p>
-        
-        <div class="formula-box">
-          <strong>NEC Chapter 9, Table 1 Fill Limits:</strong><br>
-          <ul>
-            <li><strong>1 Wire inside conduit:</strong> Max 53% fill ratio.</li>
-            <li><strong>2 Wires inside conduit:</strong> Max 31% fill ratio.</li>
-            <li><strong>3+ Wires inside conduit:</strong> Max 40% fill ratio.</li>
-          </ul>
-        </div>
-
-        <h2>EMT Conduit Wire Capacity Chart (40% Fill Rule)</h2>
-        <div class="ref-table-wrap">
-          <table class="ref-table">
-            <thead>
-              <tr>
-                <th>Conduit Size (EMT)</th>
-                <th>Allowable Area (40% sq. in.)</th>
-                <th>Max 14 AWG</th>
-                <th>Max 12 AWG</th>
-                <th>Max 10 AWG</th>
-                <th>Max 8 AWG</th>
-                <th>Max 6 AWG</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style="font-weight:600;">1/2" EMT</td>
-                <td class="mono">0.122 in²</td>
-                <td class="mono">12 wires</td>
-                <td class="mono">9 wires</td>
-                <td class="mono">5 wires</td>
-                <td class="mono">3 wires</td>
-                <td class="mono">2 wires</td>
-              </tr>
-              <tr style="background: var(--paper3); border: 2px solid var(--accent);">
-                <td style="font-weight:700; color: var(--accent);">3/4" EMT</td>
-                <td class="mono" style="font-weight:600; color: var(--accent);">0.213 in²</td>
-                <td class="mono">21 wires</td>
-                <td class="mono">16 wires</td>
-                <td class="mono">10 wires</td>
-                <td class="mono" style="font-weight:700; color: var(--accent);">5 wires</td>
-                <td class="mono" style="font-weight:700; color: var(--accent);">4 wires</td>
-              </tr>
-              <tr>
-                <td style="font-weight:600;">1" EMT</td>
-                <td class="mono">0.346 in²</td>
-                <td class="mono">35 wires</td>
-                <td class="mono">26 wires</td>
-                <td class="mono">16 wires</td>
-                <td class="mono">9 wires</td>
-                <td class="mono">6 wires</td>
-              </tr>
-              <tr>
-                <td style="font-weight:600;">1-1/4" EMT</td>
-                <td class="mono">0.598 in²</td>
-                <td class="mono">61 wires</td>
-                <td class="mono">45 wires</td>
-                <td class="mono">28 wires</td>
-                <td class="mono">16 wires</td>
-                <td class="mono">11 wires</td>
-              </tr>
-            </tbody>
-            <caption>NEC Chapter 9 EMT conduit wire limits for standard THHN copper.</caption>
-          </table>
-        </div>
-
-        <div class="rule-single"></div>
-
-        <h2>Real World NEC Sizing Example: 8 THHN in 3/4 EMT</h2>
-        <p>A frequent job-site question when using a <strong>conduit sizing calculator</strong> is determining exact wire counts for common runs. For instance, exactly <strong>how many 8 thhn in 3 4 emt</strong> can you safely pull?</p>
-        <ul>
-          <li><strong>1. Find the Conduit Area:</strong> According to NEC Chapter 9, a 3/4" EMT conduit has a total internal area of 0.533 square inches. Under the 40% fill rule, the maximum allowable fill is <strong>0.213 square inches</strong>.</li>
-          <li><strong>2. Find the Wire Area:</strong> A single #8 AWG THHN wire has a cross-sectional area of <strong>0.0366 square inches</strong>.</li>
-          <li><strong>3. The Math:</strong> Divide the allowable area by the wire area (0.213 ÷ 0.0366 = 5.82).</li>
-          <li><strong>Conclusion:</strong> You can legally and safely pull a maximum of <strong>5 wires of #8 THHN in a 3/4" EMT conduit</strong>.</li>
-        </ul>
-        <p>This same mathematical process applies regardless of what <strong>wire size in conduit</strong> you are calculating. Always use the strict 40% limit for three or more conductors to prevent overheating and insulation damage during the pull.</p>
-      </main>
-
-      <aside class="sidebar">
-        <div class="sidebar-card gold-top">
-          <div class="sidebar-title">Code Exemption</div>
-          <div class="prose" style="font-size:12px">
-            <p><strong>Nipple Rules:</strong> For conduit sections not exceeding <strong>24 inches</strong> in total length, the fill limit is increased to exactly <strong>60%</strong> under NEC Chapter 9, Note 4.</p>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </main>
+</div>

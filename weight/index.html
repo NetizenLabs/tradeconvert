@@ -12,102 +12,629 @@ breadcrumbs:
 ---
 <script type="application/ld+json">
 {
-"@context": "https://schema.org",
-"@type": "SoftwareApplication",
-"name": "TradeConvert Weight Converter",
-"applicationCategory": "BusinessApplication",
-"operatingSystem": "Web Browser",
-"url": "https://tradeconvert.pro/weight/",
-"description": "Professional weight unit converter for building trades.",
-"offers": {
-  "@type": "Offer",
-  "price": "0",
-  "priceCurrency": "USD"
-}
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TradeConvert Weight Converter",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://tradeconvert.pro/weight/",
+  "description": "Weight converter: pounds to kilograms with the exact international avoirdupois factor (1 lb = 0.45359237 kg), plus ounces, grams, US short tons, metric tonnes and stones-and-pounds — with a live all-units readout and a round-trip check on every conversion.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": "Pounds to kilograms with the exact 0.45359237 factor, kilograms back to pounds, US short tons and metric tonnes, ounces and grams, stones-and-pounds readout, quick-pick common weights, live nearby-weights table, exact conversion-factor reference table"
 }
 </script>
-<script src="/js/converters.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many kg is 150 lb?",
+      "acceptedAnswer": { "@type": "Answer", "text": "150 lb is 68.0389 kg — 68.04 kg to two decimal places, or 68 kg 39 g. Multiply 150 by the exact factor 0.45359237: 150 × 0.45359237 = 68.0388555 kg. Write 68.04 kg on a form." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is 1 lb in kg exactly?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Exactly 0.45359237 kg. The international avoirdupois pound has been defined as exactly 0.45359237 kg since the 1959 international yard and pound agreement (NIST Special Publication 811). It is exact by definition, not a measurement — so the conversion introduces no error until you round the answer." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many lb is 70 kg?",
+      "acceptedAnswer": { "@type": "Answer", "text": "70 kg is 154.3236 lb — 154 lb 5.2 oz. Divide by the exact factor: 70 ÷ 0.45359237 = 154.3235835 lb. The 0.3236 lb left over is 0.3236 × 16 = 5.2 oz." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert lb to kg in my head?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Halve the pounds, then take a tenth off the half: 180 lb → 90 → 90 − 9 = 81 kg (the exact answer is 81.65 kg, under 1% out). The one-step shortcut, multiply by 0.45, is 0.79% low at every weight and more than a kilo out past 278 lb. Multiply by 0.454 instead and the error shrinks 8.8 times — 180 × 0.454 = 81.72 kg." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many kg is 2,000 lb — one US short ton?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2,000 lb is 907.18474 kg — 907.18 kg to two decimals. A US short ton is exactly 2,000 lb, so 2,000 × 0.45359237 = 907.18474 kg, or 0.90718474 metric tonnes. Do not confuse it with a metric tonne (1,000 kg = 2,204.62 lb) or a UK long ton (2,240 lb = 1,016.05 kg)." }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I not trust a rounded conversion?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Whenever the weight decides money, safety or a dose: medicine given per kilogram (mixing up lb and kg changes the dose by a factor of 2.2), freight billed by weight, crane and rigging limits, and anything a scale must certify. Use the exact factor 0.45359237, keep four decimals, and weigh on a calibrated scale — a browser converter is not a certified instrument." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tradeconvert.pro/" },
+    { "@type": "ListItem", "position": 2, "name": "Weight Converter", "item": "https://tradeconvert.pro/weight/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://tradeconvert.pro/weight/",
+  "url": "https://tradeconvert.pro/weight/",
+  "name": "Weight Converter (lb, kg, US Ton) | TradeConvert",
+  "description": "Convert weight measurements between pounds, kilograms, ounces, grams, metric tonnes, and US short tons. Built for shipping and hauling logistics.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-06"
+}
+</script>
 
-<main class="site-wrapper">
-    <div class="page-hero">
-      <h1>Weight Converter — Lbs, Kg, Tons for Materials &amp; Shipping</h1>
-      <p class="hero-desc">High-precision weight conversion for structural calculations and freight logistics. Optimized for construction material estimation.</p>
+<div class="tcw-page" data-theme="ember">
+<style>
+/* ---- TradeConvert weight — page-scoped styles (all under .tcw-page) ---- */
+.tcw-page{box-sizing:border-box;max-width:1080px;margin:0 auto;padding:clamp(16px,4vw,40px);border-radius:20px;background:var(--tcw-bg);color:var(--tcw-text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.tcw-page *{box-sizing:border-box}
+.tcw-page[data-theme="ember"]{--tcw-bg:#232323;--tcw-bg2:#2B2724;--tcw-card:#2E2A26;--tcw-text:#EDE3CE;--tcw-muted:#C9BFA6;--tcw-border:#4A4238;--tcw-accent:#C75B2A;--tcw-accent-ink:#FFFFFF;--tcw-accent-soft:rgba(199,91,42,.16);--tcw-focus:#F5EFE0;--tcw-chip-bg:#191613}
+.tcw-page[data-theme="cream"]{--tcw-bg:#F6F1E7;--tcw-bg2:#EFE7D6;--tcw-card:#FFFDF7;--tcw-text:#141414;--tcw-muted:#5C5546;--tcw-border:#D8CDB2;--tcw-accent:#C75B2A;--tcw-accent-ink:#FFFFFF;--tcw-accent-soft:rgba(199,91,42,.12);--tcw-focus:#141414;--tcw-chip-bg:#141414}
+.tcw-page[data-theme="navy"]{--tcw-bg:#FFFFFF;--tcw-bg2:#F2F5F9;--tcw-card:#FFFFFF;--tcw-text:#0F2A4A;--tcw-muted:#4A6076;--tcw-border:#CBD8E4;--tcw-accent:#FF2E7E;--tcw-accent-ink:#FFFFFF;--tcw-accent-soft:rgba(255,46,126,.10);--tcw-focus:#0F2A4A;--tcw-chip-bg:#0F2A4A}
+.tcw-page[data-theme="blue"]{--tcw-bg:#232323;--tcw-bg2:#262B33;--tcw-card:#2A2F38;--tcw-text:#EDE3CE;--tcw-muted:#C9BFA6;--tcw-border:#3E4756;--tcw-accent:#2563EB;--tcw-accent-ink:#FFFFFF;--tcw-accent-soft:rgba(37,99,235,.20);--tcw-focus:#F5EFE0;--tcw-chip-bg:#191613}
+.tcw-page a{color:var(--tcw-accent)}
+.tcw-page :focus-visible{outline:3px solid var(--tcw-focus);outline-offset:2px;border-radius:4px}
+.tcw-page h1.tcw-h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.15;margin:.35rem 0 .6rem;letter-spacing:-.01em}
+.tcw-page h2{font-size:1.35rem;line-height:1.3;margin:2.4rem 0 .6rem;display:flex;align-items:center;gap:.55rem}
+.tcw-page h2::before{content:"";width:11px;height:11px;background:var(--tcw-accent);border-radius:50%;flex:none}
+.tcw-page p{margin:.5rem 0 1rem}
+.tcw-page .tcw-eyebrow{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tcw-accent)}
+.tcw-page .tcw-lede{font-size:1.08rem;color:var(--tcw-muted);max-width:62ch;margin-bottom:1.2rem}
+/* theme switcher */
+.tcw-page .tcw-themes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 1.6rem}
+.tcw-page .tcw-themes-label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tcw-muted);margin-right:4px}
+.tcw-page .tcw-theme-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--tcw-border);border-radius:999px;background:transparent;color:var(--tcw-text);font:inherit;font-size:.9rem;cursor:pointer}
+.tcw-page .tcw-theme-btn[aria-pressed="true"]{border-color:var(--tcw-accent);background:var(--tcw-accent-soft)}
+.tcw-page .tcw-swatch{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid var(--tcw-border)}
+/* quick-answer strip + live scale ruler */
+.tcw-page .tcw-strip{background:var(--tcw-card);border:1px solid var(--tcw-border);border-left:6px solid var(--tcw-accent);border-radius:16px;padding:clamp(18px,3vw,28px);margin:0 0 1.6rem}
+.tcw-page .tcw-strip-kicker{margin:0 0 .3rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tcw-accent)}
+.tcw-page .tcw-strip-big{font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:1.3;margin:0 0 .6rem}
+.tcw-page .tcw-strip-sub{margin:0 0 1.1rem;color:var(--tcw-muted);font-size:.98rem}
+.tcw-page .tcw-ruler-label{font-size:.86rem;font-weight:700;margin:0 0 6px}
+.tcw-page .tcw-ruler-label small{font-weight:400;color:var(--tcw-muted)}
+.tcw-page .tcw-ruler{position:relative;height:14px;background:var(--tcw-bg2);border:1px solid var(--tcw-border);border-radius:999px;margin:0 0 4px}
+.tcw-page .tcw-ruler-fill{display:block;height:100%;border-radius:999px;background:var(--tcw-accent);transition:width .35s ease;max-width:100%}
+.tcw-page .tcw-ruler-marker{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--tcw-accent);border:3px solid var(--tcw-bg);transform:translate(-50%,-50%);transition:left .35s ease;box-shadow:0 0 0 1px var(--tcw-border)}
+.tcw-page .tcw-ruler-ticks{display:flex;justify-content:space-between;font-size:.72rem;color:var(--tcw-muted);font-variant-numeric:tabular-nums}
+.tcw-page .tcw-ruler-ticks span{text-align:center;flex:1}
+.tcw-page .tcw-ruler-ticks span:first-child{text-align:left}
+.tcw-page .tcw-ruler-ticks span:last-child{text-align:right}
+.tcw-page .tcw-ruler-ticks b{display:block;color:var(--tcw-text);font-size:.78rem}
+/* tool card */
+.tcw-page .tcw-tool{background:var(--tcw-card);border:1px solid var(--tcw-border);border-radius:16px;padding:clamp(18px,3vw,28px);margin:0 0 1.6rem}
+.tcw-page .tcw-tool-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:1.1rem}
+.tcw-page .tcw-tool-title{font-size:1.2rem;font-weight:800}
+.tcw-page .tcw-tool-sub{color:var(--tcw-muted);font-size:.92rem}
+.tcw-page .tcw-conv{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin-bottom:14px}
+.tcw-page .tcw-field label{display:block;font-size:.86rem;font-weight:700;margin-bottom:6px}
+.tcw-page .tcw-field input,.tcw-page .tcw-field select{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--tcw-border);border-radius:10px;background:var(--tcw-bg);color:var(--tcw-text);font:inherit;font-size:1rem}
+.tcw-page .tcw-field input[readonly]{background:var(--tcw-bg2);font-weight:700}
+.tcw-page .tcw-swap{min-height:48px;min-width:48px;padding:10px 14px;border:1px solid var(--tcw-border);border-radius:10px;background:var(--tcw-bg);color:var(--tcw-text);font:inherit;font-size:1.2rem;cursor:pointer;margin-bottom:0}
+.tcw-page .tcw-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.tcw-page .tcw-chips-label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tcw-muted);align-self:center;margin-right:4px}
+.tcw-page .tcw-chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--tcw-border);border-radius:999px;background:var(--tcw-bg);color:var(--tcw-text);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.tcw-page .tcw-chip.sel{border-color:var(--tcw-accent);background:var(--tcw-accent-soft)}
+.tcw-page .tcw-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tcw-page .tcw-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--tcw-accent);background:var(--tcw-accent);color:var(--tcw-accent-ink);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.tcw-page .tcw-btn.ghost{background:transparent;color:var(--tcw-text);border-color:var(--tcw-border)}
+.tcw-page .tcw-empty{display:none;background:var(--tcw-bg2);border:1px dashed var(--tcw-border);border-radius:12px;padding:16px;margin-top:14px;color:var(--tcw-muted)}
+.tcw-page .tcw-empty.show{display:block}
+/* scale display result panel */
+.tcw-page .tcw-scale{background:var(--tcw-bg2);border:1px solid var(--tcw-border);border-radius:14px;padding:clamp(16px,3vw,24px);margin-top:18px}
+.tcw-page .tcw-scale-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;border-bottom:2px dashed var(--tcw-border);padding-bottom:10px;margin-bottom:12px}
+.tcw-page .tcw-scale-title{font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--tcw-accent)}
+.tcw-page .tcw-scale-job{font-size:.86rem;color:var(--tcw-muted)}
+.tcw-page .tcw-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin:0 0 4px}
+.tcw-page .tcw-big-num{font-size:clamp(2.6rem,8vw,3.6rem);line-height:1;font-weight:800;color:var(--tcw-accent);font-variant-numeric:tabular-nums}
+.tcw-page .tcw-big-unit{font-size:1.4rem;font-weight:800}
+.tcw-page .tcw-eq{font-size:1.05rem;font-weight:700;margin:.4rem 0 .2rem}
+.tcw-page .tcw-formula{color:var(--tcw-muted);font-size:.95rem;margin:.2rem 0}
+.tcw-page .tcw-check{color:var(--tcw-muted);font-size:.95rem;margin:.2rem 0 0}
+.tcw-page .tcw-check b{color:var(--tcw-text)}
+.tcw-page .tcw-units{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.tcw-page .tcw-unit{background:var(--tcw-card);border:1px solid var(--tcw-border);border-radius:12px;padding:10px 14px}
+.tcw-page .tcw-unit .tcw-unit-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tcw-muted)}
+.tcw-page .tcw-unit .tcw-unit-val{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums}
+.tcw-page .tcw-unit.hl{border-color:var(--tcw-accent);background:var(--tcw-accent-soft)}
+.tcw-page .tcw-scale-note{margin:12px 0 0;font-size:.88rem;color:var(--tcw-muted)}
+/* conversion ladder: how it was worked out */
+.tcw-page .tcw-ladder{display:flex;align-items:stretch;gap:clamp(8px,2vw,16px);margin:1.2rem 0 .4rem}
+.tcw-page .tcw-rung{flex:1;background:var(--tcw-card);border:1px solid var(--tcw-border);border-radius:12px;padding:14px 16px;position:relative}
+.tcw-page .tcw-rung-num{position:absolute;top:-13px;left:14px;width:26px;height:26px;border-radius:50%;background:var(--tcw-accent);color:var(--tcw-accent-ink);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.tcw-page .tcw-rung strong{display:block;font-size:1rem;margin:.4rem 0 .2rem}
+.tcw-page .tcw-rung .tcw-rung-val{font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--tcw-accent)}
+.tcw-page .tcw-rung .tcw-rung-note{color:var(--tcw-muted);font-size:.88rem;margin:2px 0 0}
+.tcw-page .tcw-rung-arrow{align-self:center;font-size:1.4rem;color:var(--tcw-accent);font-weight:800;flex:none}
+/* trust strip */
+.tcw-page .tcw-trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin:1.4rem 0 0;padding:12px 0;border-top:1px solid var(--tcw-border);border-bottom:1px solid var(--tcw-border);font-size:.9rem;color:var(--tcw-muted)}
+.tcw-page .tcw-trust b{color:var(--tcw-text)}
+/* tables */
+.tcw-page .tcw-table-wrap{overflow-x:auto;margin:0 0 1rem}
+.tcw-page table.tcw-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tcw-page table.tcw-table caption{caption-side:top;text-align:left;font-size:.86rem;color:var(--tcw-muted);padding:0 0 8px}
+.tcw-page table.tcw-table th,.tcw-page table.tcw-table td{padding:10px 12px;border-bottom:1px solid var(--tcw-border);text-align:left;vertical-align:top}
+.tcw-page table.tcw-table th{background:var(--tcw-bg2);font-size:.85rem;letter-spacing:.02em}
+.tcw-page table.tcw-table td.mono,.tcw-page .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tcw-page table.tcw-table tr.tcw-row-hl td{background:var(--tcw-accent-soft)}
+.tcw-page .tcw-table-note{font-size:.86rem;color:var(--tcw-muted);margin:.2rem 0 1.4rem}
+/* honesty + worked example + guide */
+.tcw-page .tcw-callout{background:var(--tcw-accent-soft);border:1px solid var(--tcw-border);border-left:6px solid var(--tcw-accent);border-radius:12px;padding:16px 20px;margin:1rem 0}
+.tcw-page .tcw-callout p{margin:.4rem 0}
+.tcw-page .tcw-worked{background:var(--tcw-card);border:1px solid var(--tcw-border);border-radius:14px;padding:clamp(16px,3vw,24px);margin:1rem 0}
+.tcw-page .tcw-worked ol{margin:.4rem 0 .2rem;padding-left:1.3rem}
+.tcw-page .tcw-worked li{margin:.45rem 0}
+.tcw-page .tcw-guide{counter-reset:tcw-step;list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:10px}
+.tcw-page .tcw-guide li{counter-increment:tcw-step;background:var(--tcw-card);border:1px solid var(--tcw-border);border-radius:12px;padding:12px 16px 12px 52px;position:relative}
+.tcw-page .tcw-guide li::before{content:counter(tcw-step);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--tcw-accent);color:var(--tcw-accent-ink);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+/* FAQ */
+.tcw-page .tcw-faq details{background:var(--tcw-card);border:1px solid var(--tcw-border);border-radius:12px;padding:14px 18px;margin:0 0 10px}
+.tcw-page .tcw-faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tcw-page .tcw-faq summary::-webkit-details-marker{display:none}
+.tcw-page .tcw-faq p{margin:.6rem 0 .2rem;color:var(--tcw-muted)}
+/* sticky phone bar */
+.tcw-page .tcw-sticky{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--tcw-chip-bg);color:var(--tcw-text);border:1px solid var(--tcw-border);border-radius:999px;padding:10px 16px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:.92rem}
+.tcw-page .tcw-sticky b{color:var(--tcw-accent);white-space:nowrap}
+.tcw-page .tcw-sticky .tcw-sticky-tag{color:var(--tcw-muted);white-space:nowrap}
+/* responsive */
+@media (max-width:768px){
+  .tcw-page .tcw-conv{grid-template-columns:1fr;gap:10px}
+  .tcw-page .tcw-swap{justify-self:start}
+  .tcw-page .tcw-units{grid-template-columns:1fr 1fr}
+  .tcw-page .tcw-ladder{flex-direction:column}
+  .tcw-page .tcw-rung-arrow{align-self:center;transform:rotate(90deg)}
+  .tcw-page .tcw-sticky{display:flex}
+}
+@media (max-width:640px){
+  .tcw-page .tcw-units{grid-template-columns:1fr}
+  .tcw-page .tcw-ruler-ticks span{min-width:0}
+  .tcw-page .tcw-ruler-ticks span:nth-child(2),
+  .tcw-page .tcw-ruler-ticks span:nth-child(6),
+  .tcw-page .tcw-ruler-ticks span:nth-child(8){display:none}
+  .tcw-page table.tcw-table,.tcw-page table.tcw-table tbody,.tcw-page table.tcw-table tr,.tcw-page table.tcw-table td{display:block;width:100%}
+  .tcw-page table.tcw-table caption{display:block;width:100%}
+  .tcw-page table.tcw-table thead{display:none}
+  .tcw-page table.tcw-table tr{border:1px solid var(--tcw-border);border-radius:10px;margin-bottom:10px;overflow:hidden}
+  .tcw-page table.tcw-table td{border-bottom:1px solid var(--tcw-border);padding:8px 12px}
+  .tcw-page table.tcw-table td:last-child{border-bottom:0}
+  .tcw-page table.tcw-table td::before{content:attr(data-label);display:block;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tcw-muted);margin-bottom:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tcw-page *{transition:none!important;animation:none!important}
+}
+</style>
+
+<p class="tcw-eyebrow">TradeConvert · Converters · Weight</p>
+<h1 class="tcw-h1">Weight Converter — Lbs, Kg, Tons for Materials &amp; Shipping</h1>
+<p class="tcw-lede">High-precision weight conversion for structural calculations and freight logistics. One exact factor — 1 lb = 0.45359237 kg — does every conversion on this page, both directions.</p>
+
+<div class="tcw-themes" role="group" aria-label="Colour theme">
+  <span class="tcw-themes-label">Theme</span>
+  <button type="button" class="tcw-theme-btn" data-tcw-theme="ember" aria-pressed="true"><span class="tcw-swatch" style="background:#232323"></span>Charcoal &amp; Orange</button>
+  <button type="button" class="tcw-theme-btn" data-tcw-theme="cream" aria-pressed="false"><span class="tcw-swatch" style="background:#F6F1E7"></span>Cream &amp; Orange</button>
+  <button type="button" class="tcw-theme-btn" data-tcw-theme="navy" aria-pressed="false"><span class="tcw-swatch" style="background:#FFFFFF"></span>White &amp; Pink</button>
+  <button type="button" class="tcw-theme-btn" data-tcw-theme="blue" aria-pressed="false"><span class="tcw-swatch" style="background:#2563EB"></span>Charcoal &amp; Blue</button>
+</div>
+
+<div class="tcw-strip" aria-label="Quick answer">
+  <p class="tcw-strip-kicker">Quick answer</p>
+  <p class="tcw-strip-big" id="tcw-qa-big"><strong>150 lb = 68.04 kg</strong> — 68 kg 39 g. One pound is exactly 0.45359237 kg.</p>
+  <p class="tcw-strip-sub">The two freight answers Google asks for most: <strong>2,000 lb = 907.18 kg</strong> (one US short ton) · <strong>4,000 lb = 1,814.37 kg</strong> (two short tons). The factor is exact by international definition, so the only error in any answer here is the rounding you choose.</p>
+  <p class="tcw-ruler-label">Where your weight sits <small>— the marker follows the converter below</small></p>
+  <div class="tcw-ruler" aria-hidden="true">
+    <span class="tcw-ruler-fill" id="tcw-ruler-fill" style="width:30%"></span>
+    <span class="tcw-ruler-marker" id="tcw-ruler-marker" style="left:30%"></span>
+  </div>
+  <div class="tcw-ruler-ticks" aria-hidden="true">
+    <span><b>0</b>0 kg</span>
+    <span><b>50</b>22.68</span>
+    <span><b>100</b>45.36</span>
+    <span><b>150</b>68.04</span>
+    <span><b>200</b>90.72</span>
+    <span><b>250</b>113.40</span>
+    <span><b>300</b>136.08</span>
+    <span><b>400</b>181.44</span>
+    <span><b>500</b>226.80</span>
+  </div>
+</div>
+
+<div class="tcw-tool">
+  <div class="tcw-tool-head">
+    <span class="tcw-tool-title">Weight Unit Converter</span>
+    <span class="tcw-tool-sub">lb · kg · ton · oz</span>
+  </div>
+  <div class="tcw-conv">
+    <div class="tcw-field">
+      <label for="tcw-from">From</label>
+      <input id="tcw-from" type="number" min="0" step="any" value="150" inputmode="decimal" aria-label="Weight to convert from">
+      <select id="tcw-from-u" aria-label="From unit" style="margin-top:8px">
+        <option value="lb" selected>Pounds (lb)</option>
+        <option value="kg">Kilograms (kg)</option>
+        <option value="ton_us">US Ton (2000 lb)</option>
+        <option value="ton_m">Metric Ton (1000 kg)</option>
+        <option value="oz">Ounces (oz)</option>
+      </select>
     </div>
-
-    <div class="content-grid">
-      <main>
-        <div class="tool-card">
-          <div class="tool-card-header">
-            <div class="tool-card-title">Weight Unit Converter</div>
-            <div class="tool-card-sub">lb · kg · ton · oz</div>
-          </div>
-          <div class="converter-inputs">
-            <div class="input-group">
-              <label class="input-label" for="w-from">From</label>
-              <input data-agent-input="w-from" aria-label="Input field for From" class="input-field" id="w-from" type="number" value="100" oninput="calcWeight()">
-              <select class="unit-select" id="w-from-u" onchange="calcWeight()">
-                <option value="lb" selected="">Pounds (lb)</option>
-                <option value="kg">Kilograms (kg)</option>
-                <option value="ton_us">US Ton (2000 lb)</option>
-                <option value="ton_m">Metric Ton (1000 kg)</option>
-                <option value="oz">Ounces (oz)</option>
-              </select>
-            </div>
-            <button class="swap-btn" onclick="swapW()" aria-label="Swap units">⇄</button>
-            <div class="input-group">
-              <label class="input-label" for="w-to">To</label>
-              <input data-agent-input="w-to" aria-label="Input field for To" class="input-field output" id="w-to" type="text" readonly="">
-              <select class="unit-select" id="w-to-u" onchange="calcWeight()">
-                <option value="lb">Pounds (lb)</option>
-                <option value="kg" selected="">Kilograms (kg)</option>
-                <option value="ton_us">US Ton (2000 lb)</option>
-                <option value="ton_m">Metric Ton (1000 kg)</option>
-                <option value="oz">Ounces (oz)</option>
-              </select>
-            </div>
-          </div>
-          <div class="result-display">
-            <span class="result-number" id="w-result-n" aria-live="polite" role="status" data-agent-output="w-result-n" aria-label="Output calculation result for w result n">45.3592</span>
-            <span class="result-unit" id="w-result-u" aria-live="polite" role="status" data-agent-output="w-result-u" aria-label="Output calculation result for w result u">kg</span>
-            <div class="result-eq" id="w-result-eq" aria-live="polite" role="status" data-agent-output="w-result-eq" aria-label="Output calculation result for w result eq">100 lb = 45.3592 kg</div>
-          </div>
-          <div class="formula-box">
-            <div class="formula-label">Conversion Formula</div>
-            <div class="formula-text" id="w-formula">100 × 0.453592 = 45.3592 kg</div>
-          </div>
-        </div>
-
-        <div class="prose" style="margin-top: 32px;">
-          <h2>Understanding Load and Weight Conversions in Construction</h2>
-          <p>Weight calculations are a daily necessity in structural engineering, rigging, and logistics. When estimating the dead load of a structure or sizing the lifting capacity of a crane, a simple misunderstanding between metric and imperial weight classes can lead to catastrophic structural failure or severe safety hazards on the job site.</p>
-          
-          <h3>Pounds vs. Kilograms</h3>
-          <p>The standard unit of mass in the imperial system is the pound (lb), while the metric system uses the kilogram (kg). One kilogram is equivalent to approximately 2.2046 pounds. When importing heavy machinery, architectural steel, or precast concrete from international suppliers, the specifications will almost always arrive in metric tons or kilograms, requiring strict conversion before rigging.</p>
-
-          <h3>The Three Types of "Tons"</h3>
-          <p>The word "ton" is one of the most frequently misunderstood measurements in global logistics because it has three different definitions depending on your geographic location:</p>
-          <ul>
-            <li><strong>Short Ton (US):</strong> Commonly used in North America, a short ton is exactly 2,000 pounds. If a dump truck is rated for 15 tons of gravel, it means 30,000 lbs.</li>
-            <li><strong>Long Ton (UK):</strong> Used historically in the UK and in shipbuilding, a long ton equals 2,240 pounds.</li>
-            <li><strong>Metric Ton (Tonne):</strong> The global standard, equal to 1,000 kilograms or approximately 2,204.6 pounds.</li>
-          </ul>
-
-          <h3>Density and Dead Load Estimations</h3>
-          <p>Weight calculations are intrinsically tied to volume and density. For example, a cubic yard of standard concrete weighs roughly 4,000 lbs (2 tons). A cubic yard of water weighs about 1,685 lbs. When a structural engineer calculates the dead load of a building (the static weight of the building materials), they must convert the cubic volume of the lumber, drywall, and steel into pounds per square foot (PSF) to ensure the foundation can support the superstructure.</p>
-        </div>
-      </main>
-
-      <aside class="sidebar">
-        <div class="sidebar-card accent-top">
-          <div class="sidebar-title">Quick Conversions</div>
-          <div class="qr-list">
-            <div class="qr-item"><span class="qr-label">1 kg</span><span class="qr-val">2.204 lb</span></div>
-            <div class="qr-item"><span class="qr-label">1 US Ton</span><span class="qr-val">2,000 lb</span></div>
-            <div class="qr-item"><span class="qr-label">1 Metric Ton</span><span class="qr-val">2,204.6 lb</span></div>
-          </div>
-        </div>
-      </aside>
+    <button type="button" class="tcw-swap" id="tcw-swap" aria-label="Swap units">⇄</button>
+    <div class="tcw-field">
+      <label for="tcw-to">To</label>
+      <input id="tcw-to" type="text" readonly aria-label="Converted weight">
+      <select id="tcw-to-u" aria-label="To unit" style="margin-top:8px">
+        <option value="lb">Pounds (lb)</option>
+        <option value="kg" selected>Kilograms (kg)</option>
+        <option value="ton_us">US Ton (2000 lb)</option>
+        <option value="ton_m">Metric Ton (1000 kg)</option>
+        <option value="oz">Ounces (oz)</option>
+      </select>
     </div>
-  </main>
+  </div>
+  <div class="tcw-chips" role="group" aria-label="Common weights">
+    <span class="tcw-chips-label">Quick pick</span>
+    <button type="button" class="tcw-chip" data-tcw-chip="50|lb">50 lb</button>
+    <button type="button" class="tcw-chip" data-tcw-chip="100|lb">100 lb</button>
+    <button type="button" class="tcw-chip sel" data-tcw-chip="150|lb">150 lb</button>
+    <button type="button" class="tcw-chip" data-tcw-chip="200|lb">200 lb</button>
+    <button type="button" class="tcw-chip" data-tcw-chip="25|kg">25 kg</button>
+    <button type="button" class="tcw-chip" data-tcw-chip="50|kg">50 kg</button>
+    <button type="button" class="tcw-chip" data-tcw-chip="70|kg">70 kg</button>
+    <button type="button" class="tcw-chip" data-tcw-chip="100|kg">100 kg</button>
+  </div>
+  <div class="tcw-scale" id="tcw-scale">
+    <div class="tcw-scale-head">
+      <span class="tcw-scale-title">Scale readout</span>
+      <span class="tcw-scale-job" id="tcw-scale-job">150 lb → kg</span>
+    </div>
+    <p class="tcw-big"><span class="tcw-big-num" id="tcw-big-num">68.0389</span><span class="tcw-big-unit" id="tcw-big-unit">kg</span></p>
+    <p class="tcw-eq" id="tcw-eq">150 lb = 68.0389 kg</p>
+    <p class="tcw-formula" id="tcw-formula">150 × 0.45359237 = 68.0389 kg</p>
+    <p class="tcw-check" id="tcw-check">Check: <b>68.0389 ÷ 0.45359237 = 150.00 lb</b> — the answer converts straight back.</p>
+    <div class="tcw-units" id="tcw-units">
+      <div class="tcw-unit hl"><div class="tcw-unit-label">Kilograms</div><div class="tcw-unit-val" id="tcw-u-kg">68.0389 kg</div></div>
+      <div class="tcw-unit"><div class="tcw-unit-label">Grams</div><div class="tcw-unit-val" id="tcw-u-g">68,039 g</div></div>
+      <div class="tcw-unit"><div class="tcw-unit-label">Ounces</div><div class="tcw-unit-val" id="tcw-u-oz">2,400 oz</div></div>
+      <div class="tcw-unit"><div class="tcw-unit-label">US short tons</div><div class="tcw-unit-val" id="tcw-u-tonus">0.075 short tons</div></div>
+      <div class="tcw-unit"><div class="tcw-unit-label">Metric tonnes</div><div class="tcw-unit-val" id="tcw-u-tonm">0.06804 t</div></div>
+      <div class="tcw-unit"><div class="tcw-unit-label">Stones &amp; pounds</div><div class="tcw-unit-val" id="tcw-u-st">10 st 10.0 lb</div></div>
+    </div>
+    <p class="tcw-scale-note">Every unit above is the same weight, read in a different unit — no second calculation needed. Grams and stones are shown because the page's own description promises grams, and UK readers still weigh in stones.</p>
+  </div>
+  <div class="tcw-actions">
+    <button type="button" class="tcw-btn" id="tcw-copy">Copy result</button>
+    <button type="button" class="tcw-btn ghost" id="tcw-reset">Reset to example</button>
+  </div>
+  <div class="tcw-empty" id="tcw-empty">Enter a weight above — the scale readout, the ruler and the nearby-weights table all update live.</div>
+</div>
 
-  
+<h2>How it was worked out</h2>
+<div class="tcw-ladder" aria-label="Conversion steps">
+  <div class="tcw-rung"><span class="tcw-rung-num">1</span><strong>Multiply by the exact factor</strong><div class="tcw-rung-val" id="tcw-st-1">150 × 0.45359237</div><p class="tcw-rung-note">One pound is exactly 0.45359237 kg by the 1959 international agreement — the factor is a definition, not a measurement.</p></div>
+  <div class="tcw-rung-arrow" aria-hidden="true">→</div>
+  <div class="tcw-rung"><span class="tcw-rung-num">2</span><strong>Round to what the job needs</strong><div class="tcw-rung-val" id="tcw-st-2">68.0389 kg</div><p class="tcw-rung-note">Four decimals for a published figure, two for a form (68.04 kg), whole kilograms for a conversation.</p></div>
+  <div class="tcw-rung-arrow" aria-hidden="true">→</div>
+  <div class="tcw-rung"><span class="tcw-rung-num">3</span><strong>Check it converts back</strong><div class="tcw-rung-val" id="tcw-st-3">150.00 lb ✓</div><p class="tcw-rung-note">Divide the rounded answer by the same factor. If it does not come back to your starting weight, something was rounded too hard.</p></div>
+</div>
+
+<div class="tcw-trust"><span><b>Free to use</b></span><span><b>No sign-up</b></span><span>Factor: <b>1 lb = 0.45359237 kg exactly</b> — 1959 international agreement (NIST SP 811)</span><span>Reviewed <b>Dec 2026</b></span></div>
+
+<h2>Nearby weights — live from your input</h2>
+<div class="tcw-table-wrap">
+<table class="tcw-table" aria-label="Nearby weights in pounds and kilograms">
+<caption>Weights around the one you entered, in pounds and kilograms. The row for your weight is highlighted.</caption>
+<thead><tr><th>Pounds (lb)</th><th>Kilograms (kg)</th><th>kg and g</th></tr></thead>
+<tbody id="tcw-nearby-body"></tbody>
+</table>
+</div>
+<p class="tcw-table-note">Computed live from the exact factor 1 lb = 0.45359237 kg; kilograms shown to four decimals.</p>
+
+<h2>Pounds to kilograms — common values</h2>
+<div class="tcw-table-wrap">
+<table class="tcw-table" aria-label="Common pounds to kilograms conversions">
+<caption>Checked Dec 2026 · Exact factor 1 lb = 0.45359237 kg (NIST SP 811). Kilograms to four decimals.</caption>
+<thead><tr><th>Pounds (lb)</th><th>Kilograms (kg)</th><th>kg and g</th></tr></thead>
+<tbody id="tcw-lbkg-body"></tbody>
+</table>
+</div>
+<p class="tcw-table-note">The two freight values this page ranks for: 2,000 lb = 907.1847 kg and 4,000 lb = 1,814.3695 kg.</p>
+
+<h2>The exact factors — every unit on this page</h2>
+<div class="tcw-table-wrap">
+<table class="tcw-table" aria-label="Exact conversion factors">
+<caption>Checked Dec 2026 · The pound is defined in kilograms; every other factor below is built from that one definition (1959 international yard and pound agreement; NIST SP 811).</caption>
+<thead><tr><th>1 unit</th><th>Kilograms (kg)</th><th>Pounds (lb)</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td data-label="1 unit">1 pound (lb)</td><td data-label="Kilograms" class="mono">0.45359237</td><td data-label="Pounds" class="mono">1</td><td data-label="Notes">Exact by definition</td></tr>
+<tr><td data-label="1 unit">1 kilogram (kg)</td><td data-label="Kilograms" class="mono">1</td><td data-label="Pounds" class="mono">2.2046226218</td><td data-label="Notes">Reciprocal of 0.45359237 — dividing by 0.45359237 is exact, multiplying by 2.2046 is rounded</td></tr>
+<tr><td data-label="1 unit">1 ounce (oz)</td><td data-label="Kilograms" class="mono">0.028349523125</td><td data-label="Pounds" class="mono">0.0625</td><td data-label="Notes">16 oz = 1 lb, exactly</td></tr>
+<tr><td data-label="1 unit">1 US short ton</td><td data-label="Kilograms" class="mono">907.18474</td><td data-label="Pounds" class="mono">2,000</td><td data-label="Notes">North American standard; 0.90718474 metric tonnes</td></tr>
+<tr><td data-label="1 unit">1 metric tonne</td><td data-label="Kilograms" class="mono">1,000</td><td data-label="Pounds" class="mono">2,204.6226</td><td data-label="Notes">1,000 kg by definition</td></tr>
+<tr><td data-label="1 unit">1 UK long ton</td><td data-label="Kilograms" class="mono">1,016.0469088</td><td data-label="Pounds" class="mono">2,240</td><td data-label="Notes">Shipbuilding and historic UK use — not in the converter above</td></tr>
+<tr><td data-label="1 unit">1 stone (st)</td><td data-label="Kilograms" class="mono">6.35029318</td><td data-label="Pounds" class="mono">14</td><td data-label="Notes">UK body weight; 14 lb exactly</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Kilograms to pounds — common values</h2>
+<div class="tcw-table-wrap">
+<table class="tcw-table" aria-label="Common kilograms to pounds conversions">
+<caption>Checked Dec 2026 · Kilograms ÷ 0.45359237. Pounds to four decimals.</caption>
+<thead><tr><th>Kilograms (kg)</th><th>Pounds (lb)</th><th>lb and oz</th></tr></thead>
+<tbody id="tcw-kglb-body"></tbody>
+</table>
+</div>
+<p class="tcw-table-note">70 kg — the most-asked reverse conversion — is 154.3236 lb, or 154 lb 5.2 oz.</p>
+
+<div class="tcw-callout">
+<h2 style="margin-top:0">When precision matters</h2>
+<p><strong>The ×0.45 shortcut is 0.79% low at every weight</strong> — it falls short by 0.00359237 kg per pound, and the error passes a whole kilogram once you pass 278 lb. Halve the pounds and take a tenth off the half instead (180 lb → 90 → 81 kg; the exact answer is 81.65 kg), or multiply by <strong>0.454</strong>, which is 8.8 times more accurate than ×0.45.</p>
+<p><strong>2.2046 is a rounded reciprocal.</strong> Multiplying kilograms by 2.2046 is slightly off; dividing by 0.45359237 is exact. At body weight the difference is a few grams — at freight weight it is not.</p>
+<p><strong>Do not stake money, safety or a dose on a rounded number.</strong> Medicine given per kilogram, freight billed by weight, and crane or rigging limits all need the exact factor and four decimals — and a calibrated scale, not a browser converter. A converter is not a certified instrument.</p>
+</div>
+
+<div class="tcw-worked">
+<h2 style="margin-top:0">Worked example — 150 lb on a form abroad</h2>
+<p>A doctor's form abroad asks for weight in kilograms, and you know yours as 150 lb.</p>
+<ol>
+<li><strong>Multiply by the exact factor:</strong> 150 × 0.45359237 = 68.0388555 kg.</li>
+<li><strong>Round to what the form needs:</strong> two decimals → <strong>68.04 kg</strong>. Write that on the form.</li>
+<li><strong>Check it:</strong> 68.0389 ÷ 0.45359237 = 150.00 lb — the rounded answer converts straight back to 150 lb, so nothing was lost to rounding.</li>
+<li><strong>Read it in grams if the form wants them:</strong> 68.0389 kg = 68,039 g, or 68 kg 39 g.</li>
+</ol>
+<h2>How to convert any weight in 4 steps</h2>
+<ol class="tcw-guide">
+<li><strong>Enter the weight and pick its unit</strong> — pounds, kilograms, ounces, US short tons or metric tonnes.</li>
+<li><strong>Read the big number</strong> — four decimals, plus the same weight in grams, ounces, tons and stones underneath.</li>
+<li><strong>Check the round trip</strong> — the check line divides the answer back. It should return your starting weight.</li>
+<li><strong>Round for the job</strong> — whole kilograms for a conversation, two decimals for a form, four for a published figure.</li>
+</ol>
+</div>
+
+<h2>Frequently asked questions</h2>
+<div class="tcw-faq">
+<details><summary>How many kg is 150 lb?</summary><p>150 lb is 68.0389 kg — 68.04 kg to two decimal places, or 68 kg 39 g. Multiply 150 by the exact factor 0.45359237: 150 × 0.45359237 = 68.0388555 kg.</p></details>
+<details><summary>What is 1 lb in kg exactly?</summary><p>Exactly 0.45359237 kg. The international avoirdupois pound has been defined as exactly 0.45359237 kg since the 1959 international yard and pound agreement (NIST Special Publication 811). It is exact by definition, not a measurement — so the conversion introduces no error until you round the answer.</p></details>
+<details><summary>How many lb is 70 kg?</summary><p>70 kg is 154.3236 lb — 154 lb 5.2 oz. Divide by the exact factor: 70 ÷ 0.45359237 = 154.3235835 lb. The 0.3236 lb left over is 0.3236 × 16 = 5.2 oz.</p></details>
+<details><summary>How do I convert lb to kg in my head?</summary><p>Halve the pounds, then take a tenth off the half: 180 lb → 90 → 90 − 9 = 81 kg (the exact answer is 81.65 kg, under 1% out). The one-step shortcut, multiply by 0.45, is 0.79% low at every weight and more than a kilo out past 278 lb. Multiply by 0.454 instead and the error shrinks 8.8 times — 180 × 0.454 = 81.72 kg.</p></details>
+<details><summary>How many kg is 2,000 lb — one US short ton?</summary><p>2,000 lb is 907.18474 kg — 907.18 kg to two decimals. A US short ton is exactly 2,000 lb, so 2,000 × 0.45359237 = 907.18474 kg, or 0.90718474 metric tonnes. Do not confuse it with a metric tonne (1,000 kg = 2,204.62 lb) or a UK long ton (2,240 lb = 1,016.05 kg).</p></details>
+<details><summary>When should I not trust a rounded conversion?</summary><p>Whenever the weight decides money, safety or a dose: medicine given per kilogram (mixing up lb and kg changes the dose by a factor of 2.2), freight billed by weight, crane and rigging limits, and anything a scale must certify. Use the exact factor 0.45359237, keep four decimals, and weigh on a calibrated scale — a browser converter is not a certified instrument.</p></details>
+</div>
+
+<div class="tcw-sticky" aria-hidden="true"><b id="tcw-sticky-text">150 lb = 68.0389 kg</b><span class="tcw-sticky-tag">Exact factor</span></div>
+
+<script>
+(function () {
+  'use strict';
+  /* Exact factors (kg per unit). The pound is exact by the 1959
+   * international agreement (NIST SP 811): 1 lb = 0.45359237 kg.
+   * Short ton = 2000 lb exactly; ounce = 1/16 lb exactly. */
+  var KG = { lb: 0.45359237, kg: 1, ton_us: 907.18474, ton_m: 1000, oz: 0.028349523125 };
+  var NAMES = { lb: 'lb', kg: 'kg', ton_us: 'short tons', ton_m: 'metric tons', oz: 'oz' };
+  var LB_FACTOR = 0.45359237;
+
+  function round1(n) { return Math.round(n * 10) / 10; }
+  function round2(n) { return Math.round(n * 100) / 100; }
+  function round4(n) { return Math.round(n * 10000) / 10000; }
+
+  /* Live page's adaptive formatter, kept: magnitude decides decimals. */
+  function fmt(n) {
+    var abs = Math.abs(n);
+    if (abs === 0) return '0';
+    if (abs >= 100000) return n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+    if (abs >= 10000) return n.toLocaleString('en-US', { maximumFractionDigits: 1 });
+    if (abs >= 1000) return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    if (abs >= 100) return parseFloat(n.toFixed(2)).toString();
+    if (abs >= 10) return parseFloat(n.toFixed(3)).toString();
+    if (abs >= 1) return parseFloat(n.toFixed(4)).toString();
+    if (abs >= 0.01) return parseFloat(n.toFixed(5)).toString();
+    return n.toExponential(4);
+  }
+  function fmt4(n) { return parseFloat(n.toFixed(4)).toString(); }
+  function fmtFactor(f) { return parseFloat(f.toPrecision(8)).toString(); }
+
+  function toKg(v, unit) { return v * KG[unit]; }
+  function fromKg(kg, unit) { return kg / KG[unit]; }
+  function convert(v, from, to) { return fromKg(toKg(v, from), to); }
+
+  function kgAndG(kg) {
+    var whole = Math.floor(kg);
+    var g = Math.round((kg - whole) * 1000);
+    if (g === 1000) { whole += 1; g = 0; }
+    return whole + ' kg ' + g + ' g';
+  }
+  function stonesLb(lbTotal) {
+    var st = Math.floor(lbTotal / 14);
+    var rem = round1(lbTotal - st * 14);
+    return st + ' st ' + rem.toFixed(1) + ' lb';
+  }
+  function lbAndOz(lbTotal) {
+    var whole = Math.floor(lbTotal);
+    var oz = round1((lbTotal - whole) * 16);
+    return whole + ' lb ' + oz.toFixed(1) + ' oz';
+  }
+  function gramsStr(kg) { return Math.round(kg * 1000).toLocaleString('en-US') + ' g'; }
+
+  function calc(v, from, to) {
+    var kg = toKg(v, from);
+    var res = fromKg(kg, to);
+    var res4 = round4(res);
+    var factor = KG[from] / KG[to];
+    var back = round4(res4) * KG[to] / KG[from];
+    return {
+      v: v, from: from, to: to, kg: kg, res: res, res4: res4,
+      factor: factor, back: back,
+      lbEq: Math.round(kg / LB_FACTOR * 10000) / 10000,
+      empty: !(isFinite(v) && v > 0)
+    };
+  }
+
+  function nearby(lbEq) {
+    var offs = [-50, -25, -10, 0, 10, 25, 50];
+    return offs.map(function (o) { return lbEq + o; })
+      .filter(function (lb) { return lb > 0; })
+      .map(function (lb) {
+        return { lb: lb, kg: round4(lb * LB_FACTOR), kgg: kgAndG(lb * LB_FACTOR), cur: lb === lbEq };
+      });
+  }
+
+  var LBKG = [1, 2, 5, 10, 25, 50, 100, 150, 200, 250, 300, 500, 1000, 2000, 4000];
+  function commonLbKg() {
+    return LBKG.map(function (lb) {
+      var kg = lb * LB_FACTOR;
+      return { lb: lb, kg: round4(kg), kgg: kgAndG(kg) };
+    });
+  }
+  var KGLB = [1, 5, 10, 25, 50, 70, 100, 150, 200, 500, 1000];
+  function commonKgLb() {
+    return KGLB.map(function (kg) {
+      var lb = kg / LB_FACTOR;
+      return { kg: kg, lb: round4(lb), lboz: lbAndOz(lb) };
+    });
+  }
+
+  function rulerPct(lbEq) { return Math.min(100, Math.max(0, lbEq / 500 * 100)); }
+
+  window.__tcw = {
+    KG: KG, LB_FACTOR: LB_FACTOR, fmt: fmt, fmt4: fmt4, fmtFactor: fmtFactor,
+    round1: round1, round2: round2, round4: round4,
+    toKg: toKg, fromKg: fromKg, convert: convert, calc: calc,
+    kgAndG: kgAndG, stonesLb: stonesLb, lbAndOz: lbAndOz, gramsStr: gramsStr,
+    nearby: nearby, commonLbKg: commonLbKg, commonKgLb: commonKgLb, rulerPct: rulerPct
+  };
+
+  /* ---- DOM wiring (skipped when the page is loaded for math tests) ---- */
+  var fromEl = document.getElementById('tcw-from');
+  if (!fromEl) return;
+
+  var fromU = document.getElementById('tcw-from-u');
+  var toEl = document.getElementById('tcw-to');
+  var toU = document.getElementById('tcw-to-u');
+
+  function renderStaticTables() {
+    var lbBody = document.getElementById('tcw-lbkg-body');
+    lbBody.innerHTML = commonLbKg().map(function (r) {
+      return '<tr' + (r.lb === 150 ? ' class="tcw-row-hl"' : '') + '><td data-label="Pounds (lb)">' + r.lb.toLocaleString('en-US') + ' lb</td><td data-label="Kilograms (kg)" class="mono">' + fmt4(r.kg) + '</td><td data-label="kg and g">' + r.kgg + '</td></tr>';
+    }).join('');
+    var kgBody = document.getElementById('tcw-kglb-body');
+    kgBody.innerHTML = commonKgLb().map(function (r) {
+      return '<tr' + (r.kg === 70 ? ' class="tcw-row-hl"' : '') + '><td data-label="Kilograms (kg)">' + r.kg.toLocaleString('en-US') + ' kg</td><td data-label="Pounds (lb)" class="mono">' + fmt4(r.lb) + '</td><td data-label="lb and oz">' + r.lboz + '</td></tr>';
+    }).join('');
+  }
+
+  function render() {
+    var v = parseFloat(fromEl.value);
+    var fu = fromU.value, tu = toU.value;
+    var r = calc(v, fu, tu);
+    var scale = document.getElementById('tcw-scale');
+    var empty = document.getElementById('tcw-empty');
+    var sticky = document.getElementById('tcw-sticky-text');
+    var pct = rulerPct(r.lbEq);
+    document.getElementById('tcw-ruler-fill').style.width = pct + '%';
+    document.getElementById('tcw-ruler-marker').style.left = pct + '%';
+    if (r.empty) {
+      scale.style.display = 'none';
+      empty.classList.add('show');
+      sticky.textContent = 'Enter a weight to convert';
+      document.getElementById('tcw-nearby-body').innerHTML = '';
+      toEl.value = '';
+      return;
+    }
+    scale.style.display = '';
+    empty.classList.remove('show');
+    toEl.value = fmt4(r.res);
+    document.getElementById('tcw-scale-job').textContent = fmt(v) + ' ' + NAMES[fu] + ' → ' + NAMES[tu];
+    document.getElementById('tcw-big-num').textContent = fmt4(r.res);
+    document.getElementById('tcw-big-unit').textContent = NAMES[tu];
+    document.getElementById('tcw-eq').textContent = fmt(v) + ' ' + NAMES[fu] + ' = ' + fmt4(r.res) + ' ' + NAMES[tu];
+    document.getElementById('tcw-formula').textContent = fmt(v) + ' × ' + fmtFactor(r.factor) + ' = ' + fmt4(r.res) + ' ' + NAMES[tu];
+    document.getElementById('tcw-check').innerHTML = 'Check: <b>' + fmt4(r.res) + ' ÷ ' + fmtFactor(r.factor) + ' = ' + r.back.toFixed(2) + ' ' + NAMES[fu] + '</b> — the answer converts straight back.';
+    document.getElementById('tcw-u-kg').textContent = fmt4(r.kg) + ' kg';
+    document.getElementById('tcw-u-g').textContent = gramsStr(r.kg);
+    document.getElementById('tcw-u-oz').textContent = fmt(fromKg(r.kg, 'oz')) + ' oz';
+    document.getElementById('tcw-u-tonus').textContent = fmt(fromKg(r.kg, 'ton_us')) + ' short tons';
+    document.getElementById('tcw-u-tonm').textContent = fmt(fromKg(r.kg, 'ton_m')) + ' t';
+    document.getElementById('tcw-u-st').textContent = stonesLb(r.lbEq);
+    document.getElementById('tcw-st-1').textContent = fmt(v) + ' × ' + fmtFactor(r.factor);
+    document.getElementById('tcw-st-2').textContent = fmt4(r.res) + ' ' + NAMES[tu];
+    document.getElementById('tcw-st-3').textContent = r.back.toFixed(2) + ' ' + NAMES[fu] + ' ✓';
+    sticky.textContent = fmt(v) + ' ' + NAMES[fu] + ' = ' + fmt4(r.res) + ' ' + NAMES[tu];
+    document.getElementById('tcw-nearby-body').innerHTML = nearby(Math.round(r.lbEq * 100) / 100).map(function (row) {
+      return '<tr' + (row.cur ? ' class="tcw-row-hl"' : '') + '><td data-label="Pounds (lb)">' + fmt(row.lb) + ' lb</td><td data-label="Kilograms (kg)" class="mono">' + fmt4(row.kg) + '</td><td data-label="kg and g">' + row.kgg + '</td></tr>';
+    }).join('');
+    document.querySelectorAll('.tcw-chip').forEach(function (c) {
+      c.classList.toggle('sel', c.getAttribute('data-tcw-chip') === (String(v) + '|' + fu));
+    });
+  }
+
+  function swap() {
+    var a = fromU.value; fromU.value = toU.value; toU.value = a;
+    render();
+  }
+
+  fromEl.addEventListener('input', render);
+  fromU.addEventListener('change', render);
+  toU.addEventListener('change', render);
+  document.getElementById('tcw-swap').addEventListener('click', swap);
+  document.querySelectorAll('.tcw-chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      var parts = c.getAttribute('data-tcw-chip').split('|');
+      fromEl.value = parts[0];
+      fromU.value = parts[1];
+      if (parts[1] === 'kg') toU.value = 'lb'; else toU.value = 'kg';
+      render();
+    });
+  });
+  document.getElementById('tcw-reset').addEventListener('click', function () {
+    fromEl.value = '150'; fromU.value = 'lb'; toU.value = 'kg';
+    render();
+  });
+  document.getElementById('tcw-copy').addEventListener('click', function () {
+    var btn = document.getElementById('tcw-copy');
+    var text = document.getElementById('tcw-eq').textContent + ' (' + document.getElementById('tcw-u-g').textContent + ' · ' + document.getElementById('tcw-u-st').textContent + ')';
+    function done(ok) { btn.textContent = ok ? 'Copied!' : 'Copy failed — select the text'; setTimeout(function () { btn.textContent = 'Copy result'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else { done(false); }
+  });
+
+  /* theme switcher */
+  var KEY = 'tcw-theme';
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) { saved = null; }
+  var page = document.querySelector('.tcw-page');
+  function applyTheme(name) {
+    page.setAttribute('data-theme', name);
+    document.querySelectorAll('.tcw-theme-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-tcw-theme') === name));
+    });
+    try { localStorage.setItem(KEY, name); } catch (e) {}
+  }
+  if (saved && document.querySelector('[data-tcw-theme="' + saved + '"]')) applyTheme(saved);
+  document.querySelectorAll('.tcw-theme-btn').forEach(function (b) {
+    b.addEventListener('click', function () { applyTheme(b.getAttribute('data-tcw-theme')); });
+  });
+
+  renderStaticTables();
+  render();
+})();
+</script>
+</div>

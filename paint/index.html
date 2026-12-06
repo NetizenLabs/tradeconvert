@@ -12,239 +12,736 @@ breadcrumbs:
 ---
 <script type="application/ld+json">
 {
-"@context": "https://schema.org",
-"@type": "SoftwareApplication",
-"name": "TradeConvert Paint Coverage Calculator",
-"applicationCategory": "BusinessApplication",
-"operatingSystem": "Web Browser",
-"url": "https://tradeconvert.pro/paint/",
-"description": "Professional interior wall and ceiling paint coverage estimator.",
-"offers": {
-  "@type": "Offer",
-  "price": "0",
-  "priceCurrency": "USD"
-}
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TradeConvert Paint Coverage Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://tradeconvert.pro/paint/",
+  "description": "Paint coverage calculator: exact gallons and quarts for walls and ceilings, with opening deductions, multi-coat math, coverage rates by surface and a gallons-and-quarts buy recommendation.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": "Room and ceiling area from dimensions, opening deductions, multi-coat calculation, coverage rates by surface, gallons-and-quarts buy recommendation, 10% waste figure"
 }
 </script>
-<script>
-  function calcPaint() {
-    const length = parseFloat(document.getElementById('p-l').value) || 0;
-    const width = parseFloat(document.getElementById('p-w').value) || 0;
-    const height = parseFloat(document.getElementById('p-h').value) || 0;
-    const spread = parseFloat(document.getElementById('p-spread').value) || 350;
-    const deduct = parseFloat(document.getElementById('p-deduct').value) || 0;
-    const coats = parseInt(document.getElementById('p-coats').value) || 2;
-    const mode = document.getElementById('p-mode').value;
-
-    // 1. Calculate ceiling area
-    let ceilingArea = length * width;
-    if (mode === 'walls') ceilingArea = 0;
-
-    // 2. Calculate wall area
-    let wallArea = 2 * (length + width) * height;
-    if (mode === 'ceiling') wallArea = 0;
-
-    // 3. Compute net total surface area
-    let netArea = (ceilingArea + wallArea) - deduct;
-    if (netArea < 0) netArea = 0;
-
-    // 4. Paint needed based on coats and spread rates
-    const totalSpreadArea = netArea * coats;
-    const gallonsExact = totalSpreadArea / spread;
-    const gallonsNeeded = Math.ceil(gallonsExact);
-
-    // 5. Smart Buy recommendation (Gallons + Quarts)
-    const wholeGallons = Math.floor(gallonsExact);
-    const remainingGallonFraction = gallonsExact - wholeGallons;
-    const quartsNeeded = Math.ceil(remainingGallonFraction * 4);
-    
-    let smartBuyText = "";
-    if (quartsNeeded === 0) {
-      smartBuyText = `Buy exactly ${wholeGallons} Gallon` + (wholeGallons !== 1 ? "s" : "");
-    } else if (quartsNeeded === 3 && wholeGallons > 0) {
-      smartBuyText = `Buy ${wholeGallons + 1} Gallon` + (wholeGallons !== 0 ? "s" : "") + ` (Cheaper than adding quarts!)`;
-    } else {
-      smartBuyText = `Exact: ${gallonsExact.toFixed(2)} Gal (Buy ${wholeGallons} Gal + ${quartsNeeded} Quart` + (quartsNeeded !== 1 ? "s" : "") + `)`;
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many square feet does a gallon of paint cover?",
+      "acceptedAnswer": { "@type": "Answer", "text": "On smooth, previously painted walls, a gallon covers 350 to 400 square feet. Textured walls drop to 250–300, and bare masonry to 150–200. Always check the label — the manufacturer prints the coverage for that exact product." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many gallons do I need for a 12x15 bedroom?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Two coats of eggshell on the walls: 2.18 gallons exact — buy 2 gallons and 1 quart. That assumes 8 ft ceilings and one door plus two windows (51 sq ft of openings)." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many quarts are in a gallon?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Four. If the math leaves a fraction of a gallon, buy quarts for the remainder instead of a whole extra gallon — 2 gallons + 1 quart covers 2.18 gallons, for example." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need primer on new drywall?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes — a PVA drywall primer. Unprimed drywall is porous and drinks paint at 250–300 square feet per gallon, and the finish looks patchy. A primer coat spreads 300–350 and lets the topcoats cover at their rated rate." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I add extra for waste?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Add 10% on smooth walls and 15–20% on textured or rough surfaces, for roller absorption, cutting-in and touch-ups. The result panel shows a waste-adjusted figure for your job." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the ceiling need different paint?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Ceiling paint is formulated dead flat and is usually cheaper than wall paint. This calculator includes the ceiling in 'Walls & Ceiling' mode — buy ceiling paint for the ceiling and wall paint for the walls." }
     }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tradeconvert.pro/" },
+    { "@type": "ListItem", "position": 2, "name": "Paint Coverage Calculator", "item": "https://tradeconvert.pro/paint/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://tradeconvert.pro/paint/",
+  "url": "https://tradeconvert.pro/paint/",
+  "name": "Paint Gallon & Coverage Calculator | TradeConvert",
+  "description": "Estimate paint gallons and quarts needed for walls and ceilings. Assumes standard commercial coverage thresholds with adjustable coat options.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-06"
+}
+</script>
 
-    // 6. Write outputs
-    document.getElementById('out-p-ceiling').textContent = ceilingArea.toFixed(0) + " ft²";
-    document.getElementById('out-p-walls').textContent = wallArea.toFixed(0) + " ft²";
-    document.getElementById('out-p-net').textContent = netArea.toFixed(0) + " ft²";
-    document.getElementById('out-p-gallons').textContent = gallonsNeeded + " Gallon" + (gallonsNeeded !== 1 ? "s" : "");
-    document.getElementById('out-p-quarts').textContent = smartBuyText;
+<div class="tcp-page" data-theme="ember">
+<style>
+/* ---- TradeConvert paint coverage — page-scoped styles (all under .tcp-page) ---- */
+.tcp-page{box-sizing:border-box;max-width:1080px;margin:0 auto;padding:clamp(16px,4vw,40px);border-radius:20px;background:var(--tcp-bg);color:var(--tcp-text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.tcp-page *{box-sizing:border-box}
+.tcp-page[data-theme="ember"]{--tcp-bg:#232323;--tcp-bg2:#2B2724;--tcp-card:#2E2A26;--tcp-text:#EDE3CE;--tcp-muted:#C9BFA6;--tcp-border:#4A4238;--tcp-accent:#C75B2A;--tcp-accent-ink:#FFFFFF;--tcp-accent-soft:rgba(199,91,42,.16);--tcp-focus:#F5EFE0;--tcp-chip-bg:#191613}
+.tcp-page[data-theme="cream"]{--tcp-bg:#F6F1E7;--tcp-bg2:#EFE7D6;--tcp-card:#FFFDF7;--tcp-text:#141414;--tcp-muted:#5C5546;--tcp-border:#D8CDB2;--tcp-accent:#C75B2A;--tcp-accent-ink:#FFFFFF;--tcp-accent-soft:rgba(199,91,42,.12);--tcp-focus:#141414;--tcp-chip-bg:#141414}
+.tcp-page[data-theme="navy"]{--tcp-bg:#FFFFFF;--tcp-bg2:#F2F5F9;--tcp-card:#FFFFFF;--tcp-text:#0F2A4A;--tcp-muted:#4A6076;--tcp-border:#CBD8E4;--tcp-accent:#FF2E7E;--tcp-accent-ink:#FFFFFF;--tcp-accent-soft:rgba(255,46,126,.10);--tcp-focus:#0F2A4A;--tcp-chip-bg:#0F2A4A}
+.tcp-page[data-theme="blue"]{--tcp-bg:#232323;--tcp-bg2:#262B33;--tcp-card:#2A2F38;--tcp-text:#EDE3CE;--tcp-muted:#C9BFA6;--tcp-border:#3E4756;--tcp-accent:#2563EB;--tcp-accent-ink:#FFFFFF;--tcp-accent-soft:rgba(37,99,235,.20);--tcp-focus:#F5EFE0;--tcp-chip-bg:#191613}
+.tcp-page a{color:var(--tcp-accent)}
+.tcp-page :focus-visible{outline:3px solid var(--tcp-focus);outline-offset:2px;border-radius:4px}
+.tcp-page h1.tcp-h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.15;margin:.35rem 0 .6rem;letter-spacing:-.01em}
+.tcp-page h2{font-size:1.35rem;line-height:1.3;margin:2.4rem 0 .6rem;display:flex;align-items:center;gap:.55rem}
+.tcp-page h2::before{content:"";width:11px;height:11px;background:var(--tcp-accent);border-radius:50%;flex:none}
+.tcp-page p{margin:.5rem 0 1rem}
+.tcp-page .tcp-eyebrow{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tcp-accent)}
+.tcp-page .tcp-lede{font-size:1.08rem;color:var(--tcp-muted);max-width:62ch;margin-bottom:1.2rem}
+/* theme switcher */
+.tcp-page .tcp-themes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 1.6rem}
+.tcp-page .tcp-themes-label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tcp-muted);margin-right:4px}
+.tcp-page .tcp-theme-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--tcp-border);border-radius:999px;background:transparent;color:var(--tcp-text);font:inherit;font-size:.9rem;cursor:pointer}
+.tcp-page .tcp-theme-btn[aria-pressed="true"]{border-color:var(--tcp-accent);background:var(--tcp-accent-soft)}
+.tcp-page .tcp-swatch{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid var(--tcp-border)}
+/* quick-answer strip */
+.tcp-page .tcp-strip{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center;background:var(--tcp-card);border:1px solid var(--tcp-border);border-left:6px solid var(--tcp-accent);border-radius:16px;padding:clamp(18px,3vw,28px);margin:0 0 1.6rem}
+.tcp-page .tcp-strip-kicker{margin:0 0 .3rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tcp-accent)}
+.tcp-page .tcp-strip-big{font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:1.3;margin:0 0 .6rem}
+.tcp-page .tcp-strip-sub{margin:0;color:var(--tcp-muted);font-size:.98rem}
+.tcp-page .tcp-coverbar-label{font-size:.82rem;font-weight:700;color:var(--tcp-muted);margin:0 0 6px}
+.tcp-page .tcp-coverbar{position:relative;height:22px;border-radius:999px;background:var(--tcp-bg2);border:1px solid var(--tcp-border);overflow:hidden}
+.tcp-page .tcp-coverbar-fill{position:absolute;left:0;top:0;bottom:0;width:87.5%;background:var(--tcp-accent);border-radius:999px 0 0 999px}
+.tcp-page .tcp-coverbar-ticks{display:flex;justify-content:space-between;font-size:.78rem;color:var(--tcp-muted);margin-top:5px;font-variant-numeric:tabular-nums}
+/* tool split: inputs left, can result right */
+.tcp-page .tcp-tool{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;margin:0 0 1rem}
+.tcp-page .tcp-panel{background:var(--tcp-card);border:1px solid var(--tcp-border);border-radius:16px;padding:clamp(18px,3vw,26px)}
+.tcp-page .tcp-panel-title{font-size:1.2rem;margin:0 0 .2rem}
+.tcp-page .tcp-panel-sub{margin:0 0 1.2rem;color:var(--tcp-muted);font-size:.92rem}
+.tcp-page .tcp-group{margin-bottom:1.2rem}
+.tcp-page .tcp-group-name{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tcp-accent);margin:0 0 10px}
+.tcp-page .tcp-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tcp-page .tcp-fields-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.tcp-page .tcp-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tcp-page .tcp-label{font-size:.88rem;font-weight:700}
+.tcp-page .tcp-input{min-height:48px;width:100%;padding:10px 12px;border:1px solid var(--tcp-border);border-radius:10px;background:var(--tcp-bg);color:var(--tcp-text);font:inherit;font-size:1rem}
+.tcp-page .tcp-hint{font-size:.85rem;color:var(--tcp-muted)}
+.tcp-page .tcp-tool-badge{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tcp-accent-ink);background:var(--tcp-accent);border-radius:999px;padding:8px 14px;white-space:nowrap}
+/* result panel + paint can */
+.tcp-page .tcp-result{position:sticky;top:16px}
+.tcp-page .tcp-can-row{display:flex;gap:18px;align-items:flex-end;margin:.4rem 0 1rem}
+.tcp-page .tcp-can{position:relative;width:118px;height:158px;flex:none;border:3px solid var(--tcp-border);border-top:0;border-radius:6px 6px 16px 16px;background:var(--tcp-bg2);overflow:hidden}
+.tcp-page .tcp-can::before{content:"";position:absolute;top:0;left:-3px;right:-3px;height:12px;background:var(--tcp-border);border-radius:6px 6px 0 0}
+.tcp-page .tcp-can-fill{position:absolute;left:0;right:0;bottom:0;height:73%;background:linear-gradient(180deg,var(--tcp-accent),var(--tcp-accent));transition:height .6s ease;opacity:.92}
+.tcp-page .tcp-can-fill::after{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:rgba(255,255,255,.22)}
+.tcp-page .tcp-can-label{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-weight:800;font-size:.8rem;color:var(--tcp-accent-ink);text-shadow:0 1px 3px rgba(0,0,0,.45);z-index:2}
+.tcp-page .tcp-big{font-size:clamp(2rem,5vw,2.6rem);font-weight:800;line-height:1;margin:0;font-variant-numeric:tabular-nums}
+.tcp-page .tcp-big-unit{font-size:1rem;font-weight:700;color:var(--tcp-muted)}
+.tcp-page .tcp-buy{font-size:1.12rem;font-weight:700;margin:.5rem 0 .2rem}
+.tcp-page .tcp-buy-note{font-size:.9rem;color:var(--tcp-muted);margin:0 0 .8rem}
+.tcp-page .tcp-waste{margin:0 0 1rem;padding:10px 12px;border-radius:10px;background:var(--tcp-accent-soft);border:1px solid var(--tcp-accent);font-size:.95rem}
+.tcp-page .tcp-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:0 0 1rem}
+.tcp-page .tcp-stats div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--tcp-border);padding-bottom:6px}
+.tcp-page .tcp-stats dt{color:var(--tcp-muted);font-size:.92rem}
+.tcp-page .tcp-stats dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tcp-page .tcp-actions{display:flex;gap:10px;flex-wrap:wrap}
+.tcp-page .tcp-btn{min-height:48px;padding:11px 20px;border-radius:999px;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;border:1px solid transparent}
+.tcp-page #pc-reset{align-self:center}
+.tcp-page .tcp-btn-primary{background:var(--tcp-accent);color:var(--tcp-accent-ink)}
+.tcp-page .tcp-btn-ghost{background:transparent;color:var(--tcp-text);border-color:var(--tcp-border)}
+.tcp-page .tcp-empty{margin:.4rem 0 1rem;color:var(--tcp-muted)}
+/* flow cards */
+.tcp-page .tcp-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:.4rem 0 1rem}
+.tcp-page .tcp-flow-card{position:relative;background:var(--tcp-card);border:1px solid var(--tcp-border);border-radius:12px;padding:16px}
+.tcp-page .tcp-flow-card:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);font-size:1.3rem;font-weight:800;color:var(--tcp-accent);z-index:2}
+.tcp-page .tcp-flow-num{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tcp-accent)}
+.tcp-page .tcp-flow-title{font-weight:800;margin:.2rem 0 .3rem}
+.tcp-page .tcp-flow-val{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums;margin:0}
+.tcp-page .tcp-flow-sub{font-size:.88rem;color:var(--tcp-muted);margin:.2rem 0 0}
+/* trust strip */
+.tcp-page .tcp-trust{display:flex;flex-wrap:wrap;gap:10px 0;margin:1.6rem 0;border-top:1px solid var(--tcp-border);border-bottom:1px solid var(--tcp-border);padding:12px 0}
+.tcp-page .tcp-trust span{font-size:.9rem;font-weight:700;padding:0 18px;border-right:1px solid var(--tcp-border)}
+.tcp-page .tcp-trust span:first-child{padding-left:0}
+.tcp-page .tcp-trust span:last-child{border-right:0}
+/* tables */
+.tcp-page .tcp-table-wrap{overflow-x:auto;margin:.6rem 0 1.2rem;border:1px solid var(--tcp-border);border-radius:12px}
+.tcp-page .tcp-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tcp-page .tcp-table caption{text-align:left;font-weight:700;padding:12px 14px;border-bottom:1px solid var(--tcp-border);background:var(--tcp-bg2)}
+.tcp-page .tcp-table caption small{display:block;font-weight:400;color:var(--tcp-muted);font-size:.85rem;margin-top:2px}
+.tcp-page .tcp-table th,.tcp-page .tcp-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--tcp-border)}
+.tcp-page .tcp-table thead th{background:var(--tcp-bg2);font-size:.86rem;letter-spacing:.02em}
+.tcp-page .tcp-table tbody tr:last-child th,.tcp-page .tcp-table tbody tr:last-child td{border-bottom:0}
+.tcp-page .tcp-table .mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tcp-page .tcp-table .tcp-hl{font-weight:800;color:var(--tcp-accent)}
+.tcp-page .tcp-table tr.tcp-row-hl td{background:var(--tcp-accent-soft);font-weight:700}
+.tcp-page .tcp-table-note{font-size:.88rem;color:var(--tcp-muted);margin:-.4rem 0 1.2rem}
+/* conversion chips */
+.tcp-page .tcp-chips{display:flex;flex-wrap:wrap;gap:10px;margin:.6rem 0 1.2rem}
+.tcp-page .tcp-chip-item{border:1px solid var(--tcp-border);border-radius:999px;padding:9px 16px;font-size:.92rem;background:var(--tcp-card)}
+.tcp-page .tcp-chip-item strong{color:var(--tcp-accent)}
+/* steps + lists */
+.tcp-page .tcp-steps{margin:.4rem 0 1rem;padding-left:0;list-style:none;counter-reset:tcpstep;display:grid;gap:12px}
+.tcp-page .tcp-steps li{counter-increment:tcpstep;position:relative;padding:14px 16px 14px 52px;background:var(--tcp-card);border:1px solid var(--tcp-border);border-radius:12px}
+.tcp-page .tcp-steps li::before{content:counter(tcpstep);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--tcp-accent);color:var(--tcp-accent-ink);font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.tcp-page .tcp-list{margin:.4rem 0 1rem;padding-left:1.2rem;display:grid;gap:8px}
+.tcp-page .tcp-note{font-size:.92rem;color:var(--tcp-muted);border-left:3px solid var(--tcp-accent);padding:6px 0 6px 12px}
+.tcp-page .tcp-callout{background:var(--tcp-accent-soft);border:1px solid var(--tcp-accent);border-radius:12px;padding:14px 18px;margin:1rem 0}
+.tcp-page .tcp-callout p{margin:0}
+/* faq */
+.tcp-page .tcp-faq{display:grid;gap:10px}
+.tcp-page .tcp-faq-item{background:var(--tcp-card);border:1px solid var(--tcp-border);border-radius:12px;overflow:hidden}
+.tcp-page .tcp-faq-item summary{min-height:48px;padding:14px 16px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tcp-page .tcp-faq-item summary::-webkit-details-marker{display:none}
+.tcp-page .tcp-faq-item summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--tcp-accent);flex:none}
+.tcp-page .tcp-faq-item[open ] summary::after{content:"–"}
+.tcp-page .tcp-faq-item p{margin:0;padding:0 16px 16px;color:var(--tcp-muted)}
+.tcp-page .tcp-updated{margin-top:1.6rem;font-size:.88rem;color:var(--tcp-muted);border-top:1px solid var(--tcp-border);padding-top:1rem}
+/* sticky phone result bar */
+.tcp-page .tcp-sticky{display:none}
+.tcp-page .tcp-sticky-spacer{display:none}
+@media (max-width:900px){
+  .tcp-page .tcp-tool{grid-template-columns:1fr}
+  .tcp-page .tcp-result{position:static}
+  .tcp-page .tcp-flow{grid-template-columns:1fr 1fr}
+  .tcp-page .tcp-flow-card:not(:last-child)::after{display:none}
+}
+@media (max-width:768px){
+  .tcp-page .tcp-strip{grid-template-columns:1fr}
+  .tcp-page .tcp-sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;align-items:center;justify-content:space-between;gap:12px;background:var(--tcp-chip-bg);color:var(--tcp-text);border:1px solid var(--tcp-border);border-radius:999px;padding:10px 18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .tcp-page .tcp-sticky strong{font-size:1rem}
+  .tcp-page .tcp-sticky span{font-size:.85rem;color:var(--tcp-muted)}
+  .tcp-page .tcp-sticky-spacer{display:block;height:72px}
+}
+@media (max-width:640px){
+  .tcp-page .tcp-table thead{display:none}
+  .tcp-page .tcp-table caption{display:block;width:100%}
+  .tcp-page .tcp-stats{grid-template-columns:1fr}
+  .tcp-page .tcp-table,.tcp-page .tcp-table tbody,.tcp-page .tcp-table tr,.tcp-page .tcp-table td{display:block;width:100%}
+  .tcp-page .tcp-table tr{border-bottom:1px solid var(--tcp-border)}
+  .tcp-page .tcp-table tr:last-child{border-bottom:0}
+  .tcp-page .tcp-table td{display:block;text-align:right;border-bottom:1px solid var(--tcp-border)}
+  .tcp-page .tcp-table td:last-child{border-bottom:0}
+  .tcp-page .tcp-table td::before{content:attr(data-label);display:block;font-weight:700;text-align:left;font-size:.8rem;color:var(--tcp-muted);margin-bottom:2px}
+  .tcp-page .tcp-table caption{font-size:.92rem}
+  .tcp-page .tcp-flow{grid-template-columns:1fr}
+  .tcp-page .tcp-fields-3{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .tcp-page *{transition:none !important;animation:none !important}
+}
+</style>
+
+<header class="tcp-head">
+  <p class="tcp-eyebrow">TradeConvert · Building · Paint</p>
+  <h1 class="tcp-h1">Paint Coverage Calculator — Gallon &amp; Quart Estimator</h1>
+  <p class="tcp-lede">Estimate the exact amount of paint needed for your next renovation. Calculates wall and ceiling areas, opening deductions, and recommends matching container sizes.</p>
+  <div class="tcp-themes" role="group" aria-label="Page theme">
+    <span class="tcp-themes-label">Theme</span>
+    <button type="button" class="tcp-theme-btn" data-tcp-theme="ember" aria-pressed="true"><span class="tcp-swatch" style="background:linear-gradient(135deg,#232323 50%,#C75B2A 50%)"></span>Charcoal &amp; Orange</button>
+    <button type="button" class="tcp-theme-btn" data-tcp-theme="cream" aria-pressed="false"><span class="tcp-swatch" style="background:linear-gradient(135deg,#F6F1E7 50%,#C75B2A 50%)"></span>Cream &amp; Orange</button>
+    <button type="button" class="tcp-theme-btn" data-tcp-theme="navy" aria-pressed="false"><span class="tcp-swatch" style="background:linear-gradient(135deg,#FFFFFF 50%,#FF2E7E 50%)"></span>White &amp; Pink</button>
+    <button type="button" class="tcp-theme-btn" data-tcp-theme="blue" aria-pressed="false"><span class="tcp-swatch" style="background:linear-gradient(135deg,#232323 50%,#2563EB 50%)"></span>Charcoal &amp; Blue</button>
+  </div>
+</header>
+
+<section class="tcp-strip" aria-label="Quick answer">
+  <div>
+    <p class="tcp-strip-kicker">The short answer</p>
+    <p class="tcp-strip-big">A 12 × 15 ft bedroom, 8 ft ceilings, 2 coats of eggshell: <strong>2.18 gal</strong> — buy <strong>2 gallons + 1 quart</strong>.</p>
+    <p class="tcp-strip-sub">One door and two windows (51 ft² of openings) already subtracted. A single gallon of quality paint covers <strong>350–400 ft²</strong> on smooth, primed walls — textured surfaces, new drywall and dark colours drop it to <strong>250–300 ft² per gallon</strong>. There are exactly <strong>4 quarts in a gallon</strong>.</p>
+  </div>
+  <div>
+    <p class="tcp-coverbar-label">What one gallon covers — smooth, primed wall</p>
+    <div class="tcp-coverbar" role="img" aria-label="One gallon of paint covers 350 of 400 square feet on a smooth primed wall"><div class="tcp-coverbar-fill"></div></div>
+    <div class="tcp-coverbar-ticks"><span>0</span><span>150 ft²</span><span>250 ft²</span><span>350 ft²</span><span>400 ft²</span></div>
+    <p class="tcp-hint" style="margin-top:10px">The painted bar ends at 350 ft² — the eggshell rate this page uses by default. Premium flat paint stretches to 400.</p>
+  </div>
+</section>
+
+<section class="tcp-tool" aria-label="Paint coverage calculator">
+  <div class="tcp-panel">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+      <div>
+        <h2 class="tcp-panel-title" style="margin:0">Interior Paint Estimator</h2>
+        <p class="tcp-panel-sub">Multi-coat spread sizing &amp; deductions</p>
+      </div>
+      <span class="tcp-tool-badge">Free · No sign-up</span>
+    </div>
+
+    <div class="tcp-group">
+      <p class="tcp-group-name">Room</p>
+      <div class="tcp-fields">
+        <div class="tcp-field">
+          <label class="tcp-label" for="pc-l">Room Length (ft)</label>
+          <input data-agent-input="p-l" class="tcp-input" id="pc-l" type="number" value="12" min="0" step="any" inputmode="decimal">
+        </div>
+        <div class="tcp-field">
+          <label class="tcp-label" for="pc-w">Room Width (ft)</label>
+          <input data-agent-input="p-w" class="tcp-input" id="pc-w" type="number" value="15" min="0" step="any" inputmode="decimal">
+        </div>
+        <div class="tcp-field">
+          <label class="tcp-label" for="pc-h">Ceiling Height (ft)</label>
+          <input data-agent-input="p-h" class="tcp-input" id="pc-h" type="number" value="8" min="0" step="any" inputmode="decimal">
+        </div>
+        <div class="tcp-field">
+          <label class="tcp-label" for="pc-mode">Include Ceiling?</label>
+          <select class="tcp-input" id="pc-mode">
+            <option value="both">Walls &amp; Ceiling</option>
+            <option value="walls" selected>Walls Only</option>
+            <option value="ceiling">Ceiling Only</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="tcp-group">
+      <p class="tcp-group-name">Paint</p>
+      <div class="tcp-fields">
+        <div class="tcp-field">
+          <label class="tcp-label" for="pc-spread">Spread Rate (sq ft/gal)</label>
+          <select class="tcp-input" id="pc-spread">
+            <option value="350" selected>350 sq ft — Standard Wall / Eggshell</option>
+            <option value="400">400 sq ft — Smooth / Primed</option>
+            <option value="250">250 sq ft — Rough / Textured</option>
+            <option value="300">300 sq ft — New Drywall</option>
+          </select>
+        </div>
+        <div class="tcp-field">
+          <label class="tcp-label" for="pc-coats">Number of Coats</label>
+          <select class="tcp-input" id="pc-coats">
+            <option value="1">1 Coat</option>
+            <option value="2" selected>2 Coats (Recommended)</option>
+            <option value="3">3 Coats</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="tcp-group" style="margin-bottom:0">
+      <p class="tcp-group-name">Openings</p>
+      <div class="tcp-fields">
+        <div class="tcp-field">
+          <label class="tcp-label" for="pc-deduct">Openings Deduct (sq ft)</label>
+          <input data-agent-input="p-deduct" class="tcp-input" id="pc-deduct" type="number" value="51" min="0" step="any" inputmode="decimal">
+          <span class="tcp-hint">1 door ≈ 21 ft² · 1 window ≈ 15 ft². This job: 1 door + 2 windows = 51 ft².</span>
+        </div>
+        <div class="tcp-field">
+          <label class="tcp-label" for="pc-reset">&nbsp;</label>
+          <button id="pc-reset" class="tcp-btn tcp-btn-ghost" type="button">Reset to the bedroom example</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tcp-panel tcp-result" aria-live="polite">
+    <h2 class="tcp-panel-title" style="margin:0">Your paint</h2>
+    <p class="tcp-panel-sub">Exact gallons, and what to buy</p>
+    <div id="tcp-result-body">
+      <div class="tcp-can-row">
+        <div class="tcp-can" role="img" aria-label="Paint can filled to the exact gallons needed">
+          <div id="tcp-can-fill" class="tcp-can-fill"></div>
+          <div id="tcp-can-label" class="tcp-can-label">2.18 gal</div>
+        </div>
+        <div>
+          <p class="tcp-big"><span id="tcp-exact">2.18</span> <span class="tcp-big-unit">gal exact</span></p>
+          <p id="tcp-buy" class="tcp-buy">Buy 2 gallons + 1 quart</p>
+          <p id="tcp-buy-note" class="tcp-buy-note" hidden></p>
+        </div>
+      </div>
+      <p id="tcp-waste" class="tcp-waste">With 10% waste &amp; touch-ups: <strong>2.39 gal</strong> — buy 2 gallons + 2 quarts.</p>
+      <dl class="tcp-stats">
+        <div><dt>Ceiling area</dt><dd id="tcp-stat-ceiling">0 ft²</dd></div>
+        <div><dt>Wall area</dt><dd id="tcp-stat-walls">432 ft²</dd></div>
+        <div><dt>Net area (after openings)</dt><dd id="tcp-stat-net">381 ft²</dd></div>
+        <div><dt>Total spread (× 2 coats)</dt><dd id="tcp-stat-total">762 ft²</dd></div>
+        <div><dt>Whole gallons to buy</dt><dd id="tcp-stat-whole">3 gallons</dd></div>
+        <div><dt>Spread rate used</dt><dd id="tcp-stat-spread">350 ft²/gal</dd></div>
+      </dl>
+      <div class="tcp-actions">
+        <button id="tcp-copy" class="tcp-btn tcp-btn-primary" type="button">Copy result</button>
+      </div>
+      <p id="tcp-empty" class="tcp-empty" hidden>Enter your room dimensions above — length, width and height — and the paint appears here.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="tcp-how">
+  <h2 id="tcp-how">How it was worked out</h2>
+  <div class="tcp-flow">
+    <div class="tcp-flow-card">
+      <p class="tcp-flow-num">Step 1 · Area</p>
+      <p class="tcp-flow-title">Measure the surfaces</p>
+      <p id="tcp-fl-1" class="tcp-flow-val">432 ft² walls</p>
+      <p class="tcp-flow-sub">Walls: 2 × (12 + 15) × 8 ft. Ceiling: 12 × 15 ft, not included in walls-only mode.</p>
+    </div>
+    <div class="tcp-flow-card">
+      <p class="tcp-flow-num">Step 2 · Openings</p>
+      <p class="tcp-flow-title">Subtract what you don't paint</p>
+      <p id="tcp-fl-2" class="tcp-flow-val">381 ft² net</p>
+      <p class="tcp-flow-sub">432 − 51 ft² of openings (1 door at 21 ft², 2 windows at 15 ft² each).</p>
+    </div>
+    <div class="tcp-flow-card">
+      <p class="tcp-flow-num">Step 3 · Coats</p>
+      <p class="tcp-flow-title">Multiply by coats</p>
+      <p id="tcp-fl-3" class="tcp-flow-val">762 ft² total</p>
+      <p class="tcp-flow-sub">381 ft² × 2 coats. A colour change needs the second coat; a same-colour refresh often needs one.</p>
+    </div>
+    <div class="tcp-flow-card">
+      <p class="tcp-flow-num">Step 4 · Gallons</p>
+      <p class="tcp-flow-title">Divide by the spread rate</p>
+      <p id="tcp-fl-4" class="tcp-flow-val">2.18 gal</p>
+      <p class="tcp-flow-sub">762 ÷ 350 ft²/gal (eggshell on smooth walls). Buy 2 gallons + 1 quart.</p>
+    </div>
+  </div>
+</section>
+
+<div class="tcp-trust" role="list">
+  <span role="listitem">Free to use</span>
+  <span role="listitem">No sign-up</span>
+  <span role="listitem">Coverage rates: manufacturer typicals</span>
+  <span role="listitem">Reviewed Dec 2026</span>
+</div>
+
+<section aria-labelledby="tcp-sensitivity">
+  <h2 id="tcp-sensitivity">If the walls drink more paint</h2>
+  <p>Coverage is a range, not a promise. Here is what this same job needs at every spread rate — if you are unsure about your walls, buy for the pessimistic row and return the unopened can.</p>
+  <div class="tcp-table-wrap">
+    <table class="tcp-table" id="tcp-sens-table">
+      <caption>Gallons for this job at each coverage rate (2 coats, 762 ft² total)<small>Live — updates as you change the room · Checked Dec 2026</small></caption>
+      <thead><tr><th>Coverage (ft² per gallon)</th><th>Gallons exact</th><th>What to buy</th><th>Typical of</th></tr></thead>
+      <tbody id="tcp-sens-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="tcp-rates">
+  <h2 id="tcp-rates">Paint coverage rates (per gallon)</h2>
+  <div class="tcp-table-wrap">
+    <table class="tcp-table">
+      <caption>Coverage by surface and finish — manufacturer typicals for smooth, previously painted surfaces unless noted<small>Checked Dec 2026 · Sources: Sherwin-Williams, Benjamin Moore, Behr; always check the label on the can you buy</small></caption>
+      <thead><tr><th>Surface / finish</th><th>Coverage per gallon</th><th>First-coat note</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Surface / finish"><strong>Smooth, previously painted drywall</strong></td><td data-label="Coverage per gallon" class="mono tcp-hl">350–400 ft²</td><td data-label="First-coat note">Best case — the number on the can</td></tr>
+        <tr><td data-label="Surface / finish"><strong>Flat / matte</strong></td><td data-label="Coverage per gallon" class="mono">350–400 ft²</td><td data-label="First-coat note">Hides flaws; drinks a little more on bare spots</td></tr>
+        <tr><td data-label="Surface / finish"><strong>Eggshell / satin</strong></td><td data-label="Coverage per gallon" class="mono">350 ft²</td><td data-label="First-coat note">The standard interior finish</td></tr>
+        <tr><td data-label="Surface / finish"><strong>Semi-gloss / gloss</strong></td><td data-label="Coverage per gallon" class="mono">300–350 ft²</td><td data-label="First-coat note">Thicker film, lower spread</td></tr>
+        <tr><td data-label="Surface / finish"><strong>Primer on new drywall</strong></td><td data-label="Coverage per gallon" class="mono">300–350 ft²</td><td data-label="First-coat note">Seals the surface so topcoats spread true</td></tr>
+        <tr><td data-label="Surface / finish"><strong>Textured / knock-down</strong></td><td data-label="Coverage per gallon" class="mono">250–300 ft²</td><td data-label="First-coat note">Texture eats paint</td></tr>
+        <tr><td data-label="Surface / finish"><strong>Unfinished drywall (no primer)</strong></td><td data-label="Coverage per gallon" class="mono">250–300 ft²</td><td data-label="First-coat note">Porous — prime first or pay in paint</td></tr>
+        <tr><td data-label="Surface / finish"><strong>Masonry / brick</strong></td><td data-label="Coverage per gallon" class="mono">150–200 ft²</td><td data-label="First-coat note">Very porous; needs a masonry sealer</td></tr>
+        <tr><td data-label="Surface / finish"><strong>Exterior siding</strong></td><td data-label="Coverage per gallon" class="mono">250–350 ft²</td><td data-label="First-coat note">Weathered wood drinks more</td></tr>
+        <tr><td data-label="Surface / finish"><strong>Spray application</strong></td><td data-label="Coverage per gallon" class="mono">~20–30% less than rolling</td><td data-label="First-coat note">Overspray loss — budget for it</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tcp-chips" aria-label="Quarts and gallons conversion">
+    <span class="tcp-chip-item"><strong>1 quart</strong> = 0.25 gal</span>
+    <span class="tcp-chip-item"><strong>2 quarts</strong> = 0.5 gal</span>
+    <span class="tcp-chip-item"><strong>3 quarts</strong> = 0.75 gal</span>
+    <span class="tcp-chip-item"><strong>1 gallon</strong> = 4 quarts</span>
+    <span class="tcp-chip-item"><strong>5-gal bucket</strong> ≈ 1,750–2,000 ft²</span>
+  </div>
+</section>
+
+<section aria-labelledby="tcp-short">
+  <h2 id="tcp-short">When the estimate runs short</h2>
+  <p>The math assumes the spread rate on the can. You will need more paint when:</p>
+  <ul class="tcp-list">
+    <li><strong>The walls are textured or rough.</strong> Knock-down, orange peel and popcorn ceilings drink paint — drop to 250–300 ft²/gal (see the sensitivity table above).</li>
+    <li><strong>The drywall is new and unprimed.</strong> Bare drywall is porous; without a PVA primer the first coat mostly soaks in.</li>
+    <li><strong>Dark is going over light — or light over dark.</strong> A strong colour change usually needs a third coat, not just a second.</li>
+    <li><strong>You are spraying.</strong> Overspray loses 20–30% of the paint before it ever hits the wall.</li>
+    <li><strong>The old paint is in poor condition.</strong> Flaking, chalking or patched walls need a primer coat first, and the patches drink extra.</li>
+  </ul>
+  <div class="tcp-callout"><p><strong>Rule of thumb:</strong> if you are unsure about your walls, buy for the pessimistic row in the sensitivity table. Unopened cans go back to the store — a mid-job trip to buy more paint costs more than the can.</p></div>
+</section>
+
+<section aria-labelledby="tcp-example">
+  <h2 id="tcp-example">Worked example: paint for a 12 × 15 ft bedroom</h2>
+  <p>A homeowner wants to repaint a 12 ft × 15 ft bedroom with 8 ft ceilings. The room has 1 standard door (21 ft²) and 2 standard windows (15 ft² each). Two coats of eggshell paint, rated 350 ft² per gallon.</p>
+  <ol class="tcp-steps">
+    <li><strong>Wall area:</strong> perimeter 2 × (12 + 15) = 54 ft; 54 × 8 ft = <strong>432 ft²</strong> of wall.</li>
+    <li><strong>Subtract the openings:</strong> 1 door (21 ft²) + 2 windows (30 ft²) = 51 ft². Net area: 432 − 51 = <strong>381 ft²</strong>.</li>
+    <li><strong>Multiply by coats:</strong> 381 × 2 coats = <strong>762 ft²</strong> of total spread.</li>
+    <li><strong>Divide by the spread rate:</strong> 762 ÷ 350 = <strong>2.18 gallons</strong> exact.</li>
+    <li><strong>Buy:</strong> 2 gallons + 1 quart (2.25 gal covers 2.18). With 10% waste: 2.39 gal — buy 2 gallons + 2 quarts.</li>
+  </ol>
+  <p>Try it above — the calculator is pre-filled with this exact job.</p>
+</section>
+
+<section aria-labelledby="tcp-guide">
+  <h2 id="tcp-guide">How to estimate paint in 4 steps</h2>
+  <ol class="tcp-steps">
+    <li><strong>Measure the room</strong> — length, width and ceiling height. Walls are 2 × (length + width) × height; the ceiling is length × width.</li>
+    <li><strong>Subtract the openings</strong> — about 21 ft² per door and 15 ft² per window, or type your own total.</li>
+    <li><strong>Multiply by the coats</strong> — two coats is standard for a colour change; one coat is enough for a same-colour refresh.</li>
+    <li><strong>Divide by the spread rate</strong> — 350 ft²/gal for eggshell on smooth walls, less for texture, and round the buy up to whole gallons plus quarts.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="tcp-faq">
+  <h2 id="tcp-faq">Paint coverage — frequently asked questions</h2>
+  <div class="tcp-faq">
+    <details class="tcp-faq-item"><summary>How many square feet does a gallon of paint cover?</summary><p>On smooth, previously painted walls, a gallon covers 350 to 400 square feet. Textured walls drop to 250–300, and bare masonry to 150–200. Always check the label — the manufacturer prints the coverage for that exact product.</p></details>
+    <details class="tcp-faq-item"><summary>How many gallons do I need for a 12×15 bedroom?</summary><p>Two coats of eggshell on the walls: 2.18 gallons exact — buy 2 gallons and 1 quart. That assumes 8 ft ceilings and one door plus two windows (51 sq ft of openings).</p></details>
+    <details class="tcp-faq-item"><summary>How many quarts are in a gallon?</summary><p>Four. If the math leaves a fraction of a gallon, buy quarts for the remainder instead of a whole extra gallon — 2 gallons + 1 quart covers 2.18 gallons, for example.</p></details>
+    <details class="tcp-faq-item"><summary>Do I need primer on new drywall?</summary><p>Yes — a PVA drywall primer. Unprimed drywall is porous and drinks paint at 250–300 square feet per gallon, and the finish looks patchy. A primer coat spreads 300–350 and lets the topcoats cover at their rated rate.</p></details>
+    <details class="tcp-faq-item"><summary>Should I add extra for waste?</summary><p>Add 10% on smooth walls and 15–20% on textured or rough surfaces, for roller absorption, cutting-in and touch-ups. The result panel shows a waste-adjusted figure for your job.</p></details>
+    <details class="tcp-faq-item"><summary>Does the ceiling need different paint?</summary><p>Ceiling paint is formulated dead flat and is usually cheaper than wall paint. This calculator includes the ceiling in "Walls &amp; Ceiling" mode — buy ceiling paint for the ceiling and wall paint for the walls.</p></details>
+  </div>
+  <p class="tcp-updated">Last reviewed: <time datetime="2026-12-06">6 December 2026</time> · Sources: manufacturer typicals (Sherwin-Williams, Benjamin Moore, Behr). This page is an estimator, not a quote — coverage varies by product, surface and application, so check the label on the can you buy.</p>
+</section>
+
+<div class="tcp-sticky" aria-hidden="true"><span><strong id="tcp-sticky-gal">2.18 gal</strong> <span id="tcp-sticky-buy">· Buy 2 gal + 1 qt</span></span><span>TradeConvert Paint</span></div>
+<div class="tcp-sticky-spacer" aria-hidden="true"></div>
+
+<script>
+(function () {
+  "use strict";
+  /* ---- paint math — pure functions (exposed on window.__tcp for testing) ---- */
+  var TCP_RATES = [400, 350, 300, 250, 200, 150];
+  var TCP_RATE_LABELS = {
+    400: 'Smooth, premium flat',
+    350: 'Smooth walls, eggshell',
+    300: 'New drywall / semi-gloss',
+    250: 'Textured / knock-down',
+    200: 'Heavy texture / masonry',
+    150: 'Rough stucco, bare masonry'
+  };
+  var TCP_THEMES = ['ember', 'cream', 'navy', 'blue'];
+  var CANONICAL = { l: 12, w: 15, h: 8, spread: 350, deduct: 51, coats: 2, mode: 'walls' };
+
+  function tcpRound2(x) { return Math.round(x * 100) / 100; }
+  function tcpAreas(l, w, h, mode) {
+    var ceiling = mode === 'walls' ? 0 : l * w;
+    var walls = mode === 'ceiling' ? 0 : 2 * (l + w) * h;
+    return { ceiling: ceiling, walls: walls };
+  }
+  function tcpBuy(exact) {
+    /* Live-bug fix: a fraction just under 1 gallon (e.g. 2.999 gal) made the
+       live page say "Buy 2 Gal + 4 Quarts". Four quarts IS a gallon. */
+    if (!(exact > 0)) return { text: '', note: '', empty: true, whole: 0, quarts: 0 };
+    var whole = Math.floor(exact + 1e-9);
+    var frac = exact - whole;
+    var quarts = Math.ceil(frac * 4 - 1e-9);
+    if (quarts >= 4) {
+      return { text: 'Buy exactly ' + (whole + 1) + ((whole + 1) === 1 ? ' gallon' : ' gallons'), note: '', empty: false, whole: whole + 1, quarts: 0 };
+    }
+    if (quarts === 0) {
+      return { text: 'Buy exactly ' + whole + (whole === 1 ? ' gallon' : ' gallons'), note: '', empty: false, whole: whole, quarts: 0 };
+    }
+    if (quarts === 3 && whole > 0) {
+      /* Live page claimed "(Cheaper than adding quarts!)" — a price claim with
+         no data behind it. Reworded to the honest version. */
+      return { text: 'Buy ' + (whole + 1) + ' gallons', note: 'Three quarts is nearly a gallon — buy the gallon and keep the extra for touch-ups.', empty: false, whole: whole + 1, quarts: 0 };
+    }
+    if (whole === 0) {
+      return { text: 'Buy ' + quarts + (quarts === 1 ? ' quart' : ' quarts'), note: '', empty: false, whole: 0, quarts: quarts };
+    }
+    return { text: 'Buy ' + whole + (whole === 1 ? ' gallon' : ' gallons') + ' + ' + quarts + (quarts === 1 ? ' quart' : ' quarts'), note: '', empty: false, whole: whole, quarts: quarts };
+  }
+  function tcpCalc(input) {
+    var l = input.l, w = input.w, h = input.h;
+    var a = tcpAreas(l, w, h, input.mode);
+    var net = Math.max(0, a.ceiling + a.walls - input.deduct);
+    var total = net * input.coats;
+    var exact = total / input.spread;
+    var buy = tcpBuy(exact);
+    var wasteExact = exact * 1.10;
+    var wasteBuy = tcpBuy(wasteExact);
+    return {
+      ceiling: a.ceiling, walls: a.walls, net: net, total: total,
+      exact: tcpRound2(exact), exactRaw: exact,
+      wholeBuy: Math.ceil(exact - 1e-9),
+      buyText: buy.text, buyNote: buy.note, empty: buy.empty,
+      wasteExact: tcpRound2(wasteExact), wasteBuyText: wasteBuy.text,
+      spread: input.spread, coats: input.coats, mode: input.mode,
+      deduct: input.deduct, l: l, w: w, h: h
+    };
+  }
+  function tcpSensitivity(total) {
+    return TCP_RATES.map(function (rate) {
+      var exact = total / rate;
+      return { coverage: rate, exact: tcpRound2(exact), buy: tcpBuy(exact).text, label: TCP_RATE_LABELS[rate] };
+    });
+  }
+  if (typeof window !== 'undefined') {
+    window.__tcp = {
+      TCP_RATES: TCP_RATES, CANONICAL: CANONICAL,
+      tcpRound2: tcpRound2, tcpAreas: tcpAreas, tcpBuy: tcpBuy,
+      tcpCalc: tcpCalc, tcpSensitivity: tcpSensitivity
+    };
   }
 
-  window.addEventListener('DOMContentLoaded', calcPaint);
+  /* ---- DOM wiring (skipped when there is no page, e.g. Node tests) ---- */
+  function $(id) { return document.getElementById(id); }
+  function fmt0(n) { return Math.round(n).toString(); }
+  function fmt2(n) { return n.toFixed(2); }
+  function readNum(id, fallback) {
+    var v = parseFloat($(id).value);
+    return (isNaN(v) || v < 0) ? fallback : v;
+  }
+
+  function renderSensitivity(r, spread) {
+    var body = $('tcp-sens-body');
+    var rows = tcpSensitivity(r.total);
+    var html = '';
+    rows.forEach(function (row) {
+      var hl = row.coverage === spread ? ' class="tcp-row-hl"' : '';
+      html += '<tr' + hl + '><td data-label="Coverage (ft² per gallon)" class="mono">' + row.coverage + ' ft²/gal</td>' +
+        '<td data-label="Gallons exact" class="mono">' + fmt2(row.exact) + ' gal</td>' +
+        '<td data-label="What to buy">' + row.buy.replace(/^Buy /, '') + '</td>' +
+        '<td data-label="Typical of">' + row.label + '</td></tr>';
+    });
+    body.innerHTML = html;
+    var cap = document.querySelector('#tcp-sens-table caption');
+    if (cap && cap.firstChild) {
+      cap.firstChild.textContent = 'Gallons for this job at each coverage rate (' + r.coats +
+        (r.coats === 1 ? ' coat' : ' coats') + ', ' + fmt0(r.total) + ' ft² total)';
+    }
+  }
+
+  function calcPaint() {
+    var input = {
+      l: readNum('pc-l', 0), w: readNum('pc-w', 0), h: readNum('pc-h', 0),
+      spread: parseFloat($('pc-spread').value) || 350,
+      deduct: readNum('pc-deduct', 0),
+      coats: parseInt($('pc-coats').value, 10) || 2,
+      mode: $('pc-mode').value
+    };
+    var r = tcpCalc(input);
+    var empty = r.empty;
+
+    /* can + big number */
+    var fillPct = empty ? 0 : Math.min(100, (r.exactRaw / Math.max(1, r.wholeBuy)) * 100);
+    $('tcp-can-fill').style.height = fillPct.toFixed(1) + '%';
+    $('tcp-can-label').textContent = empty ? '—' : fmt2(r.exact) + ' gal';
+    $('tcp-exact').textContent = empty ? '0.00' : fmt2(r.exact);
+    $('tcp-buy').textContent = empty ? '' : r.buyText;
+    $('tcp-buy').hidden = empty;
+    var noteEl = $('tcp-buy-note');
+    if (!empty && r.buyNote) { noteEl.textContent = r.buyNote; noteEl.hidden = false; }
+    else { noteEl.hidden = true; }
+    var wasteEl = $('tcp-waste');
+    if (empty) { wasteEl.hidden = true; }
+    else {
+      wasteEl.innerHTML = 'With 10% waste &amp; touch-ups: <strong>' + fmt2(r.wasteExact) +
+        ' gal</strong> — ' + r.wasteBuyText.charAt(0).toLowerCase() + r.wasteBuyText.slice(1) + '.';
+      wasteEl.hidden = false;
+    }
+    $('tcp-empty').hidden = !empty;
+
+    /* stats */
+    $('tcp-stat-ceiling').textContent = fmt0(r.ceiling) + ' ft²';
+    $('tcp-stat-walls').textContent = fmt0(r.walls) + ' ft²';
+    $('tcp-stat-net').textContent = fmt0(r.net) + ' ft²';
+    $('tcp-stat-total').textContent = fmt0(r.total) + ' ft²';
+    $('tcp-stat-whole').textContent = empty ? '—' : r.wholeBuy + (r.wholeBuy === 1 ? ' gallon' : ' gallons');
+    $('tcp-stat-spread').textContent = r.spread + ' ft²/gal';
+
+    /* flow cards */
+    $('tcp-fl-1').textContent = fmt0(r.walls) + ' ft² walls' + (r.mode === 'both' ? ' + ' + fmt0(r.ceiling) + ' ft² ceiling' : r.mode === 'ceiling' ? '' : '');
+    if (r.mode === 'ceiling') $('tcp-fl-1').textContent = fmt0(r.ceiling) + ' ft² ceiling';
+    $('tcp-fl-2').textContent = fmt0(r.net) + ' ft² net';
+    $('tcp-fl-3').textContent = fmt0(r.total) + ' ft² total';
+    $('tcp-fl-4').textContent = empty ? '—' : fmt2(r.exact) + ' gal';
+    var subs = document.querySelectorAll('.tcp-flow-card .tcp-flow-sub');
+    if (subs[0]) subs[0].textContent = 'Walls: 2 × (' + fmt0(r.l) + ' + ' + fmt0(r.w) + ') × ' + fmt0(r.h) + ' ft' +
+      (r.mode === 'both' ? '; ceiling: ' + fmt0(r.l) + ' × ' + fmt0(r.w) + ' ft.' : r.mode === 'ceiling' ? ' (ceiling only).' : '.');
+    if (subs[1]) subs[1].textContent = fmt0(r.ceiling + r.walls) + ' − ' + fmt0(r.deduct) + ' ft² of openings.';
+    if (subs[2]) subs[2].textContent = fmt0(r.net) + ' ft² × ' + r.coats + (r.coats === 1 ? ' coat.' : ' coats.');
+    if (subs[3]) subs[3].textContent = empty ? 'Enter your room dimensions to see the math.' :
+      fmt0(r.total) + ' ÷ ' + r.spread + ' ft²/gal (spread rate). ' + r.buyText + '.';
+
+    /* sensitivity */
+    renderSensitivity(r, r.spread);
+
+    /* sticky bar */
+    $('tcp-sticky-gal').textContent = empty ? '—' : fmt2(r.exact) + ' gal';
+    $('tcp-sticky-buy').textContent = empty ? '' : '· ' + r.buyText.replace(/^Buy /, 'Buy ');
+  }
+
+  function copyResult() {
+    var input = {
+      l: readNum('pc-l', 0), w: readNum('pc-w', 0), h: readNum('pc-h', 0),
+      spread: parseFloat($('pc-spread').value) || 350,
+      deduct: readNum('pc-deduct', 0),
+      coats: parseInt($('pc-coats').value, 10) || 2,
+      mode: $('pc-mode').value
+    };
+    var r = tcpCalc(input);
+    var modeWord = r.mode === 'both' ? 'walls & ceiling' : r.mode === 'walls' ? 'walls only' : 'ceiling only';
+    var text = r.empty
+      ? 'Paint estimator: enter room dimensions to calculate gallons. tradeconvert.pro/paint/'
+      : 'Paint: ' + fmt0(r.l) + '×' + fmt0(r.w) + ' ft room, ' + fmt0(r.h) + ' ft ceilings, ' + modeWord +
+        ', ' + r.coats + (r.coats === 1 ? ' coat' : ' coats') + ' at ' + r.spread + ' ft²/gal — ' +
+        fmt0(r.net) + ' ft² net, ' + fmt0(r.total) + ' ft² total, ' + fmt2(r.exact) + ' gal exact. ' +
+        r.buyText + '. With 10% waste: ' + fmt2(r.wasteExact) + ' gal. tradeconvert.pro/paint/';
+    var btn = $('tcp-copy');
+    function done(ok) {
+      btn.textContent = ok ? 'Copied ✓' : 'Copy failed — select the text manually';
+      setTimeout(function () { btn.textContent = 'Copy result'; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  }
+
+  function resetExample() {
+    $('pc-l').value = String(CANONICAL.l);
+    $('pc-w').value = String(CANONICAL.w);
+    $('pc-h').value = String(CANONICAL.h);
+    $('pc-spread').value = String(CANONICAL.spread);
+    $('pc-deduct').value = String(CANONICAL.deduct);
+    $('pc-coats').value = String(CANONICAL.coats);
+    $('pc-mode').value = CANONICAL.mode;
+    calcPaint();
+  }
+
+  function applyTheme(name) {
+    var page = document.querySelector('.tcp-page');
+    if (TCP_THEMES.indexOf(name) === -1) name = 'ember';
+    page.setAttribute('data-theme', name);
+    var btns = document.querySelectorAll('[data-tcp-theme]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-tcp-theme') === name));
+    }
+    try { localStorage.setItem('tcp-theme', name); } catch (e) { /* private mode */ }
+  }
+
+  function init() {
+    var saved = null;
+    try { saved = localStorage.getItem('tcp-theme'); } catch (e) { saved = null; }
+    applyTheme(saved || 'ember');
+    var btns = document.querySelectorAll('[data-tcp-theme]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () { applyTheme(this.getAttribute('data-tcp-theme')); });
+    }
+    ['pc-l', 'pc-w', 'pc-h', 'pc-deduct'].forEach(function (id) {
+      $(id).addEventListener('input', calcPaint);
+    });
+    ['pc-spread', 'pc-coats', 'pc-mode'].forEach(function (id) {
+      $(id).addEventListener('change', calcPaint);
+    });
+    $('tcp-copy').addEventListener('click', copyResult);
+    $('pc-reset').addEventListener('click', resetExample);
+    calcPaint();
+  }
+
+  if (typeof document !== 'undefined' && document.getElementById && document.getElementById('pc-l')) {
+    init();
+  }
+})();
 </script>
-
-<main class="site-wrapper">
-    <div class="page-hero">
-      <h1>Paint Coverage Calculator — Gallon &amp; Quart Estimator</h1>
-      <p class="hero-desc">Estimate the exact amount of paint needed for your next renovation. Calculates wall and ceiling areas, opening deductions, and recommends matching container sizes.</p>
-    </div>
-
-    <div class="answer-capsule">
-      <p>A single <strong>gallon of quality paint</strong> typically covers between <strong>350 and 400 square feet</strong> on smooth, primed walls. For textured surfaces, new drywall, or dark colors, coverage decreases to <strong>250 to 300 square feet per gallon</strong>. There are exactly <strong>4 quarts in a gallon</strong>.</p>
-    </div>
-
-    <div class="content-grid">
-      <main>
-        <div class="tool-card">
-          <div class="tool-card-header">
-            <div class="tool-card-title">Interior Paint Estimator</div>
-            <div class="tool-card-sub">Multi-Coat Spread Sizing &amp; Deductions</div>
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px">
-            <div class="input-group">
-              <label class="input-label" for="p-l">Room Length (ft)</label>
-              <input data-agent-input="p-l" aria-label="Input field for Room Length (ft)" class="input-field" id="p-l" type="number" value="16" oninput="calcPaint()">
-            </div>
-            <div class="input-group">
-              <label class="input-label" for="p-w">Room Width (ft)</label>
-              <input data-agent-input="p-w" aria-label="Input field for Room Width (ft)" class="input-field" id="p-w" type="number" value="12" oninput="calcPaint()">
-            </div>
-          </div>
-          
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px">
-            <div class="input-group">
-              <label class="input-label" for="p-h">Ceiling Height (ft)</label>
-              <input data-agent-input="p-h" aria-label="Input field for Ceiling Height (ft)" class="input-field" id="p-h" type="number" value="8" oninput="calcPaint()">
-            </div>
-            <div class="input-group">
-              <label class="input-label" for="p-spread">Spread Rate (sq ft/gal)</label>
-              <select class="input-field" id="p-spread" onchange="calcPaint()">
-                <option value="350" selected="">350 sq ft (Standard Wall)</option>
-                <option value="400">400 sq ft (Smooth/Primed)</option>
-                <option value="250">250 sq ft (Rough/Textured)</option>
-                <option value="300">300 sq ft (New Drywall)</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px; margin-bottom:20px">
-            <div class="input-group">
-              <label class="input-label" for="p-deduct">Openings Deduct (sq ft)</label>
-              <input data-agent-input="p-deduct" aria-label="Input field for Openings Deduct (sq ft)" class="input-field" id="p-deduct" type="number" value="40" oninput="calcPaint()">
-            </div>
-            <div class="input-group">
-              <label class="input-label" for="p-coats">Number of Coats</label>
-              <select class="input-field" id="p-coats" onchange="calcPaint()">
-                <option value="1">1 Coat</option>
-                <option value="2" selected="">2 Coats (Recommended)</option>
-                <option value="3">3 Coats</option>
-              </select>
-            </div>
-            <div class="input-group">
-              <label class="input-label" for="p-mode">Include Ceiling?</label>
-              <select class="input-field" id="p-mode" onchange="calcPaint()">
-                <option value="both" selected="">Walls &amp; Ceiling</option>
-                <option value="walls">Walls Only</option>
-                <option value="ceiling">Ceiling Only</option>
-              </select>
-            </div>
-          </div>
-          
-          <div class="section-head">Calculated Paint Output</div>
-          <div class="chart-grid">
-            <div class="chart-cell header">Area Specification</div>
-            <div class="chart-cell header">Surface Sq Ft</div>
-            <div class="chart-cell header">Total Spread Area</div>
-            <div class="chart-cell header">Recommended Buy</div>
-            
-            <div class="chart-cell"><span class="cv-from">Ceiling Surface Area</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-p-ceiling">192 ft²</span></div>
-            <div class="chart-cell"><span class="cv-from">Wall Surface Area</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-p-walls">448 ft²</span></div>
-            
-            <div class="chart-cell"><span class="cv-from">Net Total Surface Area</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-p-net">600 ft²</span></div>
-            <div class="chart-cell"><span class="cv-from">Required Paint</span></div>
-            <div class="chart-cell"><span class="cv-to" style="font-weight:700; color:var(--accent);" id="out-p-gallons">4 Gallons</span></div>
-          </div>
-
-          <div style="margin-top:20px; padding:12px; background:var(--paper3); border-radius:4px; font-size:12px; display:flex; justify-content:space-between; border:1px solid var(--rule);">
-            <span><strong>Smart Purchase breakdown:</strong> <span id="out-p-quarts">Exact: 3.43 Gallons (Buy 3 Gallons + 2 Quarts)</span></span>
-            <span style="font-weight:700; color:#15803d;">✔ ESTIMATED</span>
-          </div>
-        </div>
-
-        <h2>Standard Paint Math Formulas</h2>
-        <p>This paint estimator calculates total geometric area and adjusts for coat multipliers and surface texture profiles:</p>
-        
-        <div class="formula-box">
-          <strong>Geometric Area Calculations:</strong><br>
-          <span class="mono">Ceiling Area = Length × Width</span><br>
-          <span class="mono">Wall Area = 2 × (Length + Width) × Ceiling Height</span><br>
-          <span class="mono">Total Net Area = (Ceiling Area + Wall Area) - Deductible Openings</span><br>
-          <span class="mono">Total Spread Area = Total Net Area × Number of Coats</span><br>
-          <span class="mono">Total Gallons Needed = Total Spread Area ÷ Spread Rate per Gallon</span>
-        </div>
-
-        <h2>Paint Coverage Standards (per Gallon)</h2>
-        <div class="ref-table-wrap">
-          <table class="ref-table">
-            <thead>
-              <tr>
-                <th>Surface Condition</th>
-                <th>Standard Spread Rate</th>
-                <th>Recommended Primer</th>
-                <th>Drying Time</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style="font-weight:600;">Smooth/Primed Wall</td>
-                <td class="mono">350 - 400 sq ft</td>
-                <td>Self-priming paint typically okay.</td>
-                <td>2 - 4 hours</td>
-              </tr>
-              <tr>
-                <td style="font-weight:600;">Rough/Textured Wall</td>
-                <td class="mono">250 - 300 sq ft</td>
-                <td>High-build primer recommended.</td>
-                <td>4 hours</td>
-              </tr>
-              <tr>
-                <td style="font-weight:600;">Unfinished Drywall</td>
-                <td class="mono">250 - 300 sq ft</td>
-                <td>PVA drywall primer (Mandatory!).</td>
-                <td>2 hours</td>
-              </tr>
-              <tr>
-                <td style="font-weight:600;">Masonry / Brick</td>
-        <td class="mono">150 - 200 sq ft</td>
-                <td>Alkali-resistant masonry sealer.</td>
-                <td>8 hours</td>
-              </tr>
-            </tbody>
-            <caption>Standard wall covering spreads based on paint textures.</caption>
-          </table>
-        </div>
-
-        <div class="rule-single"></div>
-        
-        <h2>Field Scenario: Quart vs Gallon Math</h2>
-        <p>A common estimating hurdle on the job site is breaking down fractional coverage into actual cans of paint you can buy. For example, if a gallon of paint covers a fraction of a wall, how many quarts of paint are needed for the entire wall? Because there are exactly <strong>4 quarts in a gallon</strong>, we can easily extrapolate the math:</p>
-        <ul>
-          <li>If 1 gallon covers <strong>half (1/2)</strong> of a wall, you need 2 gallons total. This equals exactly <strong>8 quarts</strong> of paint for the entire wall.</li>
-          <li>If 1 gallon covers <strong>1/3</strong> of a wall, you need 3 gallons, which equals <strong>12 quarts</strong> of paint.</li>
-          <li>If 1 gallon covers <strong>1/4</strong> of a wall, you need 4 gallons, which equals <strong>16 quarts</strong> of paint.</li>
-        </ul>
-        <p>This same logic applies to large-scale <strong>5 gallon paint coverage</strong>. A single 5-gallon bucket typically covers up to 1,750 to 2,000 square feet depending on the texture. If you are using a <strong>ceiling paint calculator</strong> to estimate coverage for a large commercial drop ceiling, dividing the total room ceiling square footage by 1,750 will give you the exact number of 5-gallon pails to order, minimizing <strong>paint quart coverage</strong> waste on large jobs.</p>
-      </main>
-
-      <aside class="sidebar">
-        <div class="sidebar-card gold-top">
-          <div class="sidebar-title">Quart Optimization</div>
-          <div class="prose" style="font-size:12px">
-            <p><strong>Cost-Saving Tip:</strong> If your calculation requires 3.1 gallons, do not buy 4 full gallons! Buying 3 gallons and 1 quart is significantly cheaper and reduces leftover waste.</p>
-          </div>
-        </div>
-        <div class="trade-tip">
-          <strong>Field Note</strong>
-          Write down the paint brand, base type, and color mixing code formula on a piece of painter's tape and stick it behind the light switch plate in the room for future touch-ups!
-        </div>
-      </aside>
-    </div>
-  </main>
+</div>

@@ -12,240 +12,798 @@ breadcrumbs:
 ---
 <script type="application/ld+json">
 {
-"@context": "https://schema.org",
-"@type": "SoftwareApplication",
-"name": "TradeConvert Roofing Calculator",
-"applicationCategory": "BusinessApplication",
-"operatingSystem": "Web Browser",
-"url": "https://tradeconvert.pro/roofing/",
-"description": "Professional roof square, slope, and shingle bundle estimator.",
-"offers": {
-  "@type": "Offer",
-  "price": "0",
-  "priceCurrency": "USD"
-}
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TradeConvert Roofing Shingle & Square Calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://tradeconvert.pro/roofing/",
+  "description": "Roofing calculator: roof surface area from footprint and pitch, roofing squares, shingle bundles with waste allowance, underlayment rolls, starter and ridge cap estimate, and a pitch multiplier reference table.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": "Roof area from footprint and pitch, roofing squares, shingle bundles with waste allowance, underlayment rolls for synthetic and felt, starter and ridge cap estimate, pitch multiplier table"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many bundles of shingles are in a square?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Three, for standard 3-tab and most architectural (laminated) asphalt shingles — each bundle covers about 33.3 square feet, and a square is 100 square feet of roof. Heavier designer lines run 4 or even 5 bundles per square, so check the wrapper on the shingle you actually buy. One common line, Owens Corning Duration, covers 98.4 square feet per square — a 1.6% shortfall the waste allowance absorbs." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many bundles of shingles do I need for a 30x24 ft roof at 4/12 pitch?",
+      "acceptedAnswer": { "@type": "Answer", "text": "29 bundles. A 30 by 24 ft building with 12 inch overhangs has 832 square feet of footprint; the 4/12 slope factor of 1.0541 makes it 877 square feet of roof, or 8.77 squares. With a 10% waste allowance that is 965 square feet to cover, and 965 divided by 33.3 square feet per bundle is 28.94 — round up to 29 bundles." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a roofing square?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A roofing square is 100 square feet of roof surface — a 10 by 10 ft patch. Roofing materials are priced and sold by the square: a 2,000 square foot roof is 20 squares, or 60 bundles of standard shingles before waste." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does roof pitch change the area?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A pitched roof is bigger than the footprint under it. Multiply the footprint by the slope factor, the square root of (1 + (rise divided by 12) squared). A 6/12 roof has 11.8% more surface than its footprint; a steep 12/12 roof has 41.4% more. The pitch table on this page lists the factor for every pitch from 3/12 to 12/12." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much waste should I add for shingles?",
+      "acceptedAnswer": { "@type": "Answer", "text": "10% for a simple gable roof, 15% for a hip roof or one with valleys, and 15–20% for a cut-up roof with dormers, skylights or many valleys. The waste covers starter strips, ridge caps, cutting at hips and valleys, and breakage." }
+    },
+    {
+      "@type": "Question",
+      "name": "What else do I need besides the shingles?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Underlayment (one synthetic roll covers about 1,000 square feet; No. 15 felt covers 400 square feet a roll), starter strip and ridge cap (about 1 bundle per 100 linear feet of eave, rake and ridge combined), drip edge, and nails — about 320 per square, 4 per shingle. This calculator lists all of them for your job." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tradeconvert.pro/" },
+    { "@type": "ListItem", "position": 2, "name": "Roofing Shingle & Square Calculator", "item": "https://tradeconvert.pro/roofing/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://tradeconvert.pro/roofing/",
+  "url": "https://tradeconvert.pro/roofing/",
+  "name": "Roofing Shingle & Square Calculator | TradeConvert",
+  "description": "Calculate roofing squares and shingle bundles based on roof length, width, and pitch rise-to-run slope multipliers. Includes starter strip math.",
+  "inLanguage": "en",
+  "dateModified": "2026-12-06"
+}
+</script>
+
+<div class="tcs-page" data-theme="ember">
+<style>
+/* ---- TradeConvert roofing shingles — page-scoped styles (all under .tcs-page) ---- */
+.tcs-page{box-sizing:border-box;max-width:1080px;margin:0 auto;padding:clamp(16px,4vw,40px);border-radius:20px;background:var(--tcs-bg);color:var(--tcs-text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.tcs-page *{box-sizing:border-box}
+.tcs-page[data-theme="ember"]{--tcs-bg:#232323;--tcs-bg2:#2B2724;--tcs-card:#2E2A26;--tcs-text:#EDE3CE;--tcs-muted:#C9BFA6;--tcs-border:#4A4238;--tcs-accent:#C75B2A;--tcs-accent-ink:#FFFFFF;--tcs-accent-soft:rgba(199,91,42,.16);--tcs-focus:#F5EFE0;--tcs-chip-bg:#191613}
+.tcs-page[data-theme="cream"]{--tcs-bg:#F6F1E7;--tcs-bg2:#EFE7D6;--tcs-card:#FFFDF7;--tcs-text:#141414;--tcs-muted:#5C5546;--tcs-border:#D8CDB2;--tcs-accent:#C75B2A;--tcs-accent-ink:#FFFFFF;--tcs-accent-soft:rgba(199,91,42,.12);--tcs-focus:#141414;--tcs-chip-bg:#141414}
+.tcs-page[data-theme="navy"]{--tcs-bg:#FFFFFF;--tcs-bg2:#F2F5F9;--tcs-card:#FFFFFF;--tcs-text:#0F2A4A;--tcs-muted:#4A6076;--tcs-border:#CBD8E4;--tcs-accent:#FF2E7E;--tcs-accent-ink:#FFFFFF;--tcs-accent-soft:rgba(255,46,126,.10);--tcs-focus:#0F2A4A;--tcs-chip-bg:#0F2A4A}
+.tcs-page[data-theme="blue"]{--tcs-bg:#232323;--tcs-bg2:#262B33;--tcs-card:#2A2F38;--tcs-text:#EDE3CE;--tcs-muted:#C9BFA6;--tcs-border:#3E4756;--tcs-accent:#2563EB;--tcs-accent-ink:#FFFFFF;--tcs-accent-soft:rgba(37,99,235,.20);--tcs-focus:#F5EFE0;--tcs-chip-bg:#191613}
+.tcs-page a{color:var(--tcs-accent)}
+.tcs-page :focus-visible{outline:3px solid var(--tcs-focus);outline-offset:2px;border-radius:4px}
+.tcs-page h1.tcs-h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.15;margin:.35rem 0 .6rem;letter-spacing:-.01em}
+.tcs-page h2{font-size:1.35rem;line-height:1.3;margin:2.4rem 0 .6rem;display:flex;align-items:center;gap:.55rem}
+.tcs-page h2::before{content:"";width:11px;height:11px;background:var(--tcs-accent);border-radius:50%;flex:none}
+.tcs-page p{margin:.5rem 0 1rem}
+.tcs-page .tcs-eyebrow{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tcs-accent)}
+.tcs-page .tcs-lede{font-size:1.08rem;color:var(--tcs-muted);max-width:62ch;margin-bottom:1.2rem}
+/* theme switcher */
+.tcs-page .tcs-themes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 1.6rem}
+.tcs-page .tcs-themes-label{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tcs-muted);margin-right:4px}
+.tcs-page .tcs-theme-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--tcs-border);border-radius:999px;background:transparent;color:var(--tcs-text);font:inherit;font-size:.9rem;cursor:pointer}
+.tcs-page .tcs-theme-btn[aria-pressed="true"]{border-color:var(--tcs-accent);background:var(--tcs-accent-soft)}
+.tcs-page .tcs-swatch{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid var(--tcs-border)}
+/* quick-answer strip */
+.tcs-page .tcs-strip{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center;background:var(--tcs-card);border:1px solid var(--tcs-border);border-left:6px solid var(--tcs-accent);border-radius:16px;padding:clamp(18px,3vw,28px);margin:0 0 1.6rem}
+.tcs-page .tcs-strip-kicker{margin:0 0 .3rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tcs-accent)}
+.tcs-page .tcs-strip-big{font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:1.3;margin:0 0 .6rem}
+.tcs-page .tcs-strip-sub{margin:0;color:var(--tcs-muted);font-size:.98rem}
+.tcs-page .tcs-profile-label{font-size:.82rem;font-weight:700;color:var(--tcs-muted);margin:0 0 6px}
+.tcs-page .tcs-profile{width:100%;height:auto;display:block}
+.tcs-page .tcs-profile .tcs-roof-line{stroke:var(--tcs-accent);stroke-width:3;fill:none;stroke-linecap:round}
+.tcs-page .tcs-profile .tcs-roof-dim{stroke:var(--tcs-muted);stroke-width:1;stroke-dasharray:4 3;fill:none}
+.tcs-page .tcs-profile text{fill:var(--tcs-muted);font-size:11px;font-family:inherit}
+.tcs-page .tcs-profile .tcs-roof-num{fill:var(--tcs-accent);font-weight:800;font-size:13px}
+/* tool split: inputs left, order slip right */
+.tcs-page .tcs-tool{display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:start;margin:0 0 1rem}
+.tcs-page .tcs-panel{background:var(--tcs-card);border:1px solid var(--tcs-border);border-radius:16px;padding:clamp(18px,3vw,26px)}
+.tcs-page .tcs-panel-title{font-size:1.2rem;margin:0 0 .2rem}
+.tcs-page .tcs-panel-sub{margin:0 0 1.2rem;color:var(--tcs-muted);font-size:.92rem}
+.tcs-page .tcs-group{margin-bottom:1.2rem}
+.tcs-page .tcs-group-name{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tcs-accent);margin:0 0 10px}
+.tcs-page .tcs-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tcs-page .tcs-fields-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.tcs-page .tcs-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tcs-page .tcs-label{font-size:.88rem;font-weight:700}
+.tcs-page .tcs-input{min-height:48px;width:100%;padding:10px 12px;border:1px solid var(--tcs-border);border-radius:10px;background:var(--tcs-bg);color:var(--tcs-text);font:inherit;font-size:1rem}
+.tcs-page .tcs-hint{font-size:.85rem;color:var(--tcs-muted)}
+.tcs-page .tcs-tool-badge{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tcs-accent-ink);background:var(--tcs-accent);border-radius:999px;padding:8px 14px;white-space:nowrap}
+/* live roof diagram */
+.tcs-page .tcs-roof{width:100%;height:auto;display:block;margin:.2rem 0 .4rem}
+.tcs-page .tcs-roof .tcs-roof-line{stroke:var(--tcs-accent);stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tcs-page .tcs-roof .tcs-roof-base{stroke:var(--tcs-border);stroke-width:2;fill:none}
+.tcs-page .tcs-roof .tcs-roof-dim{stroke:var(--tcs-muted);stroke-width:1;stroke-dasharray:4 3;fill:none}
+.tcs-page .tcs-roof text{fill:var(--tcs-muted);font-size:11px;font-family:inherit}
+.tcs-page .tcs-roof .tcs-roof-num{fill:var(--tcs-accent);font-weight:800;font-size:13px}
+.tcs-page .tcs-roof-cap{text-align:center;font-size:.9rem;color:var(--tcs-muted);margin:0 0 1rem}
+.tcs-page .tcs-roof-cap strong{color:var(--tcs-text)}
+/* order slip */
+.tcs-page .tcs-slip{border-top:2px dashed var(--tcs-border);border-bottom:2px dashed var(--tcs-border);padding:12px 0;margin:0 0 1rem}
+.tcs-page .tcs-slip-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--tcs-border);font-size:.96rem}
+.tcs-page .tcs-slip-row:last-child{border-bottom:0}
+.tcs-page .tcs-slip-row dt{color:var(--tcs-muted)}
+.tcs-page .tcs-slip-row dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tcs-page .tcs-slip-big{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px dashed var(--tcs-border)}
+.tcs-page .tcs-slip-big dt{font-weight:800;font-size:1.05rem}
+.tcs-page .tcs-slip-big dd{margin:0;font-size:clamp(2rem,5vw,2.6rem);font-weight:800;line-height:1;color:var(--tcs-accent);font-variant-numeric:tabular-nums}
+.tcs-page .tcs-slip-big dd small{font-size:1rem;font-weight:700;color:var(--tcs-muted)}
+.tcs-page .tcs-slip-note{font-size:.9rem;color:var(--tcs-muted);margin:.6rem 0 0}
+.tcs-page .tcs-actions{display:flex;gap:10px;flex-wrap:wrap}
+.tcs-page .tcs-btn{min-height:48px;padding:11px 20px;border-radius:999px;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;border:1px solid transparent}
+.tcs-page #tcs-reset{align-self:center}
+.tcs-page .tcs-btn-primary{background:var(--tcs-accent);color:var(--tcs-accent-ink)}
+.tcs-page .tcs-btn-ghost{background:transparent;color:var(--tcs-text);border-color:var(--tcs-border)}
+.tcs-page .tcs-empty{margin:.4rem 0 1rem;color:var(--tcs-muted)}
+/* staggered steps — offset like overlapping shingle courses */
+.tcs-page .tcs-steps{display:grid;gap:12px;margin:.4rem 0 1rem}
+.tcs-page .tcs-step{position:relative;background:var(--tcs-card);border:1px solid var(--tcs-border);border-top:6px solid var(--tcs-accent);border-radius:12px;padding:16px 18px}
+.tcs-page .tcs-step:nth-child(2){margin-left:28px}
+.tcs-page .tcs-step:nth-child(3){margin-left:56px}
+.tcs-page .tcs-step:nth-child(4){margin-left:84px}
+.tcs-page .tcs-step-num{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tcs-accent)}
+.tcs-page .tcs-step-title{font-weight:800;margin:.2rem 0 .3rem}
+.tcs-page .tcs-step-val{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums;margin:0}
+.tcs-page .tcs-step-sub{font-size:.88rem;color:var(--tcs-muted);margin:.2rem 0 0}
+/* trust strip */
+.tcs-page .tcs-trust{display:flex;flex-wrap:wrap;gap:10px 0;margin:1.6rem 0;border-top:1px solid var(--tcs-border);border-bottom:1px solid var(--tcs-border);padding:12px 0}
+.tcs-page .tcs-trust span{font-size:.9rem;font-weight:700;padding:0 18px;border-right:1px solid var(--tcs-border)}
+.tcs-page .tcs-trust span:first-child{padding-left:0}
+.tcs-page .tcs-trust span:last-child{border-right:0}
+/* tables */
+.tcs-page .tcs-table-wrap{overflow-x:auto;margin:.6rem 0 1.2rem;border:1px solid var(--tcs-border);border-radius:12px}
+.tcs-page .tcs-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tcs-page .tcs-table caption{text-align:left;font-weight:700;padding:12px 14px;border-bottom:1px solid var(--tcs-border);background:var(--tcs-bg2)}
+.tcs-page .tcs-table caption small{display:block;font-weight:400;color:var(--tcs-muted);font-size:.85rem;margin-top:2px}
+.tcs-page .tcs-table th,.tcs-page .tcs-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--tcs-border)}
+.tcs-page .tcs-table thead th{background:var(--tcs-bg2);font-size:.86rem;letter-spacing:.02em}
+.tcs-page .tcs-table tbody tr:last-child th,.tcs-page .tcs-table tbody tr:last-child td{border-bottom:0}
+.tcs-page .tcs-table .mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tcs-page .tcs-table .tcs-hl{font-weight:800;color:var(--tcs-accent)}
+.tcs-page .tcs-table tr.tcs-row-hl td{background:var(--tcs-accent-soft);font-weight:700}
+.tcs-page .tcs-table-note{font-size:.88rem;color:var(--tcs-muted);margin:-.4rem 0 1.2rem}
+/* conversion chips */
+.tcs-page .tcs-chips{display:flex;flex-wrap:wrap;gap:10px;margin:.6rem 0 1.2rem}
+.tcs-page .tcs-chip-item{border:1px solid var(--tcs-border);border-radius:999px;padding:9px 16px;font-size:.92rem;background:var(--tcs-card)}
+.tcs-page .tcs-chip-item strong{color:var(--tcs-accent)}
+/* steps + lists */
+.tcs-page .tcs-guide{margin:.4rem 0 1rem;padding-left:0;list-style:none;counter-reset:tcsstep;display:grid;gap:12px}
+.tcs-page .tcs-guide li{counter-increment:tcsstep;position:relative;padding:14px 16px 14px 52px;background:var(--tcs-card);border:1px solid var(--tcs-border);border-radius:12px}
+.tcs-page .tcs-guide li::before{content:counter(tcsstep);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--tcs-accent);color:var(--tcs-accent-ink);font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.tcs-page .tcs-list{margin:.4rem 0 1rem;padding-left:1.2rem;display:grid;gap:8px}
+.tcs-page .tcs-note{font-size:.92rem;color:var(--tcs-muted);border-left:3px solid var(--tcs-accent);padding:6px 0 6px 12px}
+.tcs-page .tcs-callout{background:var(--tcs-accent-soft);border:1px solid var(--tcs-accent);border-radius:12px;padding:14px 18px;margin:1rem 0}
+.tcs-page .tcs-callout p{margin:0}
+/* faq */
+.tcs-page .tcs-faq{display:grid;gap:10px}
+.tcs-page .tcs-faq-item{background:var(--tcs-card);border:1px solid var(--tcs-border);border-radius:12px;overflow:hidden}
+.tcs-page .tcs-faq-item summary{min-height:48px;padding:14px 16px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tcs-page .tcs-faq-item summary::-webkit-details-marker{display:none}
+.tcs-page .tcs-faq-item summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--tcs-accent);flex:none}
+.tcs-page .tcs-faq-item[open ] summary::after{content:"–"}
+.tcs-page .tcs-faq-item p{margin:0;padding:0 16px 16px;color:var(--tcs-muted)}
+.tcs-page .tcs-updated{margin-top:1.6rem;font-size:.88rem;color:var(--tcs-muted);border-top:1px solid var(--tcs-border);padding-top:1rem}
+/* sticky phone result bar */
+.tcs-page .tcs-sticky{display:none}
+.tcs-page .tcs-sticky-spacer{display:none}
+@media (max-width:900px){
+  .tcs-page .tcs-tool{grid-template-columns:1fr}
+  .tcs-page .tcs-result{position:static}
+  .tcs-page .tcs-step:nth-child(2){margin-left:16px}
+  .tcs-page .tcs-step:nth-child(3){margin-left:32px}
+  .tcs-page .tcs-step:nth-child(4){margin-left:48px}
+}
+@media (max-width:768px){
+  .tcs-page .tcs-strip{grid-template-columns:1fr}
+  .tcs-page .tcs-sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;align-items:center;justify-content:space-between;gap:12px;background:var(--tcs-chip-bg);color:var(--tcs-text);border:1px solid var(--tcs-border);border-radius:999px;padding:10px 18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .tcs-page .tcs-sticky strong{font-size:1rem}
+  .tcs-page .tcs-sticky span{font-size:.85rem;color:var(--tcs-muted)}
+  .tcs-page .tcs-sticky-spacer{display:block;height:72px}
+}
+@media (max-width:640px){
+  .tcs-page .tcs-table thead{display:none}
+  .tcs-page .tcs-table caption{display:block;width:100%}
+  .tcs-page .tcs-table,.tcs-page .tcs-table tbody,.tcs-page .tcs-table tr,.tcs-page .tcs-table td{display:block;width:100%}
+  .tcs-page .tcs-table tr{border-bottom:1px solid var(--tcs-border)}
+  .tcs-page .tcs-table tr:last-child{border-bottom:0}
+  .tcs-page .tcs-table td{display:block;text-align:right;border-bottom:1px solid var(--tcs-border)}
+  .tcs-page .tcs-table td:last-child{border-bottom:0}
+  .tcs-page .tcs-table td::before{content:attr(data-label);display:block;font-weight:700;text-align:left;font-size:.8rem;color:var(--tcs-muted);margin-bottom:2px}
+  .tcs-page .tcs-table caption{font-size:.92rem}
+  .tcs-page .tcs-fields-3{grid-template-columns:1fr}
+  .tcs-page .tcs-step:nth-child(2),.tcs-page .tcs-step:nth-child(3),.tcs-page .tcs-step:nth-child(4){margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .tcs-page *{transition:none !important;animation:none !important}
+}
+</style>
+
+<header class="tcs-head">
+  <p class="tcs-eyebrow">TradeConvert · Building · Roofing</p>
+  <h1 class="tcs-h1">Roofing Shingle &amp; Square Calculator — Bundle Estimator</h1>
+  <p class="tcs-lede">Turn a building's footprint and roof pitch into an order-ready list: roof area, squares, shingle bundles with waste, underlayment rolls, starter and ridge cap, and nails.</p>
+  <div class="tcs-themes" role="group" aria-label="Page theme">
+    <span class="tcs-themes-label">Theme</span>
+    <button type="button" class="tcs-theme-btn" data-tcs-theme="ember" aria-pressed="true"><span class="tcs-swatch" style="background:linear-gradient(135deg,#232323 50%,#C75B2A 50%)"></span>Charcoal &amp; Orange</button>
+    <button type="button" class="tcs-theme-btn" data-tcs-theme="cream" aria-pressed="false"><span class="tcs-swatch" style="background:linear-gradient(135deg,#F6F1E7 50%,#C75B2A 50%)"></span>Cream &amp; Orange</button>
+    <button type="button" class="tcs-theme-btn" data-tcs-theme="navy" aria-pressed="false"><span class="tcs-swatch" style="background:linear-gradient(135deg,#FFFFFF 50%,#FF2E7E 50%)"></span>White &amp; Pink</button>
+    <button type="button" class="tcs-theme-btn" data-tcs-theme="blue" aria-pressed="false"><span class="tcs-swatch" style="background:linear-gradient(135deg,#232323 50%,#2563EB 50%)"></span>Charcoal &amp; Blue</button>
+  </div>
+</header>
+
+<section class="tcs-strip" aria-label="Quick answer">
+  <div>
+    <p class="tcs-strip-kicker">The short answer</p>
+    <p class="tcs-strip-big">A 30 × 24 ft building at 4/12 pitch, 12 in overhangs, 10% waste: <strong>877 ft² of roof — 8.77 squares — buy 29 bundles</strong>.</p>
+    <p class="tcs-strip-sub">One <strong>roofing square is exactly 100 ft²</strong> of roof surface, and standard asphalt shingles come <strong>3 bundles to the square</strong> — about 33.3 ft² per bundle. The pitch is what most people miss: a 4/12 roof has 5.4% more surface than the footprint under it, and a steep 12/12 roof has 41.4% more.</p>
+  </div>
+  <div>
+    <p class="tcs-profile-label">What 4/12 pitch means — 4 in of rise for every 12 in of run</p>
+    <svg class="tcs-profile" viewBox="0 0 220 110" role="img" aria-label="Roof profile at 4/12 pitch: 4 inches of rise for every 12 inches of run, slope factor 1.054">
+      <line class="tcs-roof-dim" x1="20" y1="96" x2="200" y2="96"></line>
+      <line class="tcs-roof-dim" x1="110" y1="36" x2="110" y2="96"></line>
+      <polyline class="tcs-roof-line" points="20,96 110,36 200,96"></polyline>
+      <text x="116" y="70">4 in rise</text>
+      <text x="118" y="108">12 in run</text>
+      <text class="tcs-roof-num" x="20" y="20">slope factor 1.054</text>
+    </svg>
+    <p class="tcs-hint" style="margin-top:10px">The roof drawing in the result panel below changes shape live as you change the pitch.</p>
+  </div>
+</section>
+
+<section class="tcs-tool" aria-label="Roofing shingle calculator">
+  <div class="tcs-panel">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+      <div>
+        <h2 class="tcs-panel-title" style="margin:0">Roof Area &amp; Shingle Calculator</h2>
+        <p class="tcs-panel-sub">Pitch slope &amp; overhang adjustment</p>
+      </div>
+      <span class="tcs-tool-badge">Free · No sign-up</span>
+    </div>
+
+    <div class="tcs-group">
+      <p class="tcs-group-name">Building footprint</p>
+      <div class="tcs-fields">
+        <div class="tcs-field">
+          <label class="tcs-label" for="tcs-l">Building Length (ft)</label>
+          <input data-agent-input="roof-l" class="tcs-input" id="tcs-l" type="number" value="30" min="0" step="any" inputmode="decimal">
+        </div>
+        <div class="tcs-field">
+          <label class="tcs-label" for="tcs-w">Building Width (ft)</label>
+          <input data-agent-input="roof-w" class="tcs-input" id="tcs-w" type="number" value="24" min="0" step="any" inputmode="decimal">
+        </div>
+      </div>
+      <p class="tcs-hint" style="margin-top:8px">Measure wall to wall. The calculator adds the overhangs on all four sides.</p>
+    </div>
+
+    <div class="tcs-group">
+      <p class="tcs-group-name">Roof</p>
+      <div class="tcs-fields-3">
+        <div class="tcs-field">
+          <label class="tcs-label" for="tcs-pitch">Roof Pitch (Rise / 12)</label>
+          <select class="tcs-input" id="tcs-pitch">
+            <option value="3">3/12 (Low Slope)</option>
+            <option value="4" selected>4/12 (Standard)</option>
+            <option value="5">5/12 (Standard)</option>
+            <option value="6">6/12 (Standard)</option>
+            <option value="7">7/12 (Medium Slope)</option>
+            <option value="8">8/12 (Medium Slope)</option>
+            <option value="9">9/12 (Medium Slope)</option>
+            <option value="10">10/12 (Steep Slope)</option>
+            <option value="12">12/12 (45° Steep)</option>
+          </select>
+        </div>
+        <div class="tcs-field">
+          <label class="tcs-label" for="tcs-overhang">Overhang (in)</label>
+          <input data-agent-input="roof-overhang" class="tcs-input" id="tcs-overhang" type="number" value="12" min="0" step="any" inputmode="decimal">
+        </div>
+        <div class="tcs-field">
+          <label class="tcs-label" for="tcs-waste">Waste Factor (%)</label>
+          <input data-agent-input="roof-waste" class="tcs-input" id="tcs-waste" type="number" value="10" min="0" step="any" inputmode="decimal">
+          <span class="tcs-hint">10% gable · 15% hip · 15–20% cut-up</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tcs-group" style="margin-bottom:0">
+      <button id="tcs-reset" class="tcs-btn tcs-btn-ghost" type="button">Reset to the 30 × 24 example</button>
+    </div>
+  </div>
+
+  <div class="tcs-panel tcs-result" aria-live="polite">
+    <h2 class="tcs-panel-title" style="margin:0">Your roof</h2>
+    <p class="tcs-panel-sub">Order slip — what to buy</p>
+    <div id="tcs-result-body">
+      <svg id="tcs-roof-svg" class="tcs-roof" viewBox="0 0 220 130" role="img" aria-label="Roof profile diagram for the current pitch">
+        <line id="tcs-svg-base" class="tcs-roof-base" x1="20" y1="112" x2="200" y2="112"></line>
+        <line id="tcs-svg-rise" class="tcs-roof-dim" x1="110" y1="82" x2="110" y2="112"></line>
+        <line id="tcs-svg-run" class="tcs-roof-dim" x1="110" y1="112" x2="200" y2="112"></line>
+        <polyline id="tcs-svg-roof" class="tcs-roof-line" points="20,112 110,82 200,112"></polyline>
+        <text id="tcs-svg-pitch" x="110" y="14" text-anchor="middle" class="tcs-roof-num">4/12 pitch</text>
+        <text id="tcs-svg-rise-label" x="104" y="101" text-anchor="end">4 in rise</text>
+        <text id="tcs-svg-angle" x="196" y="126" text-anchor="end">18.43°</text>
+        <text id="tcs-svg-factor" x="155" y="81" text-anchor="middle" class="tcs-roof-num">× 1.054</text>
+      </svg>
+      <p id="tcs-roof-cap" class="tcs-roof-cap"><strong>877 ft²</strong> of sloped roof from an <strong>832 ft²</strong> footprint — the 4/12 pitch adds 5.4%.</p>
+      <div class="tcs-slip">
+        <dl style="margin:0">
+          <div class="tcs-slip-row"><dt>Roof surface area</dt><dd id="tcs-stat-area">877 ft²</dd></div>
+          <div class="tcs-slip-row"><dt>Roofing squares (100 ft²)</dt><dd id="tcs-stat-squares">8.77</dd></div>
+          <div class="tcs-slip-big"><dt>Shingle bundles</dt><dd><span id="tcs-bundles">29</span> <small>bundles</small></dd></div>
+          <div class="tcs-slip-row"><dt>Squares' worth you're buying</dt><dd id="tcs-stat-buy-sq">9.67 squares</dd></div>
+          <div class="tcs-slip-row"><dt>Underlayment — synthetic (1,000 ft²/roll)</dt><dd id="tcs-stat-synth">1 roll</dd></div>
+          <div class="tcs-slip-row"><dt>Underlayment — No. 15 felt (400 ft²/roll)</dt><dd id="tcs-stat-felt">3 rolls</dd></div>
+          <div class="tcs-slip-row"><dt>Starter + ridge cap (1 bundle / 100 lin ft)</dt><dd id="tcs-stat-edge">2 bundles</dd></div>
+          <div class="tcs-slip-row"><dt>Nails, approx. (4 per shingle)</dt><dd id="tcs-stat-nails">≈ 2,900</dd></div>
+        </dl>
+      </div>
+      <p id="tcs-waste-line" class="tcs-slip-note">With 10% waste: <strong>965 ft²</strong> to cover — the bundles above already include it.</p>
+      <div class="tcs-actions" style="margin-top:12px">
+        <button id="tcs-copy" class="tcs-btn tcs-btn-primary" type="button">Copy result</button>
+      </div>
+      <p id="tcs-empty" class="tcs-empty" hidden>Enter your building length and width above — the roof and the order slip appear here.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="tcs-how">
+  <h2 id="tcs-how">How it was worked out</h2>
+  <div class="tcs-steps">
+    <div class="tcs-step">
+      <p class="tcs-step-num">Step 1 · Footprint</p>
+      <p class="tcs-step-title">Add the overhangs</p>
+      <p id="tcs-st-1" class="tcs-step-val">832 ft² flat</p>
+      <p id="tcs-st-1-sub" class="tcs-step-sub">(30 + 2 × 1 ft) × (24 + 2 × 1 ft). Overhang is level distance, so it goes on both sides of the length and the width.</p>
+    </div>
+    <div class="tcs-step">
+      <p class="tcs-step-num">Step 2 · Slope</p>
+      <p class="tcs-step-title">Multiply by the pitch factor</p>
+      <p id="tcs-st-2" class="tcs-step-val">877 ft² of roof</p>
+      <p id="tcs-st-2-sub" class="tcs-step-sub">Slope factor √(1 + (4 ÷ 12)²) = 1.0541. A 4/12 roof has 5.4% more surface than its footprint.</p>
+    </div>
+    <div class="tcs-step">
+      <p class="tcs-step-num">Step 3 · Waste</p>
+      <p class="tcs-step-title">Add the cutting allowance</p>
+      <p id="tcs-st-3" class="tcs-step-val">965 ft² to cover</p>
+      <p id="tcs-st-3-sub" class="tcs-step-sub">877 × 1.10. Simple gable: 10%. Hip or valley roof: 15%. Cut-up roof with dormers: 15–20%.</p>
+    </div>
+    <div class="tcs-step">
+      <p class="tcs-step-num">Step 4 · Buy</p>
+      <p class="tcs-step-title">Divide by the bundle coverage</p>
+      <p id="tcs-st-4" class="tcs-step-val">29 bundles</p>
+      <p id="tcs-st-4-sub" class="tcs-step-sub">965 ÷ 33.33 ft² per bundle = 28.94 → round up to 29. Three bundles make one square.</p>
+    </div>
+  </div>
+</section>
+
+<div class="tcs-trust" role="list">
+  <span role="listitem">Free to use</span>
+  <span role="listitem">No sign-up</span>
+  <span role="listitem">Slope factor: √(1 + (rise ÷ 12)²)</span>
+  <span role="listitem">Reviewed Dec 2026</span>
+</div>
+
+<section aria-labelledby="tcs-sensitivity">
+  <h2 id="tcs-sensitivity">If the pitch were steeper</h2>
+  <p>The same footprint needs more shingles as the pitch rises — the roof is the same house, just more surface. Here is what this job needs at every pitch, with your 10% waste already included.</p>
+  <div class="tcs-table-wrap">
+    <table class="tcs-table" id="tcs-sens-table">
+      <caption>Bundles for this footprint at each pitch (10% waste, 832 ft² flat)<small>Live — updates as you change the building · Checked Dec 2026</small></caption>
+      <thead><tr><th>Pitch (rise / 12)</th><th>Slope factor</th><th>Roof area</th><th>Bundles to buy</th></tr></thead>
+      <tbody id="tcs-sens-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="tcs-pitch">
+  <h2 id="tcs-pitch">Roof pitch multiplier table</h2>
+  <div class="tcs-table-wrap">
+    <table class="tcs-table">
+      <caption>Slope factors — multiply the footprint (with overhangs) by the factor to get the sloped roof area<small>Checked Dec 2026 · Every factor is √(1 + (rise ÷ 12)²); every angle is atan(rise ÷ 12). Owens Corning's published factors agree to three decimals.</small></caption>
+      <thead><tr><th>Pitch (rise / 12)</th><th>Angle</th><th>Slope factor</th><th>Roof area per 1,000 ft² footprint</th><th>Extra area vs flat</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Pitch (rise / 12)"><strong>3/12</strong></td><td data-label="Angle" class="mono">14.04°</td><td data-label="Slope factor" class="mono tcs-hl">1.031</td><td data-label="Roof area per 1,000 ft² footprint" class="mono">1,031 ft²</td><td data-label="Extra area vs flat" class="mono">+3.1%</td></tr>
+        <tr><td data-label="Pitch (rise / 12)"><strong>4/12</strong></td><td data-label="Angle" class="mono">18.43°</td><td data-label="Slope factor" class="mono tcs-hl">1.054</td><td data-label="Roof area per 1,000 ft² footprint" class="mono">1,054 ft²</td><td data-label="Extra area vs flat" class="mono">+5.4%</td></tr>
+        <tr><td data-label="Pitch (rise / 12)"><strong>5/12</strong></td><td data-label="Angle" class="mono">22.62°</td><td data-label="Slope factor" class="mono tcs-hl">1.083</td><td data-label="Roof area per 1,000 ft² footprint" class="mono">1,083 ft²</td><td data-label="Extra area vs flat" class="mono">+8.3%</td></tr>
+        <tr><td data-label="Pitch (rise / 12)"><strong>6/12</strong></td><td data-label="Angle" class="mono">26.57°</td><td data-label="Slope factor" class="mono tcs-hl">1.118</td><td data-label="Roof area per 1,000 ft² footprint" class="mono">1,118 ft²</td><td data-label="Extra area vs flat" class="mono">+11.8%</td></tr>
+        <tr><td data-label="Pitch (rise / 12)"><strong>7/12</strong></td><td data-label="Angle" class="mono">30.26°</td><td data-label="Slope factor" class="mono tcs-hl">1.158</td><td data-label="Roof area per 1,000 ft² footprint" class="mono">1,158 ft²</td><td data-label="Extra area vs flat" class="mono">+15.8%</td></tr>
+        <tr><td data-label="Pitch (rise / 12)"><strong>8/12</strong></td><td data-label="Angle" class="mono">33.69°</td><td data-label="Slope factor" class="mono tcs-hl">1.202</td><td data-label="Roof area per 1,000 ft² footprint" class="mono">1,202 ft²</td><td data-label="Extra area vs flat" class="mono">+20.2%</td></tr>
+        <tr><td data-label="Pitch (rise / 12)"><strong>9/12</strong></td><td data-label="Angle" class="mono">36.87°</td><td data-label="Slope factor" class="mono tcs-hl">1.250</td><td data-label="Roof area per 1,000 ft² footprint" class="mono">1,250 ft²</td><td data-label="Extra area vs flat" class="mono">+25.0%</td></tr>
+        <tr><td data-label="Pitch (rise / 12)"><strong>10/12</strong></td><td data-label="Angle" class="mono">39.81°</td><td data-label="Slope factor" class="mono tcs-hl">1.302</td><td data-label="Roof area per 1,000 ft² footprint" class="mono">1,302 ft²</td><td data-label="Extra area vs flat" class="mono">+30.2%</td></tr>
+        <tr><td data-label="Pitch (rise / 12)"><strong>12/12</strong></td><td data-label="Angle" class="mono">45.00°</td><td data-label="Slope factor" class="mono tcs-hl">1.414</td><td data-label="Roof area per 1,000 ft² footprint" class="mono">1,414 ft²</td><td data-label="Extra area vs flat" class="mono">+41.4%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tcs-chips" aria-label="Key conversions">
+    <span class="tcs-chip-item"><strong>1 square</strong> = 100 ft² of roof</span>
+    <span class="tcs-chip-item"><strong>1 bundle</strong> ≈ 33.3 ft² (3 per square)</span>
+    <span class="tcs-chip-item"><strong>1 square</strong> = 3 bundles</span>
+    <span class="tcs-chip-item"><strong>Synthetic roll</strong> ≈ 1,000 ft²</span>
+    <span class="tcs-chip-item"><strong>No. 15 felt roll</strong> ≈ 400 ft²</span>
+  </div>
+</section>
+
+<section aria-labelledby="tcs-bundles">
+  <h2 id="tcs-bundles">Bundles per square, by shingle type</h2>
+  <p>Not every shingle packs the same way. The calculator assumes the standard 3 bundles per square — check the wrapper on the shingle you actually buy, and use the table to correct the count.</p>
+  <div class="tcs-table-wrap">
+    <table class="tcs-table">
+      <caption>Bundles per roofing square (100 ft²)<small>Checked Dec 2026 · Sources: GAF, Owens Corning product pages</small></caption>
+      <thead><tr><th>Bundles per square</th><th>Coverage per bundle</th><th>Typical product</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Bundles per square" class="mono tcs-hl"><strong>3</strong></td><td data-label="Coverage per bundle" class="mono">≈ 33.3 ft²</td><td data-label="Typical product">Standard 3-tab and most architectural (laminated) shingles — e.g. GAF Timberline HDZ, 64 shingles per square</td><td data-label="Note">The standard this calculator uses</td></tr>
+        <tr><td data-label="Bundles per square" class="mono tcs-hl"><strong>3</strong></td><td data-label="Coverage per bundle" class="mono">32.8 ft²</td><td data-label="Typical product">Owens Corning TruDefinition Duration — 98.4 ft² per square, 64 shingles per square</td><td data-label="Note">1.6% short of a full square; the waste allowance absorbs it</td></tr>
+        <tr><td data-label="Bundles per square" class="mono tcs-hl"><strong>4</strong></td><td data-label="Coverage per bundle" class="mono">25 ft²</td><td data-label="Typical product">Heavier designer lines — e.g. GAF Woodland, 56 shingles per square</td><td data-label="Note">Multiply the bundle count by 4 ÷ 3</td></tr>
+        <tr><td data-label="Bundles per square" class="mono tcs-hl"><strong>5</strong></td><td data-label="Coverage per bundle" class="mono">20 ft²</td><td data-label="Typical product">Some heavy shake-style and specialty shingles</td><td data-label="Note">Multiply the bundle count by 5 ÷ 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="tcs-sizes">
+  <h2 id="tcs-sizes">Common roof sizes — bundles at a glance</h2>
+  <p>Standard footprints at 6/12 pitch with 12 in overhangs and 10% waste, worked out with the same formula as the calculator above. Use them to sanity-check a quote, not to replace a measurement of your own roof.</p>
+  <div class="tcs-table-wrap">
+    <table class="tcs-table">
+      <caption>6/12 pitch, 12 in overhangs, 10% waste<small>Checked Dec 2026 · All figures from the calculator's own formula</small></caption>
+      <thead><tr><th>Building footprint</th><th>Roof area</th><th>Squares</th><th>Bundles (3 per square)</th><th>Synthetic rolls</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Building footprint"><strong>20 × 30 ft</strong></td><td data-label="Roof area" class="mono">787 ft²</td><td data-label="Squares" class="mono">7.87</td><td data-label="Bundles (3 per square)" class="mono tcs-hl">26</td><td data-label="Synthetic rolls" class="mono">1</td></tr>
+        <tr><td data-label="Building footprint"><strong>24 × 36 ft</strong></td><td data-label="Roof area" class="mono">1,105 ft²</td><td data-label="Squares" class="mono">11.05</td><td data-label="Bundles (3 per square)" class="mono tcs-hl">37</td><td data-label="Synthetic rolls" class="mono">2</td></tr>
+        <tr><td data-label="Building footprint"><strong>30 × 40 ft</strong></td><td data-label="Roof area" class="mono">1,503 ft²</td><td data-label="Squares" class="mono">15.03</td><td data-label="Bundles (3 per square)" class="mono tcs-hl">50</td><td data-label="Synthetic rolls" class="mono">2</td></tr>
+        <tr><td data-label="Building footprint"><strong>40 × 50 ft</strong></td><td data-label="Roof area" class="mono">2,442 ft²</td><td data-label="Squares" class="mono">24.42</td><td data-label="Bundles (3 per square)" class="mono tcs-hl">81</td><td data-label="Synthetic rolls" class="mono">3</td></tr>
+        <tr><td data-label="Building footprint"><strong>30 × 24 ft</strong></td><td data-label="Roof area" class="mono">930 ft²</td><td data-label="Squares" class="mono">9.30</td><td data-label="Bundles (3 per square)" class="mono tcs-hl">31</td><td data-label="Synthetic rolls" class="mono">2</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="tcs-short">
+  <h2 id="tcs-short">When the estimate runs short</h2>
+  <p>The math assumes a simple gable roof and standard 3-bundle shingles. You will need more material when:</p>
+  <ul class="tcs-list">
+    <li><strong>The roof has hips, valleys or dormers.</strong> Every diagonal cut throws away shingle — use 15% waste for a hip roof and 15–20% for a cut-up roof, not the 10% default.</li>
+    <li><strong>Your shingle covers less than 33.3 ft² a bundle.</strong> Owens Corning Duration covers 98.4 ft² per square, and heavier lines run 4–5 bundles per square. The wrapper's coverage is the number that counts.</li>
+    <li><strong>Starter strip and ridge cap are not in the bundle count.</strong> The order slip above adds them separately — about 1 bundle per 100 linear feet of eave, rake and ridge combined. Ridge-cap coverage varies 20–35 linear feet per bundle by product, so check the wrapper.</li>
+    <li><strong>You measured from the ground.</strong> Footprint plus overhangs is an estimate. If the roof has multiple planes at different pitches, measure each plane separately and add them — one multiplier does not cover a mixed-pitch roof.</li>
+    <li><strong>The old roof stays on.</strong> Layering over old shingles adds weight (~230 lb per square) and the old surface telegraphs through; check the structure and the local code before you order.</li>
+  </ul>
+  <div class="tcs-callout"><p><strong>Rule of thumb:</strong> if you are unsure about the roof's complexity, buy for the 15% waste row in the pitch table above. Unopened bundles go back to the supplier — running a pallet short halfway through a tear-off, with rain coming, costs more than the extra bundles.</p></div>
+</section>
+
+<section aria-labelledby="tcs-example">
+  <h2 id="tcs-example">Worked example: shingles for a 30 × 24 ft roof</h2>
+  <p>A homeowner is re-roofing a 30 ft × 24 ft single-storey house. The roof is a simple gable at 4/12 pitch with 12 in eave overhangs, and they want a 10% waste allowance.</p>
+  <ol class="tcs-guide">
+    <li><strong>Footprint with overhangs:</strong> (30 + 2 × 1 ft) × (24 + 2 × 1 ft) = 32 × 26 = <strong>832 ft²</strong>.</li>
+    <li><strong>Apply the pitch factor:</strong> 4/12 gives √(1 + (4 ÷ 12)²) = 1.0541. Roof area: 832 × 1.0541 = <strong>877 ft²</strong> — 8.77 squares.</li>
+    <li><strong>Add waste:</strong> 877 × 1.10 = <strong>965 ft²</strong> to cover.</li>
+    <li><strong>Bundles:</strong> 965 ÷ 33.33 ft² per bundle = 28.94 → round up to <strong>29 bundles</strong>.</li>
+    <li><strong>The rest of the order:</strong> 1 synthetic underlayment roll (1,000 ft²) or 3 felt rolls (400 ft² each); starter + ridge cap: 64 ft of eaves + 32 ft of ridge + 27.4 ft of rakes = 123.4 lin ft → <strong>2 bundles</strong>; nails ≈ <strong>2,900</strong>.</li>
+  </ol>
+  <p>Try it above — the calculator is pre-filled with this exact job.</p>
+</section>
+
+<section aria-labelledby="tcs-guide">
+  <h2 id="tcs-guide">How to estimate shingles in 4 steps</h2>
+  <ol class="tcs-guide">
+    <li><strong>Measure the footprint</strong> — building length and width, wall to wall. Add the overhang on both sides of each dimension (12 in is common).</li>
+    <li><strong>Find the pitch</strong> — rise in inches per 12 in of run. A level held 12 in out from the rafter, then measured straight up, gives the rise. Multiply the footprint by the pitch factor from the table.</li>
+    <li><strong>Convert to squares and bundles</strong> — divide the roof area by 100 for squares, add your waste (10% gable, 15% hip), then divide by 33.3 ft² per bundle and round up.</li>
+    <li><strong>Order the extras</strong> — underlayment, starter strip and ridge cap, drip edge and nails. The order slip above lists them all for your job.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="tcs-faq">
+  <h2 id="tcs-faq">Roofing shingles — frequently asked questions</h2>
+  <div class="tcs-faq">
+    <details class="tcs-faq-item"><summary>How many bundles of shingles are in a square?</summary><p>Three, for standard 3-tab and most architectural (laminated) asphalt shingles — each bundle covers about 33.3 square feet, and a square is 100 square feet of roof. Heavier designer lines run 4 or even 5 bundles per square, so check the wrapper on the shingle you actually buy. One common line, Owens Corning Duration, covers 98.4 square feet per square — a 1.6% shortfall the waste allowance absorbs.</p></details>
+    <details class="tcs-faq-item"><summary>How many bundles of shingles do I need for a 30×24 ft roof at 4/12 pitch?</summary><p>29 bundles. A 30 by 24 ft building with 12 inch overhangs has 832 square feet of footprint; the 4/12 slope factor of 1.0541 makes it 877 square feet of roof, or 8.77 squares. With a 10% waste allowance that is 965 square feet to cover, and 965 divided by 33.3 square feet per bundle is 28.94 — round up to 29 bundles.</p></details>
+    <details class="tcs-faq-item"><summary>What is a roofing square?</summary><p>A roofing square is 100 square feet of roof surface — a 10 by 10 ft patch. Roofing materials are priced and sold by the square: a 2,000 square foot roof is 20 squares, or 60 bundles of standard shingles before waste.</p></details>
+    <details class="tcs-faq-item"><summary>How does roof pitch change the area?</summary><p>A pitched roof is bigger than the footprint under it. Multiply the footprint by the slope factor, the square root of (1 + (rise divided by 12) squared). A 6/12 roof has 11.8% more surface than its footprint; a steep 12/12 roof has 41.4% more. The pitch table on this page lists the factor for every pitch from 3/12 to 12/12.</p></details>
+    <details class="tcs-faq-item"><summary>How much waste should I add for shingles?</summary><p>10% for a simple gable roof, 15% for a hip roof or one with valleys, and 15–20% for a cut-up roof with dormers, skylights or many valleys. The waste covers starter strips, ridge caps, cutting at hips and valleys, and breakage.</p></details>
+    <details class="tcs-faq-item"><summary>What else do I need besides the shingles?</summary><p>Underlayment (one synthetic roll covers about 1,000 square feet; No. 15 felt covers 400 square feet a roll), starter strip and ridge cap (about 1 bundle per 100 linear feet of eave, rake and ridge combined), drip edge, and nails — about 320 per square, 4 per shingle. This calculator lists all of them for your job.</p></details>
+  </div>
+  <p class="tcs-updated">Last reviewed: <time datetime="2026-12-06">6 December 2026</time> · Sources: GAF and Owens Corning product data; slope factors from the pitch formula, cross-checked against Owens Corning's published factors. This page is an estimator, not a quote — check the wrapper on the shingle you buy, and measure the roof itself for the final order.</p>
+</section>
+
+<div class="tcs-sticky" aria-hidden="true"><span><strong id="tcs-sticky-bundles">29 bundles</strong> <span id="tcs-sticky-area">· 877 ft²</span></span><span>Roofing</span></div>
+<div class="tcs-sticky-spacer" aria-hidden="true"></div>
+
 <script>
-  function calcRoof() {
-    const length = parseFloat(document.getElementById('roof-l').value) || 0;
-    const width = parseFloat(document.getElementById('roof-w').value) || 0;
-    const pitch = parseFloat(document.getElementById('roof-pitch').value) || 4;
-    const overhang = parseFloat(document.getElementById('roof-overhang').value) || 0; // in inches
-    const waste = parseFloat(document.getElementById('roof-waste').value) || 0;
+(function () {
+  "use strict";
+  /* ---- roofing math — pure functions (exposed on window.__tcs for testing) ---- */
+  var TCS_PITCHES = [3, 4, 5, 6, 7, 8, 9, 10, 12];
+  var TCS_THEMES = ['ember', 'cream', 'navy', 'blue'];
+  var CANONICAL = { l: 30, w: 24, pitch: 4, overhang: 12, waste: 10 };
 
-    // 1. Footprint dimension adjustments including eave/rake overhangs (on both sides)
-    const adjustedLength = length + (2 * overhang / 12);
-    const adjustedWidth = width + (2 * overhang / 12);
-    const flatArea = adjustedLength * adjustedWidth;
-
-    // 2. Slope multiplier calculation
-    const pitchFraction = pitch / 12;
-    const slopeFactor = Math.sqrt(1 + (pitchFraction * pitchFraction));
-
-    // 3. Sloped Roof Area
-    const slopedArea = flatArea * slopeFactor;
-    const squares = slopedArea / 100;
-
-    // 4. Estimating Materials with Waste Factor
-    const slopedAreaWithWaste = slopedArea * (1 + (waste / 100));
-    const bundlesNeeded = Math.ceil(slopedAreaWithWaste / 33.33);
-    const underlaymentRolls = Math.ceil(slopedAreaWithWaste / 1000); // 1000 sqft roll standard
-
-    // 5. Write to UI
-    document.getElementById('out-area').textContent = Math.round(slopedArea) + " ft²";
-    document.getElementById('out-squares').textContent = squares.toFixed(2);
-    document.getElementById('out-bundles').textContent = bundlesNeeded;
-    document.getElementById('out-underlay').textContent = underlaymentRolls + " Roll" + (underlaymentRolls !== 1 ? "s" : "");
+  function tcsRound2(x) { return Math.round(x * 100) / 100; }
+  function tcsRound1(x) { return Math.round(x * 10) / 10; }
+  function tcsRound3(x) { return Math.round(x * 1000) / 1000; }
+  function tcsSlopeFactor(pitch) { return Math.sqrt(1 + (pitch / 12) * (pitch / 12)); }
+  function tcsAngle(pitch) { return Math.atan(pitch / 12) * 180 / Math.PI; }
+  function tcsCalc(input) {
+    var l = input.l, w = input.w;
+    var pitch = input.pitch || 4;
+    var overhang = input.overhang || 0;
+    var waste = input.waste || 0;
+    var empty = !(l > 0 && w > 0);
+    var adjL = l + 2 * overhang / 12;
+    var adjW = w + 2 * overhang / 12;
+    var flat = adjL * adjW;
+    var slope = tcsSlopeFactor(pitch);
+    var angle = tcsAngle(pitch);
+    var sloped = flat * slope;
+    var squares = sloped / 100;
+    var withWaste = sloped * (1 + waste / 100);
+    var bundles = empty ? 0 : Math.ceil(withWaste / 33.33 - 1e-9);
+    var synth = empty ? 0 : Math.ceil(withWaste / 1000 - 1e-9);
+    var felt = empty ? 0 : Math.ceil(withWaste / 400 - 1e-9);
+    /* starter + ridge cap: the live page's own sidebar rule — 1 bundle per
+       100 linear feet of eave + ridge + rake. Rakes are the sloped edges:
+       two of them, each (adjW / 2) × slope factor, so adjW × slope in total. */
+    var eaveLin = 2 * adjL;
+    var ridgeLin = adjL;
+    var rakeLin = adjW * slope;
+    var edgeLin = eaveLin + ridgeLin + rakeLin;
+    var edgeBundles = empty ? 0 : Math.ceil(edgeLin / 100 - 1e-9);
+    var nails = empty ? 0 : Math.ceil(squares * 320 / 100) * 100;
+    return {
+      adjL: tcsRound2(adjL), adjW: tcsRound2(adjW), flat: tcsRound2(flat),
+      slope: slope, slope3: tcsRound3(slope), angle: tcsRound2(angle),
+      sloped: tcsRound2(sloped), slopedRaw: sloped,
+      squares: tcsRound2(squares), squaresRaw: squares,
+      withWaste: tcsRound2(withWaste), withWasteRaw: withWaste,
+      bundles: bundles, synth: synth, felt: felt,
+      eaveLin: tcsRound2(eaveLin), ridgeLin: tcsRound2(ridgeLin),
+      rakeLin: tcsRound2(rakeLin), edgeLin: tcsRound2(edgeLin),
+      edgeBundles: edgeBundles, nails: nails,
+      squaresToBuy: tcsRound2(bundles / 3),
+      pitch: pitch, overhang: overhang, waste: waste, l: l, w: w,
+      empty: empty
+    };
   }
-  window.addEventListener('DOMContentLoaded', calcRoof);
+  function tcsSensitivity(input) {
+    var flat = (input.l + 2 * input.overhang / 12) * (input.w + 2 * input.overhang / 12);
+    return TCS_PITCHES.map(function (p) {
+      var sloped = flat * tcsSlopeFactor(p);
+      var withWaste = sloped * (1 + (input.waste || 0) / 100);
+      return {
+        pitch: p, factor: tcsRound3(tcsSlopeFactor(p)),
+        area: Math.round(sloped),
+        bundles: Math.ceil(withWaste / 33.33 - 1e-9)
+      };
+    });
+  }
+  function tcsPitchTable() {
+    return TCS_PITCHES.map(function (p) {
+      var f = tcsSlopeFactor(p);
+      return {
+        pitch: p, angle: tcsRound2(tcsAngle(p)), factor: tcsRound3(f),
+        per1000: Math.round(1000 * f), extraPct: tcsRound1((f - 1) * 100)
+      };
+    });
+  }
+  function tcsCommonSizes() {
+    return [[20, 30], [24, 36], [30, 40], [40, 50], [30, 24]].map(function (size) {
+      var r = tcsCalc({ l: size[0], w: size[1], pitch: 6, overhang: 12, waste: 10 });
+      return {
+        l: size[0], w: size[1],
+        area: Math.round(r.slopedRaw), squares: r.squares,
+        bundles: r.bundles, synth: r.synth
+      };
+    });
+  }
+  if (typeof window !== 'undefined') {
+    window.__tcs = {
+      TCS_PITCHES: TCS_PITCHES, CANONICAL: CANONICAL,
+      tcsRound2: tcsRound2, tcsRound1: tcsRound1, tcsRound3: tcsRound3,
+      tcsSlopeFactor: tcsSlopeFactor, tcsAngle: tcsAngle,
+      tcsCalc: tcsCalc, tcsSensitivity: tcsSensitivity,
+      tcsPitchTable: tcsPitchTable, tcsCommonSizes: tcsCommonSizes
+    };
+  }
+
+  /* ---- DOM wiring (skipped when there is no page, e.g. Node tests) ---- */
+  function $(id) { return document.getElementById(id); }
+  function fmt0(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmt2(n) { return n.toFixed(2); }
+  function readNum(id, fallback) {
+    var v = parseFloat($(id).value);
+    return (isNaN(v) || v < 0) ? fallback : v;
+  }
+
+  function renderRoof(r) {
+    /* The roof triangle changes shape with the pitch: run is fixed at 90
+       units, rise = 90 × pitch ÷ 12, ridge at y = 112 − rise. */
+    var rise = 90 * r.pitch / 12;
+    var ridgeY = 112 - rise;
+    $('tcs-svg-roof').setAttribute('points', '20,112 110,' + ridgeY.toFixed(1) + ' 200,112');
+    $('tcs-svg-rise').setAttribute('y1', ridgeY.toFixed(1));
+    $('tcs-svg-pitch').textContent = r.pitch + '/12 pitch';
+    $('tcs-svg-rise-label').textContent = r.pitch + ' in rise';
+    $('tcs-svg-rise-label').setAttribute('y', ((ridgeY + 112) / 2 + 4).toFixed(1));
+    $('tcs-svg-angle').textContent = fmt2(r.angle) + '°';
+    var factorEl = $('tcs-svg-factor');
+    factorEl.textContent = '× ' + r.slope3.toFixed(3);
+    factorEl.setAttribute('y', ((ridgeY + 112) / 2 - 16).toFixed(1));
+    $('tcs-roof-cap').innerHTML = '<strong>' + fmt0(r.sloped) + ' ft²</strong> of sloped roof from an <strong>' +
+      fmt0(r.flat) + ' ft²</strong> footprint — the ' + r.pitch + '/12 pitch adds ' +
+      tcsRound1((r.slope - 1) * 100).toFixed(1) + '%.';
+  }
+
+  function renderSensitivity(r) {
+    var body = $('tcs-sens-body');
+    var rows = tcsSensitivity({ l: r.l, w: r.w, overhang: r.overhang, waste: r.waste });
+    var html = '';
+    rows.forEach(function (row) {
+      var hl = row.pitch === r.pitch ? ' class="tcs-row-hl"' : '';
+      html += '<tr' + hl + '><td data-label="Pitch (rise / 12)" class="mono"><strong>' + row.pitch + '/12</strong></td>' +
+        '<td data-label="Slope factor" class="mono">' + row.factor.toFixed(3) + '</td>' +
+        '<td data-label="Roof area" class="mono">' + fmt0(row.area) + ' ft²</td>' +
+        '<td data-label="Bundles to buy" class="mono">' + row.bundles + ' bundles</td></tr>';
+    });
+    body.innerHTML = html;
+    var cap = document.querySelector('#tcs-sens-table caption');
+    if (cap && cap.firstChild) {
+      cap.firstChild.textContent = 'Bundles for this footprint at each pitch (' + r.waste +
+        '% waste, ' + fmt0(r.flat) + ' ft² flat)';
+    }
+  }
+
+  function calcRoof() {
+    var input = {
+      l: readNum('tcs-l', 0), w: readNum('tcs-w', 0),
+      pitch: parseFloat($('tcs-pitch').value) || 4,
+      overhang: readNum('tcs-overhang', 0),
+      waste: readNum('tcs-waste', 0)
+    };
+    var r = tcsCalc(input);
+    var empty = r.empty;
+
+    renderRoof(r);
+
+    /* order slip */
+    $('tcs-stat-area').textContent = empty ? '—' : fmt0(r.sloped) + ' ft²';
+    $('tcs-stat-squares').textContent = empty ? '—' : fmt2(r.squares);
+    $('tcs-bundles').textContent = empty ? '—' : String(r.bundles);
+    $('tcs-stat-buy-sq').textContent = empty ? '—' : fmt2(r.squaresToBuy) + ' squares';
+    $('tcs-stat-synth').textContent = empty ? '—' : r.synth + (r.synth === 1 ? ' roll' : ' rolls');
+    $('tcs-stat-felt').textContent = empty ? '—' : r.felt + (r.felt === 1 ? ' roll' : ' rolls');
+    $('tcs-stat-edge').textContent = empty ? '—' : r.edgeBundles + (r.edgeBundles === 1 ? ' bundle' : ' bundles');
+    $('tcs-stat-nails').textContent = empty ? '—' : '≈ ' + fmt0(r.nails);
+    var wasteEl = $('tcs-waste-line');
+    if (empty) { wasteEl.hidden = true; }
+    else {
+      wasteEl.innerHTML = 'With ' + r.waste + '% waste: <strong>' + fmt0(r.withWaste) +
+        ' ft²</strong> to cover — the bundles above already include it.';
+      wasteEl.hidden = false;
+    }
+    $('tcs-empty').hidden = !empty;
+
+    /* staggered steps */
+    $('tcs-st-1').textContent = empty ? '—' : fmt0(r.flat) + ' ft² flat';
+    $('tcs-st-2').textContent = empty ? '—' : fmt0(r.sloped) + ' ft² of roof';
+    $('tcs-st-3').textContent = empty ? '—' : fmt0(r.withWaste) + ' ft² to cover';
+    $('tcs-st-4').textContent = empty ? '—' : r.bundles + ' bundles';
+    var subs = document.querySelectorAll('.tcs-step .tcs-step-sub');
+    if (subs[0]) subs[0].textContent = '(' + fmt0(r.l) + ' + 2 × ' + (r.overhang / 12).toFixed(0) +
+      ' ft) × (' + fmt0(r.w) + ' + 2 × ' + (r.overhang / 12).toFixed(0) +
+      ' ft). Overhang is level distance, so it goes on both sides of the length and the width.';
+    if (subs[1]) subs[1].textContent = 'Slope factor √(1 + (' + r.pitch + ' ÷ 12)²) = ' +
+      r.slope3.toFixed(3) + '. A ' + r.pitch + '/12 roof has ' +
+      tcsRound1((r.slope - 1) * 100).toFixed(1) + '% more surface than its footprint.';
+    if (subs[2]) subs[2].textContent = fmt0(r.sloped) + ' × ' + (1 + r.waste / 100).toFixed(2) +
+      '. Simple gable: 10%. Hip or valley roof: 15%. Cut-up roof with dormers: 15–20%.';
+    if (subs[3]) subs[3].textContent = empty ? 'Enter your building dimensions to see the math.' :
+      fmt0(r.withWaste) + ' ÷ 33.33 ft² per bundle = ' +
+      (r.withWasteRaw / 33.33).toFixed(2) + ' → round up to ' + r.bundles + '. Three bundles make one square.';
+
+    /* sensitivity */
+    renderSensitivity(r);
+
+    /* sticky bar */
+    $('tcs-sticky-bundles').textContent = empty ? '—' : r.bundles + ' bundles';
+    $('tcs-sticky-area').textContent = empty ? '' : '· ' + fmt0(r.sloped) + ' ft²';
+  }
+
+  function copyResult() {
+    var input = {
+      l: readNum('tcs-l', 0), w: readNum('tcs-w', 0),
+      pitch: parseFloat($('tcs-pitch').value) || 4,
+      overhang: readNum('tcs-overhang', 0),
+      waste: readNum('tcs-waste', 0)
+    };
+    var r = tcsCalc(input);
+    var text = r.empty
+      ? 'Roofing calculator: enter building dimensions to calculate shingles. tradeconvert.pro/roofing/'
+      : 'Roofing: ' + fmt0(r.l) + '×' + fmt0(r.w) + ' ft building, ' + r.pitch + '/12 pitch, ' +
+        fmt0(r.overhang) + ' in overhang, ' + r.waste + '% waste — ' + fmt0(r.sloped) +
+        ' ft² roof, ' + fmt2(r.squares) + ' squares, buy ' + r.bundles + ' bundles (3 per square). ' +
+        'Underlayment: ' + r.synth + ' synthetic roll (1,000 ft²) or ' + r.felt + ' felt rolls (400 ft²). ' +
+        'Starter + ridge cap: ' + r.edgeBundles + ' bundles. Nails ≈ ' + fmt0(r.nails) + '. tradeconvert.pro/roofing/';
+    var btn = $('tcs-copy');
+    function done(ok) {
+      btn.textContent = ok ? 'Copied ✓' : 'Copy failed — select the text manually';
+      setTimeout(function () { btn.textContent = 'Copy result'; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  }
+
+  function resetExample() {
+    $('tcs-l').value = String(CANONICAL.l);
+    $('tcs-w').value = String(CANONICAL.w);
+    $('tcs-pitch').value = String(CANONICAL.pitch);
+    $('tcs-overhang').value = String(CANONICAL.overhang);
+    $('tcs-waste').value = String(CANONICAL.waste);
+    calcRoof();
+  }
+
+  function applyTheme(name) {
+    var page = document.querySelector('.tcs-page');
+    if (TCS_THEMES.indexOf(name) === -1) name = 'ember';
+    page.setAttribute('data-theme', name);
+    var btns = document.querySelectorAll('[data-tcs-theme]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-tcs-theme') === name));
+    }
+    try { localStorage.setItem('tcs-theme', name); } catch (e) { /* private mode */ }
+  }
+
+  function init() {
+    var saved = null;
+    try { saved = localStorage.getItem('tcs-theme'); } catch (e) { saved = null; }
+    applyTheme(saved || 'ember');
+    var btns = document.querySelectorAll('[data-tcs-theme]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function () { applyTheme(this.getAttribute('data-tcs-theme')); });
+    }
+    ['tcs-l', 'tcs-w', 'tcs-overhang', 'tcs-waste'].forEach(function (id) {
+      $(id).addEventListener('input', calcRoof);
+    });
+    $('tcs-pitch').addEventListener('change', calcRoof);
+    $('tcs-copy').addEventListener('click', copyResult);
+    $('tcs-reset').addEventListener('click', resetExample);
+    calcRoof();
+  }
+
+  if (typeof document !== 'undefined' && document.getElementById && document.getElementById('tcs-l')) {
+    init();
+  }
+})();
 </script>
-
-<main class="site-wrapper">
-    <div class="page-hero">
-      <h1>Roofing Calculator — Shingle &amp; Square Estimator</h1>
-      <p class="hero-desc">Calculate roof surface area, total squares, shingle bundles, and underlayment rolls. Adjusts for roof pitch rise, custom overhangs, and waste margins.</p>
-    </div>
-
-    <div class="answer-capsule">
-      <p>A <strong>Roofing Square</strong> equals exactly <strong>100 square feet</strong> of roof surface. Standard asphalt architectural shingle bundles cover <strong>33.3 square feet</strong>, requiring exactly <strong>3 bundles per square</strong>. For hip and valley roofs, a <strong>15% waste factor</strong> is recommended.</p>
-    </div>
-
-    <div class="content-grid">
-      <main>
-        <div class="tool-card">
-          <div class="tool-card-header">
-            <div class="tool-card-title">Roof Area &amp; Shingle Calculator</div>
-            <div class="tool-card-sub">Pitch Slope &amp; Overhang Adjustment</div>
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px">
-            <div class="input-group">
-              <label class="input-label" for="roof-l">Building Length (ft)</label>
-              <input data-agent-input="roof-l" aria-label="Input field for Building Length (ft)" class="input-field" id="roof-l" type="number" value="30" oninput="calcRoof()">
-            </div>
-            <div class="input-group">
-              <label class="input-label" for="roof-w">Building Width (ft)</label>
-              <input data-agent-input="roof-w" aria-label="Input field for Building Width (ft)" class="input-field" id="roof-w" type="number" value="24" oninput="calcRoof()">
-            </div>
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px; margin-bottom:20px">
-            <div class="input-group">
-              <label class="input-label" for="roof-pitch">Roof Pitch (Rise / 12)</label>
-              <select class="input-field" id="roof-pitch" onchange="calcRoof()">
-                <option value="3">3/12 (Low Slope)</option>
-                <option value="4" selected="">4/12 (Standard)</option>
-                <option value="5">5/12 (Standard)</option>
-                <option value="6">6/12 (Standard)</option>
-                <option value="7">7/12 (Medium Slope)</option>
-                <option value="8">8/12 (Medium Slope)</option>
-                <option value="9">9/12 (Medium Slope)</option>
-                <option value="10">10/12 (Steep Slope)</option>
-                <option value="12">12/12 (45° Steep)</option>
-              </select>
-            </div>
-            <div class="input-group">
-              <label class="input-label" for="roof-overhang">Overhang (in)</label>
-              <input data-agent-input="roof-overhang" aria-label="Input field for Overhang (in)" class="input-field" id="roof-overhang" type="number" value="12" oninput="calcRoof()">
-            </div>
-            <div class="input-group">
-              <label class="input-label" for="roof-waste">Waste Factor (%)</label>
-              <input data-agent-input="roof-waste" aria-label="Input field for Waste Factor (%)" class="input-field" id="roof-waste" type="number" value="10" oninput="calcRoof()">
-            </div>
-          </div>
-          
-          <div class="section-head">Material &amp; Volume Output</div>
-          <div class="chart-grid">
-            <div class="chart-cell header">Metric / Unit</div>
-            <div class="chart-cell header">Estimated Result</div>
-            <div class="chart-cell header">Coverage Basis</div>
-            <div class="chart-cell header">Recommended Buy</div>
-            
-            <div class="chart-cell"><span class="cv-from">Roof Surface Area</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-area">876 ft²</span></div>
-            <div class="chart-cell"><span class="cv-from">Squares (100 ft²)</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-squares">8.76</span></div>
-            
-            <div class="chart-cell"><span class="cv-from">Shingle Bundles</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-bundles">29</span></div>
-            <div class="chart-cell"><span class="cv-from">Roll Underlayment</span></div>
-            <div class="chart-cell"><span class="cv-to" id="out-underlay">1 Roll</span></div>
-          </div>
-        </div>
-
-        <h2>How Roof Pitch Impacts Area Math</h2>
-        <p>A common error in roof estimating is using the flat footprint of a building without correcting for the vertical slope. The steeper a roof rises, the more surface area it covers. This multiplier is called the <strong>Slope Factor</strong>:</p>
-        
-        <div class="ref-table-wrap">
-          <table class="ref-table">
-            <thead>
-              <tr>
-                <th>Roof Pitch (Rise / 12)</th>
-                <th>Angle (Degrees)</th>
-                <th>Slope Multiplier Factor</th>
-                <th>Typical Shingle Type</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>3/12</td>
-                <td>14.04°</td>
-                <td class="mono">1.031</td>
-                <td>3-Tab / Low-Slope Sealant</td>
-              </tr>
-              <tr>
-                <td>4/12</td>
-                <td>18.43°</td>
-                <td class="mono">1.054</td>
-                <td>Architectural Asphalt</td>
-              </tr>
-              <tr>
-                <td>6/12</td>
-                <td>26.57°</td>
-                <td class="mono">1.118</td>
-                <td>Architectural Asphalt</td>
-              </tr>
-              <tr>
-                <td>8/12</td>
-                <td>33.69°</td>
-                <td class="mono">1.202</td>
-                <td>Architectural or Premium Slate</td>
-              </tr>
-              <tr>
-                <td>10/12</td>
-                <td>39.81°</td>
-                <td class="mono">1.302</td>
-                <td>Metal panels or Heavy Slate</td>
-              </tr>
-              <tr>
-                <td>12/12</td>
-                <td>45.00°</td>
-                <td class="mono">1.414</td>
-                <td>Metal or Cedar Shake</td>
-              </tr>
-            </tbody>
-            <caption>Standard Roof Slope Factors. Multiply footprint area (including overhangs) by the factor to calculate slope area.</caption>
-          </table>
-        </div>
-
-        <h2>Underlayment and Starter Requirements</h2>
-        <p>A complete roof installation requires more than shingles. You must budget for the layers below and around them:
-          </p><ul>
-            <li><strong>Underlayment:</strong> Heavy felt or high-performance synthetic rolls. Standard synthetic rolls cover <strong>1,000 sq ft</strong>, while standard No. 15 felt rolls cover <strong>400 sq ft</strong> (accounting for laps).</li>
-            <li><strong>Drip Edge:</strong> Installed on rakes and eaves to direct water into gutters. Measure the total perimeter in linear feet and divide by 10 (standard length of drip edge flashing metal).</li>
-            <li><strong>Ice and Water Shield:</strong> Self-adhered membrane required in freezing climates. Typically installed along eaves extending 24 inches inside the warm exterior wall line.</li>
-          </ul>
-        <p></p>
-
-        <div class="rule-single"></div>
-
-        <h2>Calculating Roofing Squares and Step Flashing</h2>
-        <p>Using a <strong>roof square footage calculator</strong> is the first step in ordering materials, but real-world jobs require more than just shingles. When estimating a full roof replacement, you must calculate exactly how many <strong>shingles calculator square feet</strong> translate to bundles, and account for the accessories that waterproof the structure.</p>
-        <ul>
-          <li><strong>Roofing Squares vs Bundles:</strong> A "square" is exactly 100 square feet of roof surface. Because standard architectural shingles are packed 3 bundles per square, you simply divide your total sloped square footage by 33.3 to find the total bundles required.</li>
-          <li><strong>Step Flashing Calculator:</strong> Step flashing is required wherever a sloped roof intersects a vertical wall (like a dormer or chimney). To use a <strong>step flashing calculator</strong> approach, measure the linear footage of the intersection wall. Since standard step flashing tins overlap by about 2 inches, assume you will need one piece of flashing for every 5 to 6 inches of wall run, or roughly 2 to 2.5 pieces per linear foot.</li>
-          <li><strong>Asphalt Shingles Estimator:</strong> When using an <strong>asphalt shingles calculator</strong>, always add a 10% to 15% waste factor. Hips, valleys, and starter strips require cutting, which means a portion of the bundle will be discarded.</li>
-        </ul>
-
-        <div class="prose" style="margin-top: 32px;">
-          <h2>Understanding Roofing Squares and Pitch Multipliers</h2>
-          <p>Roofing estimation relies heavily on specialized terminology and geometric multipliers. Because roofs are angled, their surface area is always larger than the flat footprint of the house beneath them. Failing to account for roof pitch when ordering shingles, underlayment, and drip edge will result in severe material shortages mid-project.</p>
-          
-          <h3>What is a Roofing "Square"?</h3>
-          <p>In the roofing industry, materials are almost never sold by the single square foot. Instead, they are sold by the "Square." One roofing square is equal to exactly 100 square feet of surface area (a 10-foot by 10-foot section). Standard 3-tab and architectural asphalt shingles are typically packaged with three bundles making up one square. Therefore, if a roof requires 30 squares of material, the contractor must order 90 bundles of shingles.</p>
-
-          <h3>The Pitch Multiplier</h3>
-          <p>Roof pitch is expressed as a ratio of vertical rise over a 12-inch horizontal run (e.g., 6/12 pitch). To find the true surface area of the roof, you must calculate the flat area (length × width) of the building's footprint (including overhangs) and multiply it by the pitch multiplier, which is derived from the Pythagorean theorem.</p>
-          <ul>
-            <li><strong>Low Pitch (4/12):</strong> Multiplier is 1.054. A 1,000 sq.ft. footprint becomes 1,054 sq.ft. of roof.</li>
-            <li><strong>Medium Pitch (6/12):</strong> Multiplier is 1.118. A 1,000 sq.ft. footprint becomes 1,118 sq.ft. of roof.</li>
-            <li><strong>Steep Pitch (12/12):</strong> Multiplier is 1.414. A 1,000 sq.ft. footprint becomes 1,414 sq.ft. of roof.</li>
-          </ul>
-
-          <h3>Waste Factors for Hips and Valleys</h3>
-          <p>A simple gable roof only requires about a 10% waste factor for starter strips, ridge caps, and minor cutting errors. However, a complex hip roof with multiple dormers and valleys generates significantly more waste because shingles must be cut at steep diagonal angles. For these complex roofs, professional estimators use a 15% to 20% waste factor to ensure adequate coverage.</p>
-        </div>
-      </main>
-
-      <aside class="sidebar">
-        <div class="sidebar-card gold-top">
-          <div class="sidebar-title">Code Reference</div>
-          <div class="prose" style="font-size:12px">
-            <p>Estimating valleys, hips, pitch slope factors, or cost indices? Check our brand new comprehensive research guide: <a href="/blog/roofing-material-calculator-guide-2026/">How to Calculate Roofing Materials 2026 – Shingles, Metal &amp; Cost Estimator</a>.</p>
-          </div>
-        </div>
-        <div class="sidebar-card gold-top" style="margin-top:16px">
-          <div class="sidebar-title">Waste Margins</div>
-          <div class="prose" style="font-size:12px">
-            <p><strong>Gable Roofs:</strong> Simple two-sided roofs have minimal offcuts. Use a <strong>10% waste factor</strong>.</p>
-            <p><strong>Hip Roofs:</strong> Multiple sloping sides with diagonal hips/valleys require constant cutting. Apply a <strong>15% to 20% waste factor</strong>.</p>
-          </div>
-        </div>
-        <div class="trade-tip">
-          <strong>Field Note</strong>
-          For starter courses and ridge caps, add 1 bundle of shingles for every 100 linear feet of eave/rake/ridge.
-        </div>
-      </aside>
-    </div>
-  </main>
-
-  
+</div>
