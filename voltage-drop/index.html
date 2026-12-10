@@ -1,10 +1,10 @@
 ---
 layout: base.njk
-title: "Voltage Drop Calculator (NEC 2026) | TradeConvert"
-description: "Estimate electrical voltage drop over long wire runs. Calculates single-phase drop percentage and recommends minimum AWG wire sizing for efficiency."
-keywords: "voltage drop calculator, wire size calculator, line voltage drop formula, nec wire sizing, single phase voltage drop, three phase drop"
-og_title: "Voltage Drop Calculator | NEC 2026 Wire Size Estimator | TradeConvert"
-og_description: "Calculate electrical voltage drop percentage for copper or aluminum wire runs. Handles single &amp; three-phase configurations under NEC limits."
+title: "Voltage Drop Calculator Canada & US (NEC/CEC) | TradeConvert"
+description: "120 V, 16 A, 100 ft, 12 AWG copper = 6.32 V drop (5.27%) — over the 3% limit. Voltage drop calculator, US (NEC) and Canada (CEC 8-102)."
+keywords: "voltage drop calculator, voltage drop calculator canada, nec voltage drop, cec voltage drop, wire size calculator, line voltage drop formula, nec wire sizing, single phase voltage drop, three phase drop"
+og_title: "Voltage Drop Calculator Canada & US (NEC/CEC) | TradeConvert"
+og_description: "120 V, 16 A, 100 ft, 12 AWG copper = 6.32 V drop (5.27%) — over the 3% branch limit. NEC 210.19(A) and CEC Rule 8-102, single and three phase."
 breadcrumbs:
   - name: Electrical
   - name: Voltage Drop
@@ -97,6 +97,7 @@ breadcrumbs:
 
     <div class="answer-capsule">
       <p>The <strong>National Electrical Code (NEC) Section 210.19(A)</strong> recommends maintaining a maximum voltage drop of <strong>3% on branch circuits</strong>, and exactly <strong>5% total</strong> across both feeder and branch circuits combined to guarantee optimal appliance efficiency.</p>
+      <p><strong>Worked example:</strong> 120 V, 16 A, 100 ft, 12 AWG copper — <strong>6.32 V drop (5.27%)</strong>, load voltage <strong>113.68 V</strong>. That is over the 3% branch limit: upsize to 10 AWG. <strong>Canada:</strong> the Canadian Electrical Code, Rule 8-102, uses the same 3% branch / 5% total limits, and the same formula (2 × K × I × L ÷ CM) applies.</p>
     </div>
 
     <div class="content-grid">
@@ -273,6 +274,9 @@ breadcrumbs:
           
           <h3>NEC Recommendations for Voltage Drop</h3>
           <p>While the National Electrical Code (NEC) generally treats voltage drop as a "Fine Print Note" rather than a strict safety mandate, NEC 210.19(A) Informational Note 4 strongly recommends a maximum voltage drop of 3% for the branch circuit, and a total maximum drop of 5% for both the feeder and the branch circuit combined. Adhering to these limits ensures operational efficiency and prevents premature equipment failure.</p>
+
+          <h3>Does this calculator work in Canada?</h3>
+          <p>Yes. Canada's Canadian Electrical Code, Rule 8-102, recommends the same limits — 3% maximum voltage drop on a branch circuit and 5% total from the service to the outlet. The formula is the same (2 × K × I × L ÷ CM for single phase), with the same K factors: 12.9 for copper and 21.2 for aluminum at 75 °C. The only difference is the code book you cite: NEC 210.19(A) in the US, CEC Rule 8-102 in Canada.</p>
 
           <h3>Variables That Affect Voltage Drop</h3>
           <ul>
