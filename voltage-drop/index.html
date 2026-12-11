@@ -26,6 +26,46 @@ breadcrumbs:
 }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the maximum voltage drop allowed by code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NEC 210.19(A) recommends no more than 3% voltage drop on a branch circuit and 5% total from the service to the farthest outlet. The Canadian Electrical Code, Rule 8-102, uses the same 3% branch / 5% total limits. These are recommendations, not hard code requirements, but equipment performance and warranties assume you stay inside them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate voltage drop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Single phase: VD = (2 × K × I × L) ÷ CM, where K is 12.9 for copper and 21.2 for aluminum at 75 °C, I is the current in amps, L is the one-way run in feet, and CM is the circular-mil area of the wire. Three phase: VD = (1.732 × K × I × L) ÷ CM. Worked example: 120 V, 16 A, 100 ft, 12 AWG copper (6,530 CM) gives 2 × 12.9 × 16 × 100 ÷ 6,530 = 6.32 V, or 5.27% — over the 3% branch limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this voltage drop calculator valid in Canada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Canadian Electrical Code, Rule 8-102, uses the same 3% branch / 5% total limits and the same formula, with the same K factors (12.9 copper, 21.2 aluminum at 75 °C). The only difference is the code book you cite: NEC 210.19(A) in the US, CEC Rule 8-102 in Canada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do if the voltage drop is too high?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upsize the wire by one gauge — for long runs over 100 ft, stepping up one gauge is standard field practice. In the worked example above, 10 AWG copper cuts the drop to 3.98 V (3.31%), and 8 AWG brings it to 2.50 V (2.08%), inside the 3% branch limit."
+      }
+    }
+  ]
+}
+</script>
 <script>
   function calcVD() {
     const srcV = parseFloat(document.getElementById('vd-voltage').value) || 120;
@@ -98,6 +138,7 @@ breadcrumbs:
     <div class="answer-capsule">
       <p>The <strong>National Electrical Code (NEC) Section 210.19(A)</strong> recommends maintaining a maximum voltage drop of <strong>3% on branch circuits</strong>, and exactly <strong>5% total</strong> across both feeder and branch circuits combined to guarantee optimal appliance efficiency.</p>
       <p><strong>Worked example:</strong> 120 V, 16 A, 100 ft, 12 AWG copper — <strong>6.32 V drop (5.27%)</strong>, load voltage <strong>113.68 V</strong>. That is over the 3% branch limit: upsize to 10 AWG. <strong>Canada:</strong> the Canadian Electrical Code, Rule 8-102, uses the same 3% branch / 5% total limits, and the same formula (2 × K × I × L ÷ CM) applies.</p>
+    <p style="font-size:13px;color:var(--ink2);margin-top:10px">Sources: NEC 210.19(A) and NEC Chapter 9, Table 8 (K = 12.9 copper, 21.2 aluminum at 75 °C); Canadian Electrical Code, Rule 8-102.</p>
     </div>
 
     <div class="content-grid">
@@ -314,6 +355,16 @@ breadcrumbs:
           For long runs (e.g. over 100 feet), it is common practice to step up the wire size by exactly one gauge to completely offset high voltage drop.
         </div>
       </aside>
+  <h2>Frequently asked questions</h2>
+  <h3>What is the maximum voltage drop allowed by code?</h3>
+  <p>NEC 210.19(A) recommends no more than 3% voltage drop on a branch circuit and 5% total from the service to the farthest outlet. The Canadian Electrical Code, Rule 8-102, uses the same 3% branch / 5% total limits. These are recommendations, not hard code requirements, but equipment performance and warranties assume you stay inside them.</p>
+  <h3>How do you calculate voltage drop?</h3>
+  <p>Single phase: VD = (2 × K × I × L) ÷ CM, where K is 12.9 for copper and 21.2 for aluminum at 75 °C, I is the current in amps, L is the one-way run in feet, and CM is the circular-mil area of the wire. Three phase: VD = (1.732 × K × I × L) ÷ CM. Worked example: 120 V, 16 A, 100 ft, 12 AWG copper (6,530 CM) gives 2 × 12.9 × 16 × 100 ÷ 6,530 = 6.32 V, or 5.27% — over the 3% branch limit.</p>
+  <h3>Is this voltage drop calculator valid in Canada?</h3>
+  <p>Yes. The Canadian Electrical Code, Rule 8-102, uses the same 3% branch / 5% total limits and the same formula, with the same K factors (12.9 copper, 21.2 aluminum at 75 °C). The only difference is the code book you cite: NEC 210.19(A) in the US, CEC Rule 8-102 in Canada.</p>
+  <h3>What should I do if the voltage drop is too high?</h3>
+  <p>Upsize the wire by one gauge — for long runs over 100 ft, stepping up one gauge is standard field practice. In the worked example above, 10 AWG copper cuts the drop to 3.98 V (3.31%), and 8 AWG brings it to 2.50 V (2.08%), inside the 3% branch limit.</p>
+  <p style="font-size:13px;color:var(--ink2);margin-top:16px">Sources: National Electrical Code (NEC) 210.19(A) Informational Note No. 4 and NEC Chapter 9, Table 8 (K = 12.9 copper / 21.2 aluminum at 75 °C); Canadian Electrical Code, Rule 8-102.</p>
     </div>
   </main>
 

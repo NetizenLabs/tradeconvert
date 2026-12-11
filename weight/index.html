@@ -117,6 +117,7 @@ breadcrumbs:
 .tcw-page .tcw-strip-kicker{margin:0 0 .3rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tcw-accent)}
 .tcw-page .tcw-strip-big{font-size:clamp(1.25rem,3.4vw,1.7rem);line-height:1.3;margin:0 0 .6rem}
 .tcw-page .tcw-strip-sub{margin:0 0 1.1rem;color:var(--tcw-muted);font-size:.98rem}
+.tcw-page .tcw-updated{margin-top:1.6rem;font-size:.88rem;color:var(--tcw-muted);border-top:1px solid var(--tcw-border);padding-top:1rem}
 .tcw-page .tcw-ruler-label{font-size:.86rem;font-weight:700;margin:0 0 6px}
 .tcw-page .tcw-ruler-label small{font-weight:400;color:var(--tcw-muted)}
 .tcw-page .tcw-ruler{position:relative;height:14px;background:var(--tcw-bg2);border:1px solid var(--tcw-border);border-radius:999px;margin:0 0 4px}
@@ -245,7 +246,7 @@ breadcrumbs:
 <div class="tcw-strip" aria-label="Quick answer">
   <p class="tcw-strip-kicker">Quick answer</p>
   <p class="tcw-strip-big" id="tcw-qa-big"><strong>150 lb = 68.04 kg</strong> — 68 kg 39 g. One pound is exactly 0.45359237 kg.</p>
-  <p class="tcw-strip-sub">The three freight answers Google asks for most: <strong>2,000 lb = 907.18 kg</strong> (one US short ton) · <strong>4,000 lb = 1,814.37 kg</strong> (two short tons) · <strong>30,000 lb = 13,607.77 kg</strong> (15 US short tons). The factor is exact by international definition, so the only error in any answer here is the rounding you choose.</p>
+  <p class="tcw-strip-sub">The three freight answers Google asks for most: <strong>2,000 lb = 907.18 kg</strong> (one US short ton) · <strong>4,000 lb = 1,814.37 kg</strong> (two short tons) · <strong>30,000 lb = 13,607.77 kg</strong> (15 US short tons). The factor is exact by international definition, so the only error in any answer here is the rounding you choose. Source: the international avoirdupois pound — exactly 0.45359237 kg since the 1959 international yard and pound agreement (NIST Special Publication 811).</p>
   <p class="tcw-ruler-label">Where your weight sits <small>— the marker follows the converter below</small></p>
   <div class="tcw-ruler" aria-hidden="true">
     <span class="tcw-ruler-fill" id="tcw-ruler-fill" style="width:30%"></span>
@@ -422,10 +423,7 @@ breadcrumbs:
 <details><summary>How do I convert lb to kg in my head?</summary><p>Halve the pounds, then take a tenth off the half: 180 lb → 90 → 90 − 9 = 81 kg (the exact answer is 81.65 kg, under 1% out). The one-step shortcut, multiply by 0.45, is 0.79% low at every weight and more than a kilo out past 278 lb. Multiply by 0.454 instead and the error shrinks 8.8 times — 180 × 0.454 = 81.72 kg.</p></details>
 <details><summary>How many kg is 2,000 lb — one US short ton?</summary><p>2,000 lb is 907.18474 kg — 907.18 kg to two decimals. A US short ton is exactly 2,000 lb, so 2,000 × 0.45359237 = 907.18474 kg, or 0.90718474 metric tonnes. Do not confuse it with a metric tonne (1,000 kg = 2,204.62 lb) or a UK long ton (2,240 lb = 1,016.05 kg).</p></details>
 <details><summary>How many kg is 30,000 lb?</summary><p>30,000 lb is 13,607.7711 kg — 13,607.77 kg to two decimals, or 15 US short tons exactly (30,000 ÷ 2,000). Multiply by the exact factor: 30,000 × 0.45359237 = 13,607.7711 kg, or 13.6077711 metric tonnes.</p></details>
-<details><summary>When should I not trust a rounded conversion?</summary><p>Whenever the weight decides money, safety or a dose: medicine given per kilogram (mixing up lb and kg changes the dose by a factor of 2.2), freight billed by weight, crane and rigging limits, and anything a scale must certify. Use the exact factor 0.45359237, keep four decimals, and weigh on a calibrated scale — a browser converter is not a certified instrument.</p></details>
-</div>
-
-<div class="tcw-sticky" aria-hidden="true"><b id="tcw-sticky-text">150 lb = 68.0389 kg</b><span class="tcw-sticky-tag">Exact factor</span></div>
+<details><summary>When should I not trust a rounded conversion?</summary><p>Whenever the weight decides money, safety or a dose: medicine given per kilogram (mixing up lb and kg changes the dose by a factor of 2.2), freight billed by weight, crane and rigging limits, and anything a scale must certify. Use the exact factor 0.45359237, keep four decimals, and weigh on a calibrated scale — a browser converter is not a certified instrument.</p></details> </div> <p class="tcw-updated">Last reviewed: <time datetime="2026-12-11">11 December 2026</time> · Sources: NIST Special Publication 811 — the international avoirdupois pound, defined as exactly 0.45359237 kg by the 1959 international yard and pound agreement; 1 short ton = 2,000 lb exactly; 1 oz = 1/16 lb exactly.</p> <div class="tcw-sticky" aria-hidden="true"><b id="tcw-sticky-text">150 lb = 68.0389 kg</b><span class="tcw-sticky-tag">Exact factor</span></div>
 
 <script>
 (function () {

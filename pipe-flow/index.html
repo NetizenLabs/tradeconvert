@@ -26,6 +26,46 @@ breadcrumbs:
 }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many GPM does a 1/2-inch pipe deliver?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 4.7 GPM at 5 ft/s — the figure this calculator gives for a 1/2-inch pipe (0.622 in inside diameter). A 3/4-inch pipe at the same velocity flows about 8.3 GPM, and a 1-inch pipe about 13.5 GPM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What water velocity should I design for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Copper Development Association's Copper Tube Handbook caps velocity at 8 ft/s for cold water and 5 ft/s for hot water up to about 140 °F, to avoid noise and erosion-corrosion. Above 140 °F it recommends 2–3 ft/s. These are design recommendations for copper tube, not code requirements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate GPM from pipe size?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GPM = cross-sectional area × velocity, converted to gallons. Because area grows with the square of the diameter, doubling the diameter quadruples the flow at the same velocity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does doubling the pipe diameter double the flow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — it quadruples it. Flow depends on the pipe's cross-sectional area, which scales with diameter squared. That is why upsizing from 1/2-inch to 1-inch pipe roughly triples the flow, from 4.7 to 13.5 GPM at 5 ft/s, even before the diameter has doubled."
+      }
+    }
+  ]
+}
+</script>
 <script>
   function calcFlow() {
     const diameter = parseFloat(document.getElementById('pipe-dia').value) || 0;
@@ -67,6 +107,7 @@ breadcrumbs:
 
     <div class="answer-capsule">
       <p>The standard water flow velocity for residential copper and PEX plumbing lines is generally kept between <strong>4 and 8 feet per second (ft/s)</strong> to prevent pipe erosion and loud water hammer noises. A standard 1/2-inch pipe at 5 ft/s delivers roughly <strong>4 to 5 GPM</strong> (4.7 GPM by the formula). A 3/4-inch pipe at 5 ft/s flows about <strong>8.3 GPM</strong>, and a 1-inch pipe (1.049 in inside diameter) at 5 ft/s flows about <strong>13.5 GPM</strong>. GPM = cross-sectional area × velocity, converted to gallons: doubling the diameter quadruples the flow.</p>
+    <p style="font-size:13px;color:var(--ink2);margin-top:10px">Source: Copper Development Association, Copper Tube Handbook (A4015) — 8 ft/s max for cold water, 5 ft/s for hot water to 140 °F.</p>
     </div>
 
     <div class="content-grid">
@@ -123,5 +164,15 @@ breadcrumbs:
           Nominal pipe sizes (like "1/2-inch PEX") do not always perfectly equal 0.5 inches inside. Copper Type M, Type L, and PEX all have slightly different Internal Diameters (ID). For exact GPM calculations on critical industrial jobs, always measure the true ID!
         </div>
       </aside>
+  <h2>Frequently asked questions</h2>
+  <h3>How many GPM does a 1/2-inch pipe deliver?</h3>
+  <p>About 4.7 GPM at 5 ft/s — the figure this calculator gives for a 1/2-inch pipe (0.622 in inside diameter). A 3/4-inch pipe at the same velocity flows about 8.3 GPM, and a 1-inch pipe about 13.5 GPM.</p>
+  <h3>What water velocity should I design for?</h3>
+  <p>The Copper Development Association's Copper Tube Handbook caps velocity at 8 ft/s for cold water and 5 ft/s for hot water up to about 140 °F, to avoid noise and erosion-corrosion. Above 140 °F it recommends 2–3 ft/s. These are design recommendations for copper tube, not code requirements.</p>
+  <h3>How do you calculate GPM from pipe size?</h3>
+  <p>GPM = cross-sectional area × velocity, converted to gallons. Because area grows with the square of the diameter, doubling the diameter quadruples the flow at the same velocity.</p>
+  <h3>Does doubling the pipe diameter double the flow?</h3>
+  <p>No — it quadruples it. Flow depends on the pipe's cross-sectional area, which scales with diameter squared. That is why upsizing from 1/2-inch to 1-inch pipe roughly triples the flow, from 4.7 to 13.5 GPM at 5 ft/s, even before the diameter has doubled.</p>
+  <p style="font-size:13px;color:var(--ink2);margin-top:16px">Sources: Copper Development Association, Copper Tube Handbook (A4015) — velocity limits 8 ft/s cold water, 5 ft/s hot water to 140 °F; flow figures use Schedule 40 inside diameters and GPM = cross-sectional area × velocity.</p>
     </div>
   </main>

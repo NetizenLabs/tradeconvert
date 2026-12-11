@@ -26,6 +26,46 @@ breadcrumbs:
 }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many tiles do I need for a 10×10 room?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "110 tiles with 12×12 in tiles: the room is 100 ft², each 12×12 in tile covers 1 ft², so 100 tiles, plus 10% waste for edge cuts = 110."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What waste factor should I use for tile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "10% for a straight grid in a rectangular room, 15% for diagonal or offset layouts, 20% for herringbone or mosaic — the Tile Council of North America (TCNA) Handbook figures. The extra covers edge cuts and breakage, not spare stock for future repairs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate tiles for a room?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the room area by one tile's area, then add the waste factor: tiles = (room ft² ÷ tile ft²) × 1.10 for a straight lay. Round up to whole tiles, then up to whole boxes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do grout joints change the tile count?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Slightly — counting grout joints in the math increases the coverage each tile yields, so you need marginally fewer tiles. This calculator's headline count uses the tile face area without joints, which is the conservative figure."
+      }
+    }
+  ]
+}
+</script>
 <script>
   function adjustCustomTile(val) {
     const wInput = document.getElementById('t-tile-w');
@@ -97,6 +137,7 @@ breadcrumbs:
 
     <div class="answer-capsule">
       <p>For standard <strong>straight-grid tiling</strong>, a <strong>10% waste factor</strong> is standard to cover edge offcuts. <strong>Worked example:</strong> a 10 × 10 ft room is 100 ft². With 12 × 12 in tiles (1 ft² each, grout joint not counted) that is 100 tiles — add 10% waste and buy <strong>110 tiles</strong>. For elegant <strong>diagonal tiling</strong> or complex subway offsets, increase your material margins to exactly <strong>15%</strong>. Incorporating grout joints directly in the math slightly increases total tile coverage yields.</p>
+    <p style="font-size:13px;color:var(--ink2);margin-top:10px">Source: Tile Council of North America (TCNA) Handbook — 10% waste straight lay, 15% diagonal.</p>
     </div>
 
     <div class="content-grid">
@@ -275,6 +316,16 @@ breadcrumbs:
           Always buy at least one full extra box of tiles beyond the calculated waste factor! Keep it stored in the attic or garage so that if a tile cracks in the future, you have replacement stock from the exact same manufacturing dye lot!
         </div>
       </aside>
+  <h2>Frequently asked questions</h2>
+  <h3>How many tiles do I need for a 10×10 room?</h3>
+  <p>110 tiles with 12×12 in tiles: the room is 100 ft², each 12×12 in tile covers 1 ft², so 100 tiles, plus 10% waste for edge cuts = 110.</p>
+  <h3>What waste factor should I use for tile?</h3>
+  <p>10% for a straight grid in a rectangular room, 15% for diagonal or offset layouts, 20% for herringbone or mosaic — the Tile Council of North America (TCNA) Handbook figures. The extra covers edge cuts and breakage, not spare stock for future repairs.</p>
+  <h3>How do I calculate tiles for a room?</h3>
+  <p>Divide the room area by one tile's area, then add the waste factor: tiles = (room ft² ÷ tile ft²) × 1.10 for a straight lay. Round up to whole tiles, then up to whole boxes.</p>
+  <h3>Do grout joints change the tile count?</h3>
+  <p>Slightly — counting grout joints in the math increases the coverage each tile yields, so you need marginally fewer tiles. This calculator's headline count uses the tile face area without joints, which is the conservative figure.</p>
+  <p style="font-size:13px;color:var(--ink2);margin-top:16px">Sources: Tile Council of North America (TCNA) Handbook for Ceramic, Glass, and Stone Tile Installation — waste factors 10% straight lay, 15% diagonal, 20% herringbone/mosaic; ANSI A108.</p>
     </div>
   </main>
 
