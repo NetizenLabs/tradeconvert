@@ -1,4 +1,30 @@
 module.exports = function(eleventyConfig) {
+  // BreadcrumbList JSON-LD from breadcrumbs front matter.
+  // Category crumbs without a URL are skipped; a final crumb without a URL
+  // becomes the page title pointing at the canonical page URL.
+  eleventyConfig.addFilter("breadcrumbList", function(breadcrumbs, title, pageUrl) {
+    const items = [{ name: "Home", item: "https://tradeconvert.pro/" }];
+    (breadcrumbs || []).forEach(function(crumb, i, arr) {
+      if (crumb.url) {
+        items.push({ name: crumb.name, item: "https://tradeconvert.pro" + crumb.url });
+      } else if (i === arr.length - 1) {
+        items.push({ name: title, item: "https://tradeconvert.pro" + pageUrl });
+      }
+    });
+    return JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": items.map(function(it, i) {
+        return {
+          "@type": "ListItem",
+          "position": i + 1,
+          "name": String(it.name).replace(/&amp;/g, "&"),
+          "item": it.item
+        };
+      })
+    });
+  });
+
   // Pass through copy for static assets
   eleventyConfig.addPassthroughCopy("css");
   eleventyConfig.addPassthroughCopy("js");

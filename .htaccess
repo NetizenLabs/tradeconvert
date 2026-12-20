@@ -50,6 +50,13 @@ RewriteRule ^sitemap\.xml$ sitemap.php [L]
 # Handle Embed
 RewriteRule ^embed$ tools/embed.html [L]
 
+# Enforce trailing slash on directory-style URLs (canonical consolidation)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]+$
+RewriteCond %{REQUEST_URI} !^/tools/
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+
 # Internal .html hiding (fallback)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

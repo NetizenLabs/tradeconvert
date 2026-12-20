@@ -11,8 +11,8 @@
   <meta name="google-adsense-account" content="ca-pub-4234692080899883">
   
   <!-- Open Graph -->
-  <meta property="og:title" content="{{ og_title | default(title) | default("TradeConvert 2026 — Professional Trade Reference") }}">
-  <meta property="og:description" content="{{ og_description | default(description) | default("Know exactly what you're owed and calculate trade units with precision. Updated for 2026.") }}">
+  <meta property="og:title" content="{{ og_title | default(title) | default("TradeConvert " + site.year + " — Professional Trade Reference") }}">
+  <meta property="og:description" content="{{ og_description | default(description) | default("Know exactly what you're owed and calculate trade units with precision. Updated for " + site.year + ".") }}">
   <meta property="og:image" content="https://tradeconvert.pro/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,6 +25,16 @@
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0d1117">
   <link rel="canonical" href="https://tradeconvert.pro{{ page.url }}">
+  {% if breadcrumbs %}
+  <script type="application/ld+json">
+  {{ breadcrumbs | breadcrumbList(title, page.url) | safe }}
+  </script>
+  {% endif %}
+  {% if not breadcrumbs and page.url.startsWith('/estimation/') %}
+  <script type="application/ld+json">
+  {{ [{name: "Estimation", url: "/estimation/2000-sqft-single-story-grey-structure-calculator/"}, {name: "Article"}] | breadcrumbList(title, page.url) | safe }}
+  </script>
+  {% endif %}
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -164,7 +174,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 TradeConvert · Engineering Hub</span>
+      <span>© {{ site.year }} TradeConvert · Engineering Hub</span>
       <div style="display:flex; gap:16px;">
         <a href="/terms/">Terms of Service</a>
         <a href="/privacy/">Privacy Policy</a>
