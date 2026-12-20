@@ -1,1 +1,45 @@
-{"trailingSlash":true}
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/convert/torque",
+      "destination": "/torque/",
+      "permanent": true
+    },
+    {
+      "source": "/convert/torque/",
+      "destination": "/torque/",
+      "permanent": true
+    },
+    {
+      "source": "/convert/torque/nm-to-lbft",
+      "destination": "/torque/",
+      "permanent": true
+    },
+    {
+      "source": "/convert/torque/nm-to-lbft/",
+      "destination": "/torque/",
+      "permanent": true
+    },
+    {
+      "source": "/convert/pressure",
+      "destination": "/pressure/",
+      "permanent": true
+    },
+    {
+      "source": "/convert/pressure/",
+      "destination": "/pressure/",
+      "permanent": true
+    },
+    {
+      "source": "/convert/temperature",
+      "destination": "/temperature/",
+      "permanent": true
+    },
+    {
+      "source": "/convert/temperature/",
+      "destination": "/temperature/",
+      "permanent": true
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 ---
 layout: base.njk
-title: "Temperature Converter (°F to °C) | TradeConvert"
-description: "Convert temperatures between Fahrenheit, Celsius, and Kelvin. Built for HVAC technicians, commercial mechanical engineers, and thermodynamic tasks."
+title: "Fahrenheit to Celsius Converter — °F to °C Chart"
+description: "Convert °F to °C instantly with formula and chart: 68°F = 20°C, 32°F = 0°C, 212°F = 100°C. Free temperature converter for HVAC and home use."
 keywords: "F to C, C to F, temperature converter, HVAC temperature, Celsius to Fahrenheit"
-og_title: "Temperature Converter | °F to °C for HVAC | TradeConvert 2026"
-og_description: "Professional temperature unit converter for HVAC technicians and engineers. Convert Fahrenheit to Celsius with verified accuracy. Updated for 2026."
+og_title: "Fahrenheit to Celsius Converter — °F to °C Chart"
+og_description: "Convert °F to °C instantly with formula and chart: 68°F = 20°C, 32°F = 0°C, 212°F = 100°C. Free temperature converter for HVAC and home use."
 breadcrumbs:
   - name: HVAC/Plumbing
   - name: Temperature
@@ -14,11 +14,11 @@ breadcrumbs:
 {
 "@context": "https://schema.org",
 "@type": "SoftwareApplication",
-"name": "TradeConvert Temperature Converter",
+"name": "Fahrenheit to Celsius Converter",
 "applicationCategory": "BusinessApplication",
 "operatingSystem": "Web Browser",
 "url": "https://tradeconvert.pro/temperature/",
-"description": "Professional temperature unit converter for HVAC trades.",
+"description": "Convert °F to °C instantly with formula and chart: 68°F = 20°C, 32°F = 0°C, 212°F = 100°C. Free temperature converter for HVAC and home use.",
 "offers": {
   "@type": "Offer",
   "price": "0",
@@ -26,12 +26,27 @@ breadcrumbs:
 }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How do I convert Fahrenheit to Celsius?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract 32, then multiply by 5/9. For example, (68 − 32) × 5/9 = 20°C."}},
+    {"@type": "Question", "name": "What is 68°F in Celsius?", "acceptedAnswer": {"@type": "Answer", "text": "68°F equals exactly 20°C."}},
+    {"@type": "Question", "name": "At what temperature are Fahrenheit and Celsius equal?", "acceptedAnswer": {"@type": "Answer", "text": "Fahrenheit and Celsius are equal at −40 degrees: −40°F = −40°C."}}
+  ]
+}
+</script>
 <script src="/js/converters.js"></script>
 
 <main class="site-wrapper">
     <div class="page-hero">
-      <h1>Temperature Converter — °F to °C for HVAC Technicians</h1>
+      <h1>Fahrenheit to Celsius Converter (°F to °C)</h1>
       <p class="hero-desc">Precise conversion for refrigerant pressures, thermostat setpoints, and boiler temperatures. Essential tool for HVAC/R troubleshooting.</p>
+    </div>
+
+    <div class="answer-capsule">
+      <p><strong>Quick answer:</strong> 68°F = 20°C · 32°F = 0°C · 212°F = 100°C. Formula: °C = (°F − 32) × 5/9.</p>
     </div>
 
     <div class="content-grid">
@@ -72,6 +87,44 @@ breadcrumbs:
             <div class="formula-text" id="t-formula">(68 − 32) × 5/9 = 20.00°C</div>
           </div>
         </div>
+
+        <h2>Fahrenheit to Celsius Conversion Chart</h2>
+        <div class="ref-table-wrap">
+          <table class="ref-table">
+            <thead><tr><th>Fahrenheit (°F)</th><th>Celsius (°C)</th><th>Reference</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">-40</td><td class="mono">-40.0</td><td>Crossover point</td></tr>
+              <tr><td class="mono">0</td><td class="mono">-17.8</td><td></td></tr>
+              <tr><td class="mono">32</td><td class="mono">0.0</td><td>Water freezes</td></tr>
+              <tr><td class="mono">50</td><td class="mono">10.0</td><td></td></tr>
+              <tr><td class="mono">68</td><td class="mono">20.0</td><td>Room temperature</td></tr>
+              <tr><td class="mono">72</td><td class="mono">22.2</td><td></td></tr>
+              <tr><td class="mono">100</td><td class="mono">37.8</td><td></td></tr>
+              <tr><td class="mono">212</td><td class="mono">100.0</td><td>Water boils</td></tr>
+              <tr><td class="mono">350</td><td class="mono">176.7</td><td>Oven</td></tr>
+              <tr><td class="mono">400</td><td class="mono">204.4</td><td>Oven</td></tr>
+              <tr><td class="mono">450</td><td class="mono">232.2</td><td>Oven</td></tr>
+            </tbody>
+            <caption>Reverse: °F = °C × 9/5 + 32 (0°C = 32°F, 20°C = 68°F, 25°C = 77°F, 100°C = 212°F, 200°C = 392°F).</caption>
+          </table>
+        </div>
+
+        <h2>Fahrenheit to Celsius FAQs</h2>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>How do I convert Fahrenheit to Celsius?</span><span class="faq-arrow">▶</span></div>
+          <div class="faq-a"><p>Subtract 32, then multiply by 5/9. For example, (68 − 32) × 5/9 = <strong>20°C</strong>.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>What is 68°F in Celsius?</span><span class="faq-arrow">▶</span></div>
+          <div class="faq-a"><p><strong>68°F equals exactly 20°C.</strong></p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>At what temperature are Fahrenheit and Celsius equal?</span><span class="faq-arrow">▶</span></div>
+          <div class="faq-a"><p>Fahrenheit and Celsius are equal at <strong>−40 degrees</strong>: −40°F = −40°C.</p></div>
+        </div>
+
+        <h2>Related Converters</h2>
+        <p><a href="/torque/">Nm to lb-ft converter</a> · <a href="/pressure/">PSI to bar converter</a> · <a href="/weight/">Weight converter</a></p>
 
         <div class="prose" style="margin-top: 32px;">
           <h2>How to Convert Temperatures for HVAC/R Systems</h2>

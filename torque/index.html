@@ -1,10 +1,10 @@
 ---
 layout: base.njk
-title: "Torque Spec Converter (lb-ft to Nm) | TradeConvert"
-description: "Convert torque values between imperial Pound-Feet (lb-ft), Pound-Inches, and metric Newton-Meters (Nm) for mechanical fasteners and structural bolts."
-keywords: "lb-ft to nm, foot pounds to newton meters, torque converter, mechanical units, bolt torque"
-og_title: "Torque Converter | lb-ft to Nm | TradeConvert 2026"
-og_description: "Professional torque unit converter for automotive and structural trades. Convert lb-ft to Nm, lb-in, and kg-m with verified accuracy. Updated for 2026."
+title: "Nm to lb-ft Torque Converter — 1 Nm = 0.7376 lb-ft"
+description: "Convert Nm to lb-ft (lbf·ft) instantly: 1 Nm = 0.737562 lb-ft, 100 Nm = 73.76 lb-ft. Free torque converter with chart, formula and lb-in values."
+keywords: "nm to lb-ft, n·m to lbf·ft, newton meters to foot pounds, torque converter, bolt torque"
+og_title: "Nm to lb-ft Torque Converter — 1 Nm = 0.7376 lb-ft"
+og_description: "Convert Nm to lb-ft instantly: 1 Nm = 0.737562 lb-ft, 100 Nm = 73.76 lb-ft. Free torque converter with chart, formula and lb-in values."
 breadcrumbs:
   - name: General
   - name: Torque
@@ -15,11 +15,11 @@ breadcrumbs:
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "TradeConvert Torque Spec Converter (lb-ft to Nm)",
+  "name": "Nm to lb-ft Torque Converter",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
   "url": "https://tradeconvert.pro/torque/",
-  "description": "Convert torque values between imperial Pound-Feet (lb-ft), Pound-Inches, and metric Newton-Meters (Nm) for mechanical fasteners and structural bolts.",
+  "description": "Convert Nm to lb-ft (lbf·ft) instantly: 1 Nm = 0.737562 lb-ft, 100 Nm = 73.76 lb-ft. Free torque converter with chart, formula and lb-in values.",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -27,16 +27,29 @@ breadcrumbs:
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How do I convert Nm to lb-ft?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply Newton-meters by 0.737562. For example, 100 Nm × 0.737562 = 73.76 lb-ft."}},
+    {"@type": "Question", "name": "How many lb-ft is 100 Nm?", "acceptedAnswer": {"@type": "Answer", "text": "100 Nm equals 73.76 lb-ft (885.1 lb-in)."}},
+    {"@type": "Question", "name": "Is lb-ft the same as ft-lb and lbf·ft?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. lb-ft, ft-lb and lbf·ft all describe the same torque unit: one pound-force applied one foot from the axis."}},
+    {"@type": "Question", "name": "How many lb-in are in 1 lb-ft?", "acceptedAnswer": {"@type": "Answer", "text": "There are exactly 12 inch-pounds (lb-in) in 1 foot-pound (lb-ft)."}},
+    {"@type": "Question", "name": "What torque should wheel lug nuts be tightened to?", "acceptedAnswer": {"@type": "Answer", "text": "Many passenger cars specify roughly 80–100 lb-ft (108–136 Nm), but always follow the vehicle manufacturer specification for your exact model."}}
+  ]
+}
+</script>
 <script src="/js/converters.js"></script>
 
 <main class="site-wrapper">
     <div class="page-hero">
-      <h1>Torque Converter — Precision for Mechanical &amp; Structural</h1>
-      <p class="hero-desc">Precisely convert torque units for automotive repair, structural bolting, and machinery maintenance. Optimized for shop reference and engineering specs.</p>
+      <h1>Nm to lb-ft Torque Converter</h1>
+      <p class="hero-desc">Convert Newton-meters to foot-pounds for automotive repair, structural bolting, and machinery maintenance. This is a torque unit converter, not a transmission torque converter.</p>
     </div>
 
     <div class="answer-capsule">
-      <p>To convert <strong>foot-pounds (lb-ft) to Newton-meters (Nm)</strong>, multiply by <strong>1.3558</strong>. For automotive spark plugs and small fasteners, <strong>1 lb-ft equals 12 lb-in</strong>. Proper torque is critical for preventing fastener fatigue and ensuring joint integrity in structural steel.</p>
+      <p><strong>Quick answer:</strong> 1 Nm = 0.737562 lb-ft · 100 Nm = 73.76 lb-ft · 1 lb-ft = 1.355818 Nm. Multiply Nm by 0.737562.</p>
     </div>
 
     <div class="content-grid">
@@ -51,8 +64,8 @@ breadcrumbs:
               <label class="input-label" for="tr-from">From</label>
               <input data-agent-input="tr-from" aria-label="Input field for From" class="input-field" id="tr-from" type="number" value="100" oninput="calcTorque()">
               <select class="unit-select" id="tr-from-u" onchange="calcTorque()">
-                <option value="lbft" selected="">Foot-Pounds (lb-ft)</option>
-                <option value="nm">Newton-Meters (Nm)</option>
+                <option value="lbft">Foot-Pounds (lb-ft)</option>
+                <option value="nm" selected="">Newton-Meters (Nm)</option>
                 <option value="lbin">Inch-Pounds (lb-in)</option>
                 <option value="kgm">Kilogram-Meters (kg-m)</option>
                 <option value="ozin">Inch-Ounces (oz-in)</option>
@@ -63,8 +76,8 @@ breadcrumbs:
               <label class="input-label" for="tr-to">To</label>
               <input data-agent-input="tr-to" aria-label="Input field for To" class="input-field output" id="tr-to" type="text" readonly="">
               <select class="unit-select" id="tr-to-u" onchange="calcTorque()">
-                <option value="lbft">Foot-Pounds (lb-ft)</option>
-                <option value="nm" selected="">Newton-Meters (Nm)</option>
+                <option value="lbft" selected="">Foot-Pounds (lb-ft)</option>
+                <option value="nm">Newton-Meters (Nm)</option>
                 <option value="lbin">Inch-Pounds (lb-in)</option>
                 <option value="kgm">Kilogram-Meters (kg-m)</option>
                 <option value="ozin">Inch-Ounces (oz-in)</option>
@@ -72,13 +85,13 @@ breadcrumbs:
             </div>
           </div>
           <div class="result-display">
-            <span class="result-number" id="tr-result-n" aria-live="polite" role="status" data-agent-output="tr-result-n" aria-label="Output calculation result for tr result n">135.58</span>
-            <span class="result-unit" id="tr-result-u" aria-live="polite" role="status" data-agent-output="tr-result-u" aria-label="Output calculation result for tr result u">Nm</span>
-            <div class="result-eq" id="tr-result-eq" aria-live="polite" role="status" data-agent-output="tr-result-eq" aria-label="Output calculation result for tr result eq">100 lb-ft = 135.58 Nm</div>
+            <span class="result-number" id="tr-result-n" aria-live="polite" role="status" data-agent-output="tr-result-n" aria-label="Output calculation result for tr result n">73.76</span>
+            <span class="result-unit" id="tr-result-u" aria-live="polite" role="status" data-agent-output="tr-result-u" aria-label="Output calculation result for tr result u">lb-ft</span>
+            <div class="result-eq" id="tr-result-eq" aria-live="polite" role="status" data-agent-output="tr-result-eq" aria-label="Output calculation result for tr result eq">100 Nm = 73.76 lb-ft</div>
           </div>
           <div class="formula-box">
             <div class="formula-label">Conversion Formula</div>
-            <div class="formula-text" id="tr-formula">100 × 1.3558 = 135.58 Nm</div>
+            <div class="formula-text" id="tr-formula">100 × 0.737562 = 73.76 lb-ft</div>
           </div>
         </div>
 
@@ -96,6 +109,58 @@ breadcrumbs:
             <caption>Estimates for clean, dry threads. Lubrication significantly reduces required torque.</caption>
           </table>
         </div>
+
+        <h2>Nm to lb-ft Conversion Chart</h2>
+        <div class="ref-table-wrap">
+          <table class="ref-table">
+            <thead><tr><th>Newton-meters (Nm)</th><th>Foot-pounds (lb-ft)</th><th>Inch-pounds (lb-in)</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">1</td><td class="mono">0.74</td><td class="mono">8.9</td></tr>
+              <tr><td class="mono">5</td><td class="mono">3.69</td><td class="mono">44.3</td></tr>
+              <tr><td class="mono">10</td><td class="mono">7.38</td><td class="mono">88.5</td></tr>
+              <tr><td class="mono">20</td><td class="mono">14.75</td><td class="mono">177.0</td></tr>
+              <tr><td class="mono">25</td><td class="mono">18.44</td><td class="mono">221.3</td></tr>
+              <tr><td class="mono">50</td><td class="mono">36.88</td><td class="mono">442.5</td></tr>
+              <tr><td class="mono">80</td><td class="mono">59.00</td><td class="mono">708.1</td></tr>
+              <tr><td class="mono">100</td><td class="mono">73.76</td><td class="mono">885.1</td></tr>
+              <tr><td class="mono">110</td><td class="mono">81.13</td><td class="mono">973.6</td></tr>
+              <tr><td class="mono">120</td><td class="mono">88.51</td><td class="mono">1,062.1</td></tr>
+              <tr><td class="mono">150</td><td class="mono">110.63</td><td class="mono">1,327.6</td></tr>
+              <tr><td class="mono">200</td><td class="mono">147.51</td><td class="mono">1,770.1</td></tr>
+              <tr><td class="mono">250</td><td class="mono">184.39</td><td class="mono">2,212.7</td></tr>
+              <tr><td class="mono">300</td><td class="mono">221.27</td><td class="mono">2,655.2</td></tr>
+              <tr><td class="mono">400</td><td class="mono">295.02</td><td class="mono">3,540.3</td></tr>
+              <tr><td class="mono">500</td><td class="mono">368.78</td><td class="mono">4,425.4</td></tr>
+              <tr><td class="mono">1000</td><td class="mono">737.56</td><td class="mono">8,850.7</td></tr>
+            </tbody>
+            <caption>Multiply Nm by 0.737562 for lb-ft. Reverse: multiply lb-ft by 1.355818 for Nm (10 lb-ft = 13.56 Nm, 50 = 67.79, 100 = 135.58, 200 = 271.16, 300 = 406.75).</caption>
+          </table>
+        </div>
+
+        <h2>Nm to lb-ft FAQs</h2>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>How do I convert Nm to lb-ft?</span><span class="faq-arrow">▶</span></div>
+          <div class="faq-a"><p>Multiply Newton-meters by <strong>0.737562</strong>. For example, 100 Nm × 0.737562 = <strong>73.76 lb-ft</strong>.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>How many lb-ft is 100 Nm?</span><span class="faq-arrow">▶</span></div>
+          <div class="faq-a"><p><strong>100 Nm equals 73.76 lb-ft</strong> (885.1 lb-in).</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Is lb-ft the same as ft-lb and lbf·ft?</span><span class="faq-arrow">▶</span></div>
+          <div class="faq-a"><p>Yes. lb-ft, ft-lb and lbf·ft all describe the same torque unit: one pound-force applied one foot from the axis.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>How many lb-in are in 1 lb-ft?</span><span class="faq-arrow">▶</span></div>
+          <div class="faq-a"><p>There are exactly <strong>12 inch-pounds (lb-in)</strong> in 1 foot-pound (lb-ft).</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>What torque should wheel lug nuts be tightened to?</span><span class="faq-arrow">▶</span></div>
+          <div class="faq-a"><p>Many passenger cars specify roughly <strong>80–100 lb-ft (108–136 Nm)</strong>, but always follow the vehicle manufacturer specification for your exact model.</p></div>
+        </div>
+
+        <h2>Related Converters</h2>
+        <p><a href="/pressure/">PSI to bar converter</a> · <a href="/temperature/">Fahrenheit to Celsius converter</a> · <a href="/weight/">Weight converter</a> · <a href="/volume/">Volume converter</a></p>
 
         <div class="prose" style="margin-top: 32px;">
           <h2>Torque Specifications in Mechanical and Structural Engineering</h2>
