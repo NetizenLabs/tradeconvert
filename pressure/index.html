@@ -34,6 +34,8 @@ breadcrumbs:
     {"@type": "Question", "name": "How do I convert PSI to bar?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply PSI by 0.0689476. For example, 100 PSI × 0.0689476 = 6.89 bar."}},
     {"@type": "Question", "name": "How many PSI are in 1 bar?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly 1 bar is equal to 14.5038 PSI. Conversely, 1 PSI is approximately 0.0689 bar."}},
     {"@type": "Question", "name": "What is 32 PSI in bar?", "acceptedAnswer": {"@type": "Answer", "text": "32 PSI equals 2.21 bar, a common passenger-car tire pressure."}},
+    {"@type": "Question", "name": "What is 80 PSI in bar?", "acceptedAnswer": {"@type": "Answer", "text": "80 PSI equals 5.52 bar (5.5158 bar) — the top of the normal residential water-pressure range. For reference: 26 PSI = 1.79 bar, 45 PSI = 3.10 bar, 57 PSI = 3.93 bar, 750 PSI = 51.71 bar, 2,900 PSI = 199.95 bar, and 7,500 PSI = 517.11 bar."}},
+    {"@type": "Question", "name": "How much water pressure do you gain per foot of height?", "acceptedAnswer": {"@type": "Answer", "text": "Water pressure increases by 0.433 PSI per foot of vertical drop (about 0.0299 bar per foot). A 10 ft drop adds 4.33 PSI, and it takes roughly 2.31 ft of water column to make 1 PSI."}},
     {"@type": "Question", "name": "Is 1 bar the same as 1 atmosphere?", "acceptedAnswer": {"@type": "Answer", "text": "No. 1 bar is 100 kPa (14.5038 PSI), while 1 standard atmosphere is 101.325 kPa (14.696 PSI)."}}
   ]
 }
@@ -124,11 +126,14 @@ breadcrumbs:
               <tr><td class="mono">1</td><td class="mono">0.0689</td><td class="mono">6.89</td></tr>
               <tr><td class="mono">10</td><td class="mono">0.6895</td><td class="mono">68.95</td></tr>
               <tr><td class="mono">14.5</td><td class="mono">1.0000</td><td class="mono">99.97</td></tr>
+              <tr><td class="mono">26</td><td class="mono">1.7926</td><td class="mono">179.26</td></tr>
               <tr><td class="mono">30</td><td class="mono">2.0684</td><td class="mono">206.84</td></tr>
               <tr><td class="mono">32</td><td class="mono">2.2063</td><td class="mono">220.63</td></tr>
               <tr><td class="mono">35</td><td class="mono">2.4132</td><td class="mono">241.32</td></tr>
               <tr><td class="mono">40</td><td class="mono">2.7579</td><td class="mono">275.79</td></tr>
+              <tr><td class="mono">45</td><td class="mono">3.1026</td><td class="mono">310.26</td></tr>
               <tr><td class="mono">50</td><td class="mono">3.4474</td><td class="mono">344.74</td></tr>
+              <tr><td class="mono">57</td><td class="mono">3.9300</td><td class="mono">393.00</td></tr>
               <tr><td class="mono">60</td><td class="mono">4.1369</td><td class="mono">413.69</td></tr>
               <tr><td class="mono">80</td><td class="mono">5.5158</td><td class="mono">551.58</td></tr>
               <tr><td class="mono">100</td><td class="mono">6.8948</td><td class="mono">689.48</td></tr>
@@ -136,6 +141,9 @@ breadcrumbs:
               <tr><td class="mono">150</td><td class="mono">10.3421</td><td class="mono">1,034.21</td></tr>
               <tr><td class="mono">175</td><td class="mono">12.0658</td><td class="mono">1,206.58</td></tr>
               <tr><td class="mono">200</td><td class="mono">13.7895</td><td class="mono">1,378.95</td></tr>
+              <tr><td class="mono">750</td><td class="mono">51.7107</td><td class="mono">5,171.07</td></tr>
+              <tr><td class="mono">2,900</td><td class="mono">199.9480</td><td class="mono">19,994.80</td></tr>
+              <tr><td class="mono">7,500</td><td class="mono">517.1070</td><td class="mono">51,710.70</td></tr>
             </tbody>
             <caption>Multiply PSI by 0.0689476 for bar. Reverse: 1 bar = 14.50 PSI, 2 bar = 29.01 PSI, 2.5 bar = 36.26 PSI, 3 bar = 43.51 PSI, 5 bar = 72.52 PSI, 10 bar = 145.04 PSI.</caption>
           </table>
@@ -169,6 +177,15 @@ breadcrumbs:
         <div class="faq-item">
           <div class="faq-q" onclick="toggleFaq(this)"><span>Is 1 bar the same as 1 atmosphere?</span><span class="faq-arrow">▶</span></div>
           <div class="faq-a"><p>No. 1 bar is 100 kPa (14.5038 PSI), while 1 standard atmosphere is 101.325 kPa (14.696 PSI). Gauge pressure is measured relative to local atmospheric pressure; absolute pressure includes it.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>What is 80 PSI in bar?</span><span class="faq-arrow">▶</span></div>
+          <div class="faq-a"><p><strong>80 PSI equals 5.52 bar</strong> (5.5158 bar) — the top of the normal residential water-pressure range. For reference: 26 PSI = 1.79 bar, 45 PSI = 3.10 bar, 57 PSI = 3.93 bar, 750 PSI = 51.71 bar, 2,900 PSI = 199.95 bar, and 7,500 PSI = 517.11 bar.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>How much water pressure do you gain per foot of height?</span><span class="faq-arrow">▶</span></div>
+          <div class="faq-a"><p>Water pressure increases by <strong>0.433 PSI per foot</strong> of vertical drop (about 0.0299 bar per foot). So a 10 ft drop adds 4.33 PSI, and it takes roughly 2.31 ft of water column to make 1 PSI. Going the other way, every foot you pump water upward costs 0.433 PSI.</p></div>
         </div>
 
         <h2>Related Converters</h2>
