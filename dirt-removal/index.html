@@ -26,6 +26,16 @@ breadcrumbs:
 }
 }
 </script>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [
+  {"@type": "Question", "name": "How do I calculate dirt removal and spoil volume?", "acceptedAnswer": {"@type": "Answer", "text": "Measure length × width × depth in feet, divide by 27 for bank cubic yards (BCY), then add the soil swell factor for loose cubic yards (LCY) — the volume you actually haul. Common earth swells about 25%, so a 100 BCY dig becomes about 125 LCY of spoil. Divide LCY by your truck capacity and round up for loads."}},
+  {"@type": "Question", "name": "What is spoil in excavation?", "acceptedAnswer": {"@type": "Answer", "text": "Spoil is the excavated soil itself after digging. Because digging loosens it, spoil takes up more room than it did in the ground — that increase is the swell factor, typically 10–15% for sand and gravel, 20–25% for common earth, and 25–40% for heavy clay."}}
+]
+}
+</script>
 <script>
   function calcDirt() {
     const bcy = parseFloat(document.getElementById('dr-bcy').value) || 0;
@@ -117,6 +127,11 @@ breadcrumbs:
           <li><strong>Soil Removal Calculator Mistakes:</strong> The most common estimating error in earthwork is failing to use a <strong>spoil calculator</strong> factor. If you dig a 100-yard hole in heavy clay, you don't haul away 100 yards of dirt. Due to the 25% swell factor, you actually haul away 125 yards.</li>
           <li><strong>Weight vs Volume:</strong> While dump trucks have a volume capacity (e.g. 10 cubic yards), they also have a strict highway weight limit (usually restricted by DOT axle ratings). Wet mud or heavy rock may force you to "short-load" the trucks to avoid overweight tickets, increasing your total loads.</li>
         </ul>
+        <h2>Dirt Removal &amp; Spoil Calculator FAQs</h2>
+        <h3>How do I calculate dirt removal and spoil volume?</h3>
+        <p>Measure length × width × depth in feet, divide by 27 for bank cubic yards (BCY), then add the soil swell factor for loose cubic yards (LCY) — the volume you actually haul. Common earth swells about 25%, so a 100 BCY dig becomes about 125 LCY of spoil. Divide LCY by your truck capacity and round up for loads. For bank vs loose vs compacted volume in depth, see the <a href="/excavation/">excavation volume calculator</a>.</p>
+        <h3>What is spoil in excavation?</h3>
+        <p>Spoil is the excavated soil itself after digging. Because digging loosens it, spoil takes up more room than it did in the ground — that increase is the swell factor, typically 10–15% for sand and gravel, 20–25% for common earth, and 25–40% for heavy clay.</p>
       </main>
 
       <aside class="sidebar">

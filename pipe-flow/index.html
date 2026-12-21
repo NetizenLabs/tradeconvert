@@ -57,6 +57,14 @@ breadcrumbs:
     },
     {
       "@type": "Question",
+      "name": "Can you calculate GPM from PSI and pipe size alone?",
+      "acceptedAnswer": {
+        "text": "Not exactly — PSI tells you pressure, not flow. The same 60 PSI can deliver a trickle through a long, small pipe or hundreds of GPM through a short, large one. You also need the velocity, or the pressure drop over the run with pipe length and fittings. At a design velocity of 5 ft/s, a 1-inch pipe flows about 13.5 GPM, a 2-inch about 52.3 GPM, a 3-inch about 115.2 GPM and a 6-inch about 450.2 GPM (Schedule 40 inside diameters).",
+        "@type": "Answer"
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Does doubling the pipe diameter double the flow?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -173,6 +181,25 @@ breadcrumbs:
   <p>GPM = cross-sectional area × velocity, converted to gallons. Because area grows with the square of the diameter, doubling the diameter quadruples the flow at the same velocity.</p>
   <h3>Does doubling the pipe diameter double the flow?</h3>
   <p>No — it quadruples it. Flow depends on the pipe's cross-sectional area, which scales with diameter squared. That is why upsizing from 1/2-inch to 1-inch pipe roughly triples the flow, from 4.7 to 13.5 GPM at 5 ft/s, even before the diameter has doubled.</p>
+  <h2>Pipe flow rate by diameter (GPM at 5 ft/s)</h2>
+  <p>Flow depends on the pipe's inside diameter and water velocity — not on pressure alone. At a design velocity of 5 ft/s, using Schedule 40 inside diameters:</p>
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead><tr><th>Nominal pipe size</th><th>Inside diameter</th><th>Flow at 5 ft/s</th></tr></thead>
+      <tbody>
+        <tr><td>1/2 inch</td><td class="mono">0.622 in</td><td class="mono">4.7 GPM</td></tr>
+        <tr><td>3/4 inch</td><td class="mono">0.824 in</td><td class="mono">8.3 GPM</td></tr>
+        <tr><td>1 inch</td><td class="mono">1.049 in</td><td class="mono">13.5 GPM</td></tr>
+        <tr><td>2 inch</td><td class="mono">2.067 in</td><td class="mono">52.3 GPM</td></tr>
+        <tr><td>3 inch</td><td class="mono">3.068 in</td><td class="mono">115.2 GPM</td></tr>
+        <tr><td>4 inch</td><td class="mono">4.026 in</td><td class="mono">198.4 GPM</td></tr>
+        <tr><td>6 inch</td><td class="mono">6.065 in</td><td class="mono">450.2 GPM</td></tr>
+      </tbody>
+      <caption>GPM = cross-sectional area × velocity. Double the velocity and the GPM doubles; actual flow also depends on pressure drop, pipe length and fittings. See <a href="/schedule-40-pipe-dimensions/">Schedule 40 pipe dimensions</a> for inside diameters and the <a href="/pressure/">PSI to bar converter</a> for pressure units.</caption>
+    </table>
+  </div>
+  <h3>Can you calculate GPM from PSI and pipe size alone?</h3>
+  <p>Not exactly — PSI tells you pressure, not flow. The same 60 PSI can deliver a trickle through a long, small pipe or hundreds of GPM through a short, large one. You also need the velocity (or the pressure drop over the run, pipe length and fittings). Use the table above with a design velocity of 4–8 ft/s for a practical estimate, then check pressure drop for long runs.</p>
   <p style="font-size:13px;color:var(--ink2);margin-top:16px">Sources: Copper Development Association, Copper Tube Handbook (A4015) — velocity limits 8 ft/s cold water, 5 ft/s hot water to 140 °F; flow figures use Schedule 40 inside diameters and GPM = cross-sectional area × velocity.</p>
     </div>
   </main>
