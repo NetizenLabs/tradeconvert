@@ -35,6 +35,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("favicon.png");
   eleventyConfig.addPassthroughCopy("ads.txt");
   eleventyConfig.addPassthroughCopy("llms.txt");
+  // IndexNow key file: must be served at the site root (public by design).
+  eleventyConfig.addPassthroughCopy("e805d2d098f04e6f9d18431a2f3329f1.txt");
   eleventyConfig.addPassthroughCopy("manifest.json");
   eleventyConfig.addPassthroughCopy("sw.js");
   eleventyConfig.addPassthroughCopy(".htaccess");
