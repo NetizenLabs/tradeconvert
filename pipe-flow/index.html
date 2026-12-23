@@ -158,7 +158,17 @@ breadcrumbs:
           <li><strong>Flow Rate Pipe Size Limits:</strong> According to the IPC (International Plumbing Code), the maximum velocity for water distribution systems is typically limited to 8 ft/s. Exceeding this velocity causes excessive friction, pipe wear, and acoustic noise.</li>
           <li><strong>Calculating GPM:</strong> Gallons Per Minute (GPM) is a function of the pipe's internal cross-sectional area and the speed at which the water is moving. If you double the diameter of the pipe, the total cross-sectional area (and therefore the flow capacity) quadruples!</li>
         </ul>
-      </main>
+      
+<section class="prose" style="margin-top:32px"><h2>Pipe roughness table (Hazen-Williams C and Darcy roughness)</h2><p><strong>Quick answer:</strong> smoother pipe loses less pressure. Use Hazen-Williams C for water distribution estimates (higher = smoother) and absolute roughness ε for Darcy-Weisbach calculations.</p>
+<table><caption>Typical pipe roughness values</caption><thead><tr><th>Material</th><th>Hazen-Williams C</th><th>ε (mm)</th></tr></thead><tbody>
+<tr><td>PVC / plastic</td><td>150</td><td>0.0015</td></tr>
+<tr><td>Copper tube</td><td>140</td><td>0.0015</td></tr>
+<tr><td>Commercial steel</td><td>120</td><td>0.045</td></tr>
+<tr><td>Galvanized steel</td><td>120</td><td>0.15</td></tr>
+<tr><td>Cast iron</td><td>100</td><td>0.26</td></tr>
+<tr><td>Concrete</td><td>120</td><td>0.3–3.0</td></tr></tbody></table>
+<p>Values are typical new-pipe figures; aged, scaled or corroded pipe performs worse, so design with the lower C. Check dimensions first in the <a href="/schedule-40-pipe-dimensions/">Schedule 40 dimensions chart</a>. Sources: standard Moody-chart roughness tables; Hazen-Williams coefficients per AWWA practice.</p></section>
+</main>
 
       <aside class="sidebar">
         <div class="sidebar-card gold-top">
