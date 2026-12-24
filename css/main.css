@@ -592,6 +592,7 @@ h3 {
   display: grid; grid-template-columns: repeat(3, 1fr);
   gap: 10px; margin: 14px 0;
 }
+.related-pages-grid > .rp-span-row { grid-column: 1 / -1; }
 .rp-card {
   background: var(--paper2); border: 1px solid var(--rule);
   border-top: 2px solid var(--rule2);
@@ -791,6 +792,7 @@ h3 {
   .related-pages-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .related-pages-grid > .rp-span-row { grid-column: auto; }
   .footer-main {
     grid-template-columns: 1fr 1fr;
     gap: 24px;
