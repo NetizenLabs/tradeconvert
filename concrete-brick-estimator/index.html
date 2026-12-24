@@ -1,0 +1,66 @@
+---
+layout: base.njk
+title: "Concrete & Brick Estimator — Slab, Wall, Bags & Bricks | TradeConvert"
+description: "Estimate a whole small job: concrete slab volume and bags plus brick wall count with openings, mortar joint, courses and waste. Download the takeoff as CSV."
+keywords: "concrete and brick estimator, brick calculator wall openings, concrete bags calculator, material takeoff calculator"
+breadcrumbs:
+  - name: Building
+  - name: Concrete & Brick Estimator
+    url: "/concrete-brick-estimator/"
+---
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TradeConvert Concrete and Brick Estimator","applicationCategory":"BusinessApplication","operatingSystem":"Web Browser","url":"https://tradeconvert.pro/concrete-brick-estimator/","description":"Combined concrete slab and brick wall material estimator with CSV takeoff.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many bricks per square metre?","acceptedAnswer":{"@type":"Answer","text":"A UK standard brick (215 x 65 mm face) with a 10 mm joint covers 0.225 x 0.075 m per brick, about 59 bricks per square metre of single-skin wall before waste."}},{"@type":"Question","name":"How many 80 lb bags per cubic yard?","acceptedAnswer":{"@type":"Answer","text":"An 80 lb bag yields about 0.60 cubic feet, so about 45 bags per cubic yard; a 60 lb bag yields about 0.45 cubic feet, about 60 per cubic yard."}},{"@type":"Question","name":"Should I add waste?","acceptedAnswer":{"@type":"Answer","text":"Yes. 5-10% for concrete and 5% or more for bricks is normal practice for cuts, breakage and uneven subgrade."}}]}</script>
+<main class="site-wrapper"><div class="page-hero"><h1>Concrete &amp; Brick Estimator</h1>
+<p class="hero-desc">A slab and a wall in one takeoff: cubic yards, bags, bricks, courses — with openings and waste included, exported as CSV for the supplier.</p></div>
+<div class="tool-card"><div class="tool-card-header"><div class="tool-card-title">Concrete slab</div><div class="tool-card-sub">Volume = length × width × depth</div></div>
+<div class="wf-grid">
+<div class="input-group"><label class="input-label" for="cb-l">Length (ft)</label><input class="input-field" id="cb-l" type="number" value="12" min="0" oninput="calcCb()"></div>
+<div class="input-group"><label class="input-label" for="cb-w">Width (ft)</label><input class="input-field" id="cb-w" type="number" value="10" min="0" oninput="calcCb()"></div>
+<div class="input-group"><label class="input-label" for="cb-d">Depth (in)</label><input class="input-field" id="cb-d" type="number" value="4" min="0" oninput="calcCb()"></div>
+<div class="input-group"><label class="input-label" for="cb-cw">Concrete waste (%)</label><input class="input-field" id="cb-cw" type="number" value="10" min="0" oninput="calcCb()"></div>
+</div>
+<div class="wf-out" aria-live="polite">
+<div class="wf-cell"><span>Concrete</span><b id="cb-yd">—</b>cubic yards incl. waste</div>
+<div class="wf-cell"><span>80 lb bags</span><b id="cb-b80">—</b>bags (0.60 ft³ each)</div>
+<div class="wf-cell"><span>60 lb bags</span><b id="cb-b60">—</b>bags (0.45 ft³ each)</div>
+</div></div>
+<div class="tool-card" style="margin-top:20px"><div class="tool-card-header"><div class="tool-card-title">Brick wall</div><div class="tool-card-sub">Net area after openings ÷ brick + joint face</div></div>
+<div class="wf-grid">
+<div class="input-group"><label class="input-label" for="cb-wl">Wall length (ft)</label><input class="input-field" id="cb-wl" type="number" value="20" min="0" oninput="calcCb()"></div>
+<div class="input-group"><label class="input-label" for="cb-wh">Wall height (ft)</label><input class="input-field" id="cb-wh" type="number" value="8" min="0" oninput="calcCb()"></div>
+<div class="input-group"><label class="input-label" for="cb-open">Openings area (ft²)</label><input class="input-field" id="cb-open" type="number" value="21" min="0" oninput="calcCb()"></div>
+<div class="input-group"><label class="input-label" for="cb-brick">Brick</label><select class="input-field" id="cb-brick" oninput="calcCb()"><option value="uk" selected>UK standard 215×65 mm</option><option value="us">US modular 7⅝×2¼ in</option></select></div>
+<div class="input-group"><label class="input-label" for="cb-wythe">Wythes (skins)</label><input class="input-field" id="cb-wythe" type="number" value="1" min="1" oninput="calcCb()"></div>
+<div class="input-group"><label class="input-label" for="cb-bw">Brick waste (%)</label><input class="input-field" id="cb-bw" type="number" value="5" min="0" oninput="calcCb()"></div>
+</div>
+<div class="wf-out" aria-live="polite">
+<div class="wf-cell"><span>Net wall area</span><b id="cb-area">—</b>ft² after openings</div>
+<div class="wf-cell"><span>Bricks</span><b id="cb-bricks">—</b>incl. waste</div>
+<div class="wf-cell"><span>Courses</span><b id="cb-courses">—</b>rows high</div>
+</div>
+<button class="wf-btn" type="button" onclick="cbCsv()">Download takeoff (CSV)</button>
+</div>
+<section class="prose" style="margin-top:32px"><h2>How it was worked out</h2>
+<p>Concrete: cubic feet = length × width × depth/12, divided by 27 for cubic yards, then waste added before bag counts are rounded up. Brick: each brick plus its mortar joint covers a face rectangle — UK 225 × 75 mm (10 mm joint), US modular 8 × 2⅝ in (⅜ in joint). Bricks = net wall area ÷ face area × wythes, waste added, rounded up. Courses = wall height ÷ (brick height + joint).</p>
+<h2>Related tools</h2><p><a href="/concrete/">Concrete calculator</a> · <a href="/brick-dimensions/">Brick dimensions</a> · <a href="/excavation/">Excavation calculator</a> · <a href="/batch-converter/">Batch converter</a></p></section>
+</main>
+<script>
+function cbVals(){var g=function(id){return parseFloat(document.getElementById(id).value)||0};
+var ft3=g('cb-l')*g('cb-w')*(g('cb-d')/12)*(1+g('cb-cw')/100);
+var area=Math.max(0,g('cb-wl')*g('cb-wh')-g('cb-open'));
+var uk=document.getElementById('cb-brick').value==='uk';
+var face=uk?(0.225*0.075*10.7639):((8*2.625)/144);
+var courseH=uk?(0.075*3.28084):(2.625/12);
+var bricks=Math.ceil(area/face*Math.max(1,g('cb-wythe'))*(1+g('cb-bw')/100));
+return {yd:ft3/27,b80:Math.ceil(ft3/0.60),b60:Math.ceil(ft3/0.45),area:area,bricks:bricks,courses:courseH>0?Math.ceil(g('cb-wh')/courseH):0}}
+function calcCb(){var r=cbVals();
+document.getElementById('cb-yd').textContent=r.yd.toFixed(2);
+document.getElementById('cb-b80').textContent=r.b80;
+document.getElementById('cb-b60').textContent=r.b60;
+document.getElementById('cb-area').textContent=r.area.toFixed(0);
+document.getElementById('cb-bricks').textContent=r.bricks.toLocaleString();
+document.getElementById('cb-courses').textContent=r.courses}
+function cbCsv(){var r=cbVals();var rows=[['item','quantity','unit'],['concrete',r.yd.toFixed(2),'cubic_yards'],['bags_80lb',r.b80,'bags'],['bags_60lb_alternative',r.b60,'bags'],['net_wall_area',r.area.toFixed(1),'sq_ft'],['bricks',r.bricks,'bricks'],['courses',r.courses,'rows']];
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(function(x){return x.join(',')}).join('\n')],{type:'text/csv'}));a.download='concrete-brick-takeoff.csv';a.click()}
+calcCb();
+</script>

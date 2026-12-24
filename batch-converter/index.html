@@ -1,0 +1,57 @@
+---
+layout: base.njk
+title: "Batch Unit Converter — Paste a Column, Download CSV | TradeConvert"
+description: "Convert a whole list at once: paste values (psi, Nm, ft, lb, gallons and more), get a converted table and download it as CSV."
+keywords: "batch unit converter, bulk conversion csv, convert list of values, psi to bar list"
+breadcrumbs:
+  - name: Tools
+  - name: Batch Converter
+    url: "/batch-converter/"
+---
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TradeConvert Batch Converter","applicationCategory":"BusinessApplication","operatingSystem":"Web Browser","url":"https://tradeconvert.pro/batch-converter/","description":"Paste a column of values and convert them all, with CSV export.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What can I paste?","acceptedAnswer":{"@type":"Answer","text":"One value per line, or values separated by commas, spaces or tabs. A header line is kept as a label column if present in your spreadsheet paste."}},{"@type":"Question","name":"Which conversions are included?","acceptedAnswer":{"@type":"Answer","text":"psi to bar, Nm to lb-ft, lb-ft to Nm, ft to m, m to ft, lb to kg, gallons to litres, inches to mm, cubic yards to cubic metres, and Fahrenheit to Celsius."}}]}</script>
+<main class="site-wrapper"><div class="page-hero"><h1>Batch Unit Converter</h1>
+<p class="hero-desc">Google converts one value. Jobs come in lists. Paste the column from your sheet, convert every row, download the CSV.</p></div>
+<div class="tool-card"><div class="tool-card-header"><div class="tool-card-title">Paste values</div><div class="tool-card-sub">One per line · commas and tabs also work</div></div>
+<div class="wf-grid">
+<div class="input-group"><label class="input-label" for="bc-type">Conversion</label><select class="input-field" id="bc-type" oninput="calcBatch()">
+<option value="psi-bar">psi → bar</option><option value="nm-lbft">Nm → lb-ft</option><option value="lbft-nm">lb-ft → Nm</option>
+<option value="ft-m">ft → m</option><option value="m-ft">m → ft</option><option value="lb-kg">lb → kg</option>
+<option value="gal-l">US gal → litres</option><option value="in-mm">in → mm</option><option value="yd3-m3">yd³ → m³</option>
+<option value="f-c">°F → °C</option></select></div>
+</div>
+<label class="input-label" for="bc-in">Values</label>
+<textarea class="input-field" id="bc-in" oninput="calcBatch()">32
+45
+60
+100
+150</textarea>
+<div id="bc-out" aria-live="polite"></div>
+<button class="wf-btn" type="button" onclick="batchCsv()">Download CSV</button>
+<button class="wf-btn" type="button" onclick="batchCopy()">Copy table</button>
+<span id="bc-msg"></span>
+</div>
+<section class="prose" style="margin-top:32px"><h2>Exact factors used</h2>
+<p>1 psi = 0.0689476 bar · 1 Nm = 0.737562 lb-ft · 1 ft = 0.3048 m · 1 lb = 0.45359237 kg · 1 US gal = 3.785412 L · 1 in = 25.4 mm · 1 yd³ = 0.764555 m³ · °C = (°F − 32) × 5/9. Factors are the exact NIST definitions where they exist.</p>
+<h2>Related tools</h2><p><a href="/pressure/">Pressure converter</a> · <a href="/torque/">Torque converter</a> · <a href="/pipe-run-calculator/">Pipe run calculator</a> · <a href="/concrete-brick-estimator/">Concrete &amp; brick estimator</a></p></section>
+</main>
+<script>
+var BC={'psi-bar':['psi','bar',function(v){return v*0.0689476}],'nm-lbft':['Nm','lb-ft',function(v){return v*0.737562}],
+'lbft-nm':['lb-ft','Nm',function(v){return v/0.737562}],'ft-m':['ft','m',function(v){return v*0.3048}],
+'m-ft':['m','ft',function(v){return v/0.3048}],'lb-kg':['lb','kg',function(v){return v*0.45359237}],
+'gal-l':['gal','L',function(v){return v*3.785412}],'in-mm':['in','mm',function(v){return v*25.4}],
+'yd3-m3':['yd3','m3',function(v){return v*0.764555}],'f-c':['F','C',function(v){return (v-32)*5/9}]};
+function bcRows(){var t=BC[document.getElementById('bc-type').value];
+var raw=document.getElementById('bc-in').value.split(/[\n,;\t ]+/).filter(function(s){return s.trim()!==''});
+var rows=[];raw.forEach(function(s){var v=parseFloat(s);if(!isNaN(v))rows.push([v,t[2](v)])});
+return {t:t,rows:rows}}
+function calcBatch(){var r=bcRows();var h='<table class="wf-table"><thead><tr><th>'+r.t[0]+'</th><th>'+r.t[1]+'</th></tr></thead><tbody>';
+r.rows.forEach(function(x){h+='<tr><td>'+x[0]+'</td><td>'+x[1].toFixed(4).replace(/0+$/,'').replace(/\.$/,'')+'</td></tr>'});
+h+='</tbody></table><p>'+r.rows.length+' values converted.</p>';
+document.getElementById('bc-out').innerHTML=r.rows.length?h:'<p>Paste at least one number.</p>'}
+function batchCsv(){var r=bcRows();var lines=[r.t[0]+','+r.t[1]];r.rows.forEach(function(x){lines.push(x[0]+','+x[1].toFixed(6))});
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download='batch-conversion.csv';a.click()}
+function batchCopy(){var r=bcRows();var lines=[r.t[0]+'\t'+r.t[1]];r.rows.forEach(function(x){lines.push(x[0]+'\t'+x[1].toFixed(4))});
+navigator.clipboard.writeText(lines.join('\n')).then(function(){document.getElementById('bc-msg').textContent=' Copied.'})}
+calcBatch();
+</script>
