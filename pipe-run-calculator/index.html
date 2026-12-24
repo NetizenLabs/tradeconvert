@@ -1,0 +1,64 @@
+---
+layout: base.njk
+title: "Pipe Run Calculator — Pressure Drop, Fittings & Cut List | TradeConvert"
+description: "Plan a whole pipe run: Hazen-Williams pressure drop with fitting equivalent lengths, velocity, stock lengths and a downloadable CSV cut list."
+keywords: "pipe run calculator, pressure drop calculator, hazen williams calculator, pipe fittings equivalent length, pipe cut list"
+breadcrumbs:
+  - name: Plumbing
+  - name: Pipe Run Calculator
+    url: "/pipe-run-calculator/"
+---
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TradeConvert Pipe Run Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Web Browser","url":"https://tradeconvert.pro/pipe-run-calculator/","description":"Hazen-Williams pipe run planner with fittings, pressure drop and cut list.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is pipe pressure drop calculated here?","acceptedAnswer":{"@type":"Answer","text":"Hazen-Williams: psi per foot = 4.52 x Q^1.85 / (C^1.85 x d^4.87), with Q in gpm and d the inside diameter in inches. Fittings are added as equivalent lengths of straight pipe."}},{"@type":"Question","name":"What C factor should I use?","acceptedAnswer":{"@type":"Answer","text":"About 140-150 for new PVC/CPVC, about 130 for new copper, and lower (100-120) for older steel. The rougher the pipe, the lower the C and the higher the loss."}},{"@type":"Question","name":"Are fitting equivalent lengths exact?","acceptedAnswer":{"@type":"Answer","text":"No. They are standard approximate L/D values (90 degree elbow 30, tee run 20, tee branch 60, gate valve 8, swing check 100). Use the result for sizing and comparison, not as a stamped design."}}]}</script>
+<main class="site-wrapper"><div class="page-hero"><h1>Pipe Run Calculator — Pressure Drop, Fittings &amp; Cut List</h1>
+<p class="hero-desc">One number is not a job. Enter the whole run — size, length, flow and fittings — and get pressure drop, velocity, stock lengths to buy, and a CSV cut list.</p></div>
+<div class="answer-capsule"><p>Pressure loss uses <strong>Hazen-Williams</strong>: psi/ft = 4.52·Q<sup>1.85</sup> / (C<sup>1.85</sup>·d<sup>4.87</sup>). Fittings count as equivalent straight pipe, so a run with many elbows loses far more than its tape-measure length suggests.</p></div>
+<div class="tool-card"><div class="tool-card-header"><div class="tool-card-title">Run planner</div><div class="tool-card-sub">Schedule 40 IDs · Hazen-Williams · equivalent-length fittings</div></div>
+<div class="wf-grid">
+<div class="input-group"><label class="input-label" for="pr-size">Pipe size (Sch 40)</label><select class="input-field" id="pr-size" oninput="calcPipe()">
+<option value="0.622">1/2 in — ID 0.622 in</option><option value="0.824" selected>3/4 in — ID 0.824 in</option><option value="1.049">1 in — ID 1.049 in</option><option value="1.380">1-1/4 in — ID 1.380 in</option><option value="1.610">1-1/2 in — ID 1.610 in</option><option value="2.067">2 in — ID 2.067 in</option></select></div>
+<div class="input-group"><label class="input-label" for="pr-len">Straight length (ft)</label><input class="input-field" id="pr-len" type="number" value="60" min="0" oninput="calcPipe()"></div>
+<div class="input-group"><label class="input-label" for="pr-flow">Flow (gpm)</label><input class="input-field" id="pr-flow" type="number" value="8" min="0" step="0.1" oninput="calcPipe()"></div>
+<div class="input-group"><label class="input-label" for="pr-c">C factor</label><select class="input-field" id="pr-c" oninput="calcPipe()"><option value="150">150 — new PVC/CPVC</option><option value="140" selected>140 — PVC / smooth</option><option value="130">130 — new copper</option><option value="120">120 — steel, good</option><option value="100">100 — older steel</option></select></div>
+<div class="input-group"><label class="input-label" for="pr-elbow">90° elbows</label><input class="input-field" id="pr-elbow" type="number" value="6" min="0" oninput="calcPipe()"></div>
+<div class="input-group"><label class="input-label" for="pr-tee">Tees (branch flow)</label><input class="input-field" id="pr-tee" type="number" value="2" min="0" oninput="calcPipe()"></div>
+<div class="input-group"><label class="input-label" for="pr-gate">Gate valves</label><input class="input-field" id="pr-gate" type="number" value="1" min="0" oninput="calcPipe()"></div>
+<div class="input-group"><label class="input-label" for="pr-check">Swing check valves</label><input class="input-field" id="pr-check" type="number" value="0" min="0" oninput="calcPipe()"></div>
+<div class="input-group"><label class="input-label" for="pr-stock">Stock length (ft)</label><select class="input-field" id="pr-stock" oninput="calcPipe()"><option>10</option><option selected>20</option></select></div>
+<div class="input-group"><label class="input-label" for="pr-waste">Waste / spare (%)</label><input class="input-field" id="pr-waste" type="number" value="10" min="0" oninput="calcPipe()"></div>
+</div>
+<div class="wf-out" aria-live="polite">
+<div class="wf-cell"><span>Equivalent length</span><b id="pr-eq">—</b>ft incl. fittings</div>
+<div class="wf-cell"><span>Pressure drop</span><b id="pr-psi">—</b>psi over the run</div>
+<div class="wf-cell"><span>Velocity</span><b id="pr-vel">—</b>ft/s</div>
+<div class="wf-cell"><span>Stock to buy</span><b id="pr-buy">—</b><span id="pr-buy-u">lengths</span></div>
+</div>
+<p id="pr-note" class="prose"></p>
+<button class="wf-btn" type="button" onclick="pipeCsv()">Download cut list (CSV)</button>
+</div>
+<section class="prose" style="margin-top:32px"><h2>How it was worked out</h2>
+<p>Fitting loss is added as equivalent length: each fitting is worth a number of pipe diameters (L/D) of straight pipe — 90° elbow ≈ 30, tee branch ≈ 60, gate valve ≈ 8, swing check ≈ 100. Equivalent feet = straight feet + Σ(count × L/D × ID in feet). Pressure drop is then Hazen-Williams on that equivalent length. Velocity = 0.4085 × Q / d². Keep velocity roughly under 8 ft/s in supply lines to limit noise and water hammer; if the result is higher, size up and compare.</p>
+<p>Worked check: 60 ft of 3/4 in Sch 40 (ID 0.824 in) at 8 gpm, C 140, with 6 elbows, 2 branch tees and 1 gate valve gives about 81 ft equivalent length and roughly 4.7 psi drop — the fittings add about 35% on top of the straight pipe.</p>
+<h2>Related tools</h2><p><a href="/pipe-flow/">Pipe size &amp; GPM flow</a> · <a href="/schedule-40-pipe-dimensions/">Schedule 40 dimensions</a> · <a href="/pressure/">PSI to bar pressure converter</a> · <a href="/batch-converter/">Batch converter</a></p></section>
+</main>
+<script>
+function prVals(){var g=function(id){return parseFloat(document.getElementById(id).value)||0};
+var d=g('pr-size'),len=g('pr-len'),q=g('pr-flow'),c=g('pr-c');
+var ld=g('pr-elbow')*30+g('pr-tee')*60+g('pr-gate')*8+g('pr-check')*100;
+var eq=len+ld*(d/12);
+var psi=q>0?4.52*Math.pow(q,1.85)/(Math.pow(c,1.85)*Math.pow(d,4.87))*eq:0;
+var vel=d>0?0.4085*q/(d*d):0;
+var buyLen=len*(1+g('pr-waste')/100),stock=g('pr-stock')||20;
+return {d:d,len:len,q:q,c:c,eq:eq,psi:psi,vel:vel,buy:Math.ceil(buyLen/stock),stock:stock,buyLen:buyLen}}
+function calcPipe(){var r=prVals();
+document.getElementById('pr-eq').textContent=r.eq.toFixed(1);
+document.getElementById('pr-psi').textContent=r.psi.toFixed(2);
+document.getElementById('pr-vel').textContent=r.vel.toFixed(1);
+document.getElementById('pr-buy').textContent=r.buy;
+document.getElementById('pr-buy-u').textContent=r.stock+' ft lengths ('+r.buyLen.toFixed(0)+' ft incl. waste)';
+document.getElementById('pr-note').textContent=r.vel>8?'Velocity is above 8 ft/s — consider the next pipe size up and compare pressure drop.':'Velocity is within the usual 8 ft/s supply-line guideline.'}
+function pipeCsv(){var r=prVals();var rows=[['item','value'],['pipe_id_in',r.d],['straight_length_ft',r.len],['flow_gpm',r.q],['c_factor',r.c],['equivalent_length_ft',r.eq.toFixed(1)],['pressure_drop_psi',r.psi.toFixed(2)],['velocity_ft_s',r.vel.toFixed(2)],['stock_lengths_to_buy',r.buy],['stock_length_ft',r.stock]];
+var csv=rows.map(function(x){return x.join(',')}).join('\n');
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='pipe-run-cut-list.csv';a.click()}
+calcPipe();
+</script>

@@ -10,6 +10,9 @@ TradeConvert is a high-precision reference suite designed for contractors, elect
 - **Electrical Calculator**: Watts to Amps, AWG to mm² cross-sections, NEC breaker sizing (80% rule).
 - **Concrete Calculator**: Volume estimation in cubic yards/meters, bag counts (60lb/80lb), mix ratio guides.
 - **Lumber Reference**: Board feet calculation, nominal vs. actual sizing, wood species weights.
+- **Pipe Run Calculator**: Hazen-Williams pressure drop with fitting equivalent lengths and CSV cut list at `/pipe-run-calculator/`
+- **Concrete & Brick Estimator**: combined slab and brick-wall takeoff with CSV at `/concrete-brick-estimator/`
+- **Batch Converter**: paste a column of values, convert all rows, download CSV at `/batch-converter/`
 - **General Converters**: Length (imperial/metric), Weight (lb/kg/tons), Temperature (°F/°C/K), Volume.
 
 ## Technical Standards

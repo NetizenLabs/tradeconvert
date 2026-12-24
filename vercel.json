@@ -40,6 +40,381 @@
       "source": "/convert/temperature/",
       "destination": "/temperature/",
       "permanent": true
+    },
+    {
+      "source": "/volume-converter",
+      "destination": "/volume/",
+      "permanent": true
+    },
+    {
+      "source": "/volume-converter/",
+      "destination": "/volume/",
+      "permanent": true
+    },
+    {
+      "source": "/volume-converter.html",
+      "destination": "/volume/",
+      "permanent": true
+    },
+    {
+      "source": "/concrete-calculator",
+      "destination": "/concrete/",
+      "permanent": true
+    },
+    {
+      "source": "/concrete-calculator/",
+      "destination": "/concrete/",
+      "permanent": true
+    },
+    {
+      "source": "/concrete-calculator.html",
+      "destination": "/concrete/",
+      "permanent": true
+    },
+    {
+      "source": "/length-converter",
+      "destination": "/length/",
+      "permanent": true
+    },
+    {
+      "source": "/length-converter/",
+      "destination": "/length/",
+      "permanent": true
+    },
+    {
+      "source": "/length-converter.html",
+      "destination": "/length/",
+      "permanent": true
+    },
+    {
+      "source": "/lumber-reference",
+      "destination": "/lumber/",
+      "permanent": true
+    },
+    {
+      "source": "/lumber-reference/",
+      "destination": "/lumber/",
+      "permanent": true
+    },
+    {
+      "source": "/lumber-reference.html",
+      "destination": "/lumber/",
+      "permanent": true
+    },
+    {
+      "source": "/electrical-converter",
+      "destination": "/electrical/",
+      "permanent": true
+    },
+    {
+      "source": "/electrical-converter/",
+      "destination": "/electrical/",
+      "permanent": true
+    },
+    {
+      "source": "/electrical-converter.html",
+      "destination": "/electrical/",
+      "permanent": true
+    },
+    {
+      "source": "/temperature-converter",
+      "destination": "/temperature/",
+      "permanent": true
+    },
+    {
+      "source": "/temperature-converter/",
+      "destination": "/temperature/",
+      "permanent": true
+    },
+    {
+      "source": "/temperature-converter.html",
+      "destination": "/temperature/",
+      "permanent": true
+    },
+    {
+      "source": "/pressure-converter",
+      "destination": "/pressure/",
+      "permanent": true
+    },
+    {
+      "source": "/pressure-converter/",
+      "destination": "/pressure/",
+      "permanent": true
+    },
+    {
+      "source": "/pressure-converter.html",
+      "destination": "/pressure/",
+      "permanent": true
+    },
+    {
+      "source": "/pressure/psi-to-bar",
+      "destination": "/pressure/",
+      "permanent": true
+    },
+    {
+      "source": "/pressure/psi-to-bar/",
+      "destination": "/pressure/",
+      "permanent": true
+    },
+    {
+      "source": "/pressure/psi-to-bar.html",
+      "destination": "/pressure/",
+      "permanent": true
+    },
+    {
+      "source": "/drywall-calculator",
+      "destination": "/drywall/",
+      "permanent": true
+    },
+    {
+      "source": "/drywall-calculator/",
+      "destination": "/drywall/",
+      "permanent": true
+    },
+    {
+      "source": "/drywall-calculator.html",
+      "destination": "/drywall/",
+      "permanent": true
+    },
+    {
+      "source": "/drywall-estimator",
+      "destination": "/drywall/",
+      "permanent": true
+    },
+    {
+      "source": "/drywall-estimator/",
+      "destination": "/drywall/",
+      "permanent": true
+    },
+    {
+      "source": "/drywall-estimator.html",
+      "destination": "/drywall/",
+      "permanent": true
+    },
+    {
+      "source": "/paint-calculator",
+      "destination": "/paint/",
+      "permanent": true
+    },
+    {
+      "source": "/paint-calculator/",
+      "destination": "/paint/",
+      "permanent": true
+    },
+    {
+      "source": "/paint-calculator.html",
+      "destination": "/paint/",
+      "permanent": true
+    },
+    {
+      "source": "/paint-estimator",
+      "destination": "/paint/",
+      "permanent": true
+    },
+    {
+      "source": "/paint-estimator/",
+      "destination": "/paint/",
+      "permanent": true
+    },
+    {
+      "source": "/paint-estimator.html",
+      "destination": "/paint/",
+      "permanent": true
+    },
+    {
+      "source": "/roofing-calculator",
+      "destination": "/roofing/",
+      "permanent": true
+    },
+    {
+      "source": "/roofing-calculator/",
+      "destination": "/roofing/",
+      "permanent": true
+    },
+    {
+      "source": "/roofing-calculator.html",
+      "destination": "/roofing/",
+      "permanent": true
+    },
+    {
+      "source": "/stair-calculator",
+      "destination": "/stair/",
+      "permanent": true
+    },
+    {
+      "source": "/stair-calculator/",
+      "destination": "/stair/",
+      "permanent": true
+    },
+    {
+      "source": "/stair-calculator.html",
+      "destination": "/stair/",
+      "permanent": true
+    },
+    {
+      "source": "/stair-layout",
+      "destination": "/stair/",
+      "permanent": true
+    },
+    {
+      "source": "/stair-layout/",
+      "destination": "/stair/",
+      "permanent": true
+    },
+    {
+      "source": "/stair-layout.html",
+      "destination": "/stair/",
+      "permanent": true
+    },
+    {
+      "source": "/torque-converter",
+      "destination": "/torque/",
+      "permanent": true
+    },
+    {
+      "source": "/torque-converter/",
+      "destination": "/torque/",
+      "permanent": true
+    },
+    {
+      "source": "/torque-converter.html",
+      "destination": "/torque/",
+      "permanent": true
+    },
+    {
+      "source": "/weight-converter",
+      "destination": "/weight/",
+      "permanent": true
+    },
+    {
+      "source": "/weight-converter/",
+      "destination": "/weight/",
+      "permanent": true
+    },
+    {
+      "source": "/weight-converter.html",
+      "destination": "/weight/",
+      "permanent": true
+    },
+    {
+      "source": "/tile-calculator",
+      "destination": "/tile/",
+      "permanent": true
+    },
+    {
+      "source": "/tile-calculator/",
+      "destination": "/tile/",
+      "permanent": true
+    },
+    {
+      "source": "/tile-calculator.html",
+      "destination": "/tile/",
+      "permanent": true
+    },
+    {
+      "source": "/excavation-calculator",
+      "destination": "/excavation/",
+      "permanent": true
+    },
+    {
+      "source": "/excavation-calculator/",
+      "destination": "/excavation/",
+      "permanent": true
+    },
+    {
+      "source": "/excavation-calculator.html",
+      "destination": "/excavation/",
+      "permanent": true
+    },
+    {
+      "source": "/conduit-fill-calculator",
+      "destination": "/conduit-fill/",
+      "permanent": true
+    },
+    {
+      "source": "/conduit-fill-calculator/",
+      "destination": "/conduit-fill/",
+      "permanent": true
+    },
+    {
+      "source": "/conduit-fill-calculator.html",
+      "destination": "/conduit-fill/",
+      "permanent": true
+    },
+    {
+      "source": "/voltage-drop-calculator",
+      "destination": "/voltage-drop/",
+      "permanent": true
+    },
+    {
+      "source": "/voltage-drop-calculator/",
+      "destination": "/voltage-drop/",
+      "permanent": true
+    },
+    {
+      "source": "/voltage-drop-calculator.html",
+      "destination": "/voltage-drop/",
+      "permanent": true
+    },
+    {
+      "source": "/search",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/search/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/search.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/board-feet-estimation-guide",
+      "destination": "/blog/board-feet-calculator-lumber-estimation-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/board-feet-estimation-guide/",
+      "destination": "/blog/board-feet-calculator-lumber-estimation-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/board-feet-estimation-guide.html",
+      "destination": "/blog/board-feet-calculator-lumber-estimation-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/circuit-breaker-sizing-nec-80-rule",
+      "destination": "/blog/circuit-breaker-sizing-guide-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/circuit-breaker-sizing-nec-80-rule/",
+      "destination": "/blog/circuit-breaker-sizing-guide-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/circuit-breaker-sizing-nec-80-rule.html",
+      "destination": "/blog/circuit-breaker-sizing-guide-2026/",
+      "permanent": true
+    },
+    {
+      "source": "/assets/logo.png",
+      "destination": "/assets/favicon.png",
+      "permanent": true
+    },
+    {
+      "source": "/convert/:tool",
+      "destination": "/:tool/",
+      "permanent": true
+    },
+    {
+      "source": "/convert/:tool/:sub",
+      "destination": "/:tool/",
+      "permanent": true
     }
   ]
 }

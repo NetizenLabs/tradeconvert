@@ -277,7 +277,7 @@ breadcrumbs:
     <div class="tc2-field">
       <label class="tc2-label" for="cf-qty">Wire quantity</label>
       <input class="tc2-input" id="cf-qty" type="number" value="9" min="1" max="9999" inputmode="numeric" aria-describedby="tc-qty-hint">
-      <span id="tc-qty-hint" class="tc2-note" style="border:0;padding:0">One wire size per run — mixed sizes need the areas added by hand (see FAQ).</span>
+      <span id="tc-qty-hint" class="tc2-note" style="border:0;padding:0">One wire size above — or use the mixed-size calculator below.</span>
     </div>
   </div>
 
@@ -308,6 +308,32 @@ breadcrumbs:
   </div>
 </section>
 
+<section aria-labelledby="tc-mixed"><h2 id="tc-mixed">Mixed wire sizes in one conduit</h2>
+<p>Real pulls mix sizes. Add each conductor group; areas come from NEC Chapter 9 Table 5 (THHN) and the limit from Table 1 — 53% for one conductor, 31% for two, 40% for three or more.</p>
+<div class="wf-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+<div><label class="tc2-label" for="mx-conduit">Conduit (EMT)</label><select class="tc2-input" id="mx-conduit" oninput="calcMixed()">
+<option value="0.304">1/2 in (0.304 in2)</option><option value="0.533" selected>3/4 in (0.533 in2)</option><option value="0.864">1 in (0.864 in2)</option><option value="1.496">1-1/4 in (1.496 in2)</option><option value="2.036">1-1/2 in (2.036 in2)</option><option value="3.356">2 in (3.356 in2)</option></select></div>
+<div><label class="tc2-label" for="mx-q1">12 AWG THHN qty</label><input class="tc2-input" id="mx-q1" type="number" value="6" min="0" oninput="calcMixed()"></div>
+<div><label class="tc2-label" for="mx-q2">10 AWG THHN qty</label><input class="tc2-input" id="mx-q2" type="number" value="2" min="0" oninput="calcMixed()"></div>
+<div><label class="tc2-label" for="mx-q3">8 AWG THHN qty</label><input class="tc2-input" id="mx-q3" type="number" value="0" min="0" oninput="calcMixed()"></div>
+<div><label class="tc2-label" for="mx-q4">6 AWG THHN qty</label><input class="tc2-input" id="mx-q4" type="number" value="1" min="0" oninput="calcMixed()"></div>
+</div>
+<p id="mx-out" aria-live="polite" style="font-weight:600;margin:12px 0"></p>
+<button type="button" class="tc2-btn tc2-btn-ghost" onclick="mixedCsv()">Download mixed-fill CSV</button>
+<script>
+function mxVals(){var g=function(id){return parseFloat(document.getElementById(id).value)||0};
+var groups=[['12 AWG THHN',g('mx-q1'),0.0133],['10 AWG THHN',g('mx-q2'),0.0211],['8 AWG THHN',g('mx-q3'),0.0366],['6 AWG THHN',g('mx-q4'),0.0507]];
+var total=0,count=0;groups.forEach(function(x){total+=x[1]*x[2];count+=x[1]});
+var area=g('mx-conduit'),limit=count===1?53:count===2?31:40;
+return {groups:groups,total:total,count:count,area:area,limit:limit,fill:area?total/area*100:0,pass:total<=area*limit/100}}
+function calcMixed(){var r=mxVals();
+document.getElementById('mx-out').textContent=r.count+' conductors, '+r.total.toFixed(3)+' in2 total = '+r.fill.toFixed(1)+'% fill of '+r.area+' in2 conduit (NEC limit '+r.limit+'%) — '+(r.pass?'PASSES':'FAILS, size up the conduit')+'.'}
+function mixedCsv(){var r=mxVals();var lines=['wire,qty,area_each_in2,area_total_in2'];
+r.groups.forEach(function(x){lines.push(x[0]+','+x[1]+','+x[2]+','+(x[1]*x[2]).toFixed(4))});
+lines.push('total,'+r.count+',,'+r.total.toFixed(4));lines.push('fill_percent,'+r.fill.toFixed(1)+',limit_'+r.limit+'_percent,'+(r.pass?'pass':'fail'));
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download='conduit-mixed-fill.csv';a.click()}
+calcMixed();
+</script></section>
 <section aria-labelledby="tc2-how">
   <h2 id="tc2-how">How it was worked out</h2>
   <ol class="tc2-steps">
