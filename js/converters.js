@@ -146,6 +146,35 @@ function swapW() {
   }
 }
 
+/* ── AMPS TO UNITS (kWh) ── */
+function calcAmpsUnits() {
+  const elAmps = document.getElementById('au-amps');
+  if (!elAmps) return;
+  const a = Math.max(parseFloat(elAmps.value) || 0, 0);
+  const v = parseFloat(document.getElementById('au-volts').value) || 220;
+  const hours = Math.max(parseFloat(document.getElementById('au-hours').value) || 0, 0);
+  const days = Math.max(parseFloat(document.getElementById('au-days').value) || 0, 0);
+  let pf = parseFloat(document.getElementById('au-pf').value);
+  if (isNaN(pf)) pf = 1;
+  pf = Math.min(Math.max(pf, 0), 1);
+  const costRaw = document.getElementById('au-cost').value;
+  const cost = costRaw === '' ? null : Math.max(parseFloat(costRaw) || 0, 0);
+
+  const watts = v * a * pf;
+  const perHour = watts / 1000;
+  const perDay = perHour * hours;
+  const total = perDay * days;
+  const fmt = (n, d) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  document.getElementById('au-result-n').textContent = fmt(perDay, 2);
+  let eq = a + 'A × ' + v + 'V × PF ' + pf + ' = ' + fmt(watts, 0) + 'W · '
+    + fmt(perHour, 2) + ' units/hour · ' + fmt(total, 2) + ' units in ' + days + ' days';
+  if (cost !== null) eq += ' · cost ' + fmt(total * cost, 2) + ' at ' + cost + '/unit';
+  document.getElementById('au-result-eq').textContent = eq;
+  document.getElementById('au-formula').textContent =
+    v + ' × ' + a + ' × ' + pf + ' × ' + hours + ' ÷ 1,000 = ' + fmt(perDay, 2) + ' units/day';
+}
+
 /* ── ELECTRICAL ── */
 function calcElec() {
   const elWatts = document.getElementById('e-watts');
@@ -393,6 +422,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (document.getElementById('l-from')) calcLength();
   if (document.getElementById('w-from')) calcWeight();
   if (document.getElementById('e-watts')) calcElec();
+  if (document.getElementById('au-amps')) calcAmpsUnits();
   if (document.getElementById('vd-len')) calcVD();
   if (document.getElementById('t-from')) calcTemp();
   if (document.getElementById('tr-from')) calcTorque();
