@@ -26,6 +26,7 @@ TradeConvert is a high-precision reference suite designed for contractors, elect
 - **Home**: `/`
 - **Pressure**: `/pressure`
 - **Electrical**: `/electrical`
+- **Amps to Units**: `/amps-to-units` (amps at 220V to electricity units/kWh per day and month; 1A at 220V = 0.22 units/hour)
 - **Concrete**: `/concrete`
 - **Lumber**: `/lumber`
 - **Length**: `/length`

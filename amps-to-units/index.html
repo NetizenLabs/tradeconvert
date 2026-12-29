@@ -1,0 +1,222 @@
+---
+layout: base.njk
+title: "Amps to Units Calculator — 1 Amp at 220V = 0.22 Units/Hour | TradeConvert"
+description: "Amps to units calculator: 1 amp at 220V for 1 hour = 0.22 units (kWh). Enter amps, volts and hours to get units per day and month, with a 220V amp-to-unit table."
+keywords: "amps to units, ampere to unit, amp to unit, amps to kwh, electricity unit calculator, how many amps in 1 unit"
+og_title: "Amps to Units Calculator — 1 Amp at 220V = 0.22 Units/Hour"
+og_description: "Convert amps to electricity units (kWh): units = volts × amps × power factor × hours ÷ 1,000. 220V table, appliance examples and monthly estimate."
+breadcrumbs:
+  - name: Electrical
+    url: "/electrical/"
+  - name: Amps to Units
+    url: "/amps-to-units/"
+---
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "TradeConvert Amps to Units Calculator",
+"applicationCategory": "BusinessApplication",
+"operatingSystem": "Web Browser",
+"url": "https://tradeconvert.pro/amps-to-units/",
+"description": "Convert amps to electricity units (kWh) per hour, day and month from volts, amps, power factor and running hours.",
+"offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many amps are equal to 1 unit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on voltage and time, because 1 unit is 1 kilowatt-hour of energy, not a current. At 220V with power factor 1, a load drawing 4.55 amps for 1 hour uses exactly 1 unit (220 × 4.55 ÷ 1,000 = 1 kWh). Equivalently, 1 unit = 4.55 amp-hours at 220V, 4.35 amp-hours at 230V, or 8.33 amp-hours at 120V."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the ampere to unit formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Units (kWh) = volts × amps × power factor × hours ÷ 1,000. Example: 6 amps at 220V, power factor 1, running 10 hours uses 220 × 6 × 1 × 10 ÷ 1,000 = 13.2 units. Per hour that same load uses 1.32 units."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many units does 1 amp use in a day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 220V and power factor 1, 1 amp uses 0.22 units per hour, so running 24 hours it uses 5.28 units a day and about 158.4 units in a 30-day month. For 8 hours a day it is 1.76 units a day, or 52.8 units a month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does power factor matter when converting amps to units?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Volts × amps gives apparent power (VA). Only the fraction given by the power factor is real power (watts) that the meter bills as units. Heaters and other resistive loads have a power factor near 1; motors, compressors and pumps are often around 0.8. If you start from a nameplate wattage instead of measured amps, do not apply power factor again — nameplate watts already include it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert amps to units for a three-phase load?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a balanced three-phase load use units (kWh) = 1.732 × line volts × amps × power factor × hours ÷ 1,000, where amps is the current in one line. The 1.732 (square root of 3) accounts for all three phases."
+      }
+    }
+  ]
+}
+</script>
+<script src="/js/converters.js"></script>
+
+<main class="site-wrapper">
+  <section class="page-hero">
+    <h1>Amps to Units Calculator — 1 Amp at 220V = 0.22 Units per Hour</h1>
+    <p class="hero-desc">Convert appliance amps to electricity units (kWh) per hour, day and month. Built for 220V billing in Pakistan and India, with 120V, 230V and 240V presets.</p>
+  </section>
+
+  <div class="answer-capsule">
+    <p>Amps alone do not convert to units — you also need <strong>volts</strong> and <strong>hours</strong>, because 1 unit is 1 kilowatt-hour of energy. The formula is <strong>units = volts × amps × power factor × hours ÷ 1,000</strong>. At 220V, a 1 amp load uses <strong>0.22 units per hour</strong>, and 1 unit equals <strong>4.55 amp-hours</strong> (4.55 amps for 1 hour, power factor 1).</p>
+  </div>
+
+  <div class="content-grid">
+    <section>
+      <article class="tool-card">
+        <header class="tool-card-header">
+          <h2 class="tool-card-title">Amps to Units (kWh) Calculator</h2>
+          <div class="tool-card-sub">Single Phase · 1 Unit = 1 kWh</div>
+        </header>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px">
+          <div class="input-group">
+            <label class="input-label" for="au-amps">Current (Amps)</label>
+            <input data-agent-input="au-amps" aria-label="Input field for Current (Amps)" class="input-field" id="au-amps" type="number" value="6" step="any" min="0" oninput="calcAmpsUnits()">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="au-volts">Voltage</label>
+            <select class="unit-select" id="au-volts" aria-label="Select Voltage" onchange="calcAmpsUnits()">
+              <option value="120">120V AC</option>
+              <option value="220" selected>220V AC</option>
+              <option value="230">230V AC</option>
+              <option value="240">240V AC</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="au-hours">Hours per Day</label>
+            <input data-agent-input="au-hours" aria-label="Input field for Hours per Day" class="input-field" id="au-hours" type="number" value="8" step="any" min="0" max="24" oninput="calcAmpsUnits()">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="au-days">Days</label>
+            <input data-agent-input="au-days" aria-label="Input field for Days" class="input-field" id="au-days" type="number" value="30" step="any" min="0" oninput="calcAmpsUnits()">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="au-pf">Power Factor (1 = heater, ~0.8 = motor)</label>
+            <input data-agent-input="au-pf" aria-label="Input field for Power Factor" class="input-field" id="au-pf" type="number" value="1" step="0.01" min="0" max="1" oninput="calcAmpsUnits()">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="au-cost">Your Cost per Unit (optional)</label>
+            <input data-agent-input="au-cost" aria-label="Input field for Cost per Unit (optional)" class="input-field" id="au-cost" type="number" value="" step="any" min="0" placeholder="e.g. your tariff rate" oninput="calcAmpsUnits()">
+          </div>
+        </div>
+        <div class="result-display">
+          <span class="result-number" id="au-result-n" aria-live="polite" role="status" data-agent-output="au-result-n" aria-label="Output calculation result for units per day">10.56</span>
+          <span class="result-unit">Units / Day</span>
+          <div class="result-eq" id="au-result-eq" aria-live="polite" role="status" data-agent-output="au-result-eq" aria-label="Output calculation result for units breakdown">6A × 220V × PF 1 = 1,320W · 1.32 units/hour · 316.80 units in 30 days</div>
+        </div>
+        <div class="formula-box">
+          <div class="formula-label">Units = Volts × Amps × Power Factor × Hours ÷ 1,000</div>
+          <div class="formula-text" id="au-formula">220 × 6 × 1 × 8 ÷ 1,000 = 10.56 units/day</div>
+        </div>
+      </article>
+
+      <h2 style="margin-top: 32px;">Amp to Unit Table at 220V (Power Factor 1)</h2>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead><tr><th>Load</th><th>Watts</th><th>Units / Hour</th><th>Units / Day (8 h)</th><th>Units / Month (8 h × 30 days)</th></tr></thead>
+          <tbody>
+            <tr><td>1 amp</td><td class="mono">220W</td><td class="mono">0.22</td><td class="mono">1.76</td><td class="mono">52.8</td></tr>
+            <tr><td>2 amps</td><td class="mono">440W</td><td class="mono">0.44</td><td class="mono">3.52</td><td class="mono">105.6</td></tr>
+            <tr><td>5 amps</td><td class="mono">1,100W</td><td class="mono">1.10</td><td class="mono">8.80</td><td class="mono">264.0</td></tr>
+            <tr><td>6 amps</td><td class="mono">1,320W</td><td class="mono">1.32</td><td class="mono">10.56</td><td class="mono">316.8</td></tr>
+            <tr><td>10 amps</td><td class="mono">2,200W</td><td class="mono">2.20</td><td class="mono">17.60</td><td class="mono">528.0</td></tr>
+            <tr><td>15 amps</td><td class="mono">3,300W</td><td class="mono">3.30</td><td class="mono">26.40</td><td class="mono">792.0</td></tr>
+            <tr><td>20 amps</td><td class="mono">4,400W</td><td class="mono">4.40</td><td class="mono">35.20</td><td class="mono">1,056.0</td></tr>
+          </tbody>
+          <caption>Single phase, 220V, power factor 1. For a motor load multiply the units by its power factor (often ~0.8). Day and month columns assume 8 running hours a day.</caption>
+        </table>
+      </div>
+
+      <h2 style="margin-top: 32px;">Appliance Examples (Typical Assumed Values)</h2>
+      <p>These are worked examples with assumed amps, power factor and running hours — not measurements of any specific appliance. Check your nameplate or a clamp meter for your own load, then run the numbers above.</p>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead><tr><th>Appliance (assumed)</th><th>Amps at 220V</th><th>PF</th><th>Hours/Day</th><th>Units/Day</th></tr></thead>
+          <tbody>
+            <tr><td>Air conditioner</td><td class="mono">6A</td><td class="mono">0.9</td><td class="mono">8</td><td class="mono">9.50</td></tr>
+            <tr><td>Electric heater</td><td class="mono">9A</td><td class="mono">1.0</td><td class="mono">4</td><td class="mono">7.92</td></tr>
+            <tr><td>Refrigerator (compressor running)</td><td class="mono">1A</td><td class="mono">0.8</td><td class="mono">12</td><td class="mono">2.11</td></tr>
+            <tr><td>Water pump</td><td class="mono">4A</td><td class="mono">0.8</td><td class="mono">2</td><td class="mono">1.41</td></tr>
+            <tr><td>Ceiling fan</td><td class="mono">0.4A</td><td class="mono">0.9</td><td class="mono">12</td><td class="mono">0.95</td></tr>
+          </tbody>
+          <caption>Units/day = 220 × amps × PF × hours ÷ 1,000. A refrigerator compressor cycles on and off, so use its actual running hours, not 24.</caption>
+        </table>
+      </div>
+
+      <div class="prose" style="margin-top: 32px;">
+        <h2>Why Amps Do Not Convert Directly to Units</h2>
+        <p>An amp is a rate of current flow; a unit (kilowatt-hour) is an amount of energy. The bridge between them is power and time: volts × amps × power factor gives watts, and watts × hours ÷ 1,000 gives units. That is why "how many amps in 1 unit" has no single answer — at 220V it is 4.55 amps for one hour, 2.27 amps for two hours, or 0.19 amps running all day.</p>
+        <h3>Power Factor Without Double-Counting</h3>
+        <p>When you start from measured amps, volts × amps is apparent power (VA), and multiplying by the power factor gives the real power (watts) your meter bills. Resistive loads like heaters sit near PF 1; motors, compressors and pumps are often around 0.8. But if you start from a nameplate wattage, that wattage already includes the power factor — units are then simply watts × hours ÷ 1,000, with no extra PF step. Applying PF to nameplate watts understates consumption.</p>
+        <h3>Three-Phase Loads</h3>
+        <p>For a balanced three-phase load, multiply by 1.732 (the square root of 3): units = 1.732 × line volts × line amps × power factor × hours ÷ 1,000. The calculator above is single-phase; for three-phase, run it with your line voltage and multiply the result by 1.732. Sizing the circuit for that load instead? See the <a href="/electrical/">watts to amps calculator and AWG guide</a>, the <a href="/blog/circuit-breaker-sizing-guide-2026/">circuit breaker sizing guide</a>, and the <a href="/voltage-drop/">voltage drop calculator</a> for long runs.</p>
+      </div>
+
+      <h2 style="margin-top: 32px;">Amps to Units FAQs</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How many amps are equal to 1 unit?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>It depends on voltage and time, because 1 unit is 1 kilowatt-hour of energy, not a current. At 220V with power factor 1, a load drawing <strong>4.55 amps for 1 hour</strong> uses exactly 1 unit (220 × 4.55 ÷ 1,000 = 1 kWh). Equivalently, 1 unit = 4.55 amp-hours at 220V, 4.35 amp-hours at 230V, or 8.33 amp-hours at 120V.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>What is the ampere to unit formula?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p><strong>Units (kWh) = volts × amps × power factor × hours ÷ 1,000.</strong> Example: 6 amps at 220V, power factor 1, running 10 hours uses 220 × 6 × 1 × 10 ÷ 1,000 = <strong>13.2 units</strong>. Per hour that same load uses 1.32 units.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How many units does 1 amp use in a day?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>At 220V and power factor 1, 1 amp uses 0.22 units per hour, so running 24 hours it uses <strong>5.28 units a day</strong> and about 158.4 units in a 30-day month. For 8 hours a day it is 1.76 units a day, or 52.8 units a month.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Why does power factor matter when converting amps to units?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>Volts × amps gives apparent power (VA). Only the fraction given by the power factor is real power (watts) that the meter bills as units. Heaters and other resistive loads have a power factor near 1; motors, compressors and pumps are often around 0.8. If you start from a nameplate wattage instead of measured amps, do not apply power factor again — nameplate watts already include it.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How do I convert amps to units for a three-phase load?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>For a balanced three-phase load use <strong>units (kWh) = 1.732 × line volts × amps × power factor × hours ÷ 1,000</strong>, where amps is the current in one line. The 1.732 (square root of 3) accounts for all three phases.</p></div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="sidebar-card accent-top">
+        <h3 class="sidebar-title">Quick Answer</h3>
+        <div class="prose" style="font-size:12px">
+          <p>At 220V, PF 1: <strong>1 amp = 0.22 units/hour</strong>, 5 amps = 1.10 units/hour, 10 amps = 2.20 units/hour.</p>
+          <p><strong>1 unit = 4.55 amp-hours</strong> at 220V.</p>
+        </div>
+      </div>
+      <div class="sidebar-card accent-top" style="margin-top:16px">
+        <h3 class="sidebar-title">Related Electrical Tools</h3>
+        <div class="prose" style="font-size:12px">
+          <p><a href="/electrical/">Watts to amps calculator &amp; AWG guide</a> for load and breaker sizing.</p>
+          <p><a href="/voltage-drop/">Voltage drop calculator</a> for long wire runs.</p>
+          <p><a href="/conduit-fill/">Conduit fill calculator</a> for NEC fill limits.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
