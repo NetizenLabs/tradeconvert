@@ -1,0 +1,100 @@
+---
+layout: base.njk
+title: "Baluster Spacing Calculator — Count, Gap & 4-Inch Rule | TradeConvert"
+description: "Baluster spacing calculator: enter clear rail length and baluster width to get baluster count, equal clear gap and on-center spacing under the IRC 4-inch sphere rule."
+keywords: "baluster spacing calculator, baluster spacing, how many balusters, 4 inch rule balusters, railing baluster spacing"
+og_title: "Baluster Spacing Calculator — Count, Gap & 4-Inch Rule | TradeConvert"
+og_description: "Baluster spacing calculator: enter clear rail length and baluster width to get baluster count, equal clear gap and on-center spacing under the IRC 4-inch sphere rule."
+breadcrumbs:
+  - name: Building
+  - name: Baluster Spacing Calculator
+    url: "/baluster-spacing-calculator/"
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Baluster Spacing Calculator \u2014 Count, Gap & 4-Inch Rule",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://tradeconvert.pro/baluster-spacing-calculator/",
+  "description": "Baluster spacing calculator: enter clear rail length and baluster width to get baluster count, equal clear gap and on-center spacing under the IRC 4-inch sphere rule.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How far apart should balusters be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Close enough that the clear gap stays under 4 inches (IRC 4-inch sphere rule). With standard 1.5-inch (2\u00d72) balusters that means at most about 5.5 inches on-center; the calculator equalizes the gaps for your exact rail length."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many balusters do I need for an 8-foot rail?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For 96 inches clear between posts with 1.5-inch balusters and a 4-inch max gap: 17 balusters, giving 3.92-inch clear gaps at 5.42 inches on-center."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the 4-inch rule apply on stairs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mostly \u2014 openings on the open side of a stair may reject a 4\u215c-inch sphere instead of 4 inches, and the triangular opening at the tread/riser/bottom rail a 6-inch sphere. Enter 4.375 as the max gap for stair guards where your code allows it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I measure baluster spacing center-to-center or gap?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Code checks the clear gap between balusters. On-center spacing = clear gap + baluster width, which is what you mark on the rail."
+      }
+    }
+  ]
+}
+</script>
+<script src="/js/converters.js"></script>
+<main class="site-wrapper">
+<section class="page-hero"><h1>Baluster Spacing Calculator</h1><p class="hero-desc">Count balusters and lay out equal spacing that passes the IRC 4-inch sphere rule — for deck, porch and stair guards.</p></section>
+<div class="answer-capsule"><p>Balusters must be spaced so a <strong>4-inch sphere cannot pass</strong> between them (IRC R312.1.3), so every clear gap stays <strong>under 4 inches</strong>. Example: 96 inches clear with 1.5-inch balusters needs <strong>17 balusters</strong> at 3.92-inch gaps, 5.42 inches on-center.</p></div>
+<div class="content-grid"><section>
+<article class="tool-card"><header class="tool-card-header"><h2 class="tool-card-title">Baluster Spacing Calculator</h2><div class="tool-card-sub">IRC 4-inch sphere rule · equal gaps</div></header>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px"><div class="input-group"><label class="input-label" for="bal-length">Clear length between posts (inches)</label><input data-agent-input="bal-length" aria-label="Input field for Clear length between posts (inches)" class="input-field" id="bal-length" type="number" value="96" step="any" min="0" oninput="calcBaluster()"></div><div class="input-group"><label class="input-label" for="bal-width">Baluster width (inches)</label><input data-agent-input="bal-width" aria-label="Input field for Baluster width (inches)" class="input-field" id="bal-width" type="number" value="1.5" step="0.125" min="0" oninput="calcBaluster()"></div><div class="input-group"><label class="input-label" for="bal-gap">Maximum clear gap (inches)</label><input data-agent-input="bal-gap" aria-label="Input field for Maximum clear gap (inches)" class="input-field" id="bal-gap" type="number" value="4" step="0.0625" min="0" oninput="calcBaluster()"></div></div>
+<div class="result-display"><span class="result-number" id="bal-result-n" aria-live="polite" role="status" data-agent-output="bal-result-n">17</span> <span class="result-unit">Balusters</span>
+<div class="result-eq" id="bal-result-eq" aria-live="polite" role="status" data-agent-output="bal-result-eq">96 in clear, 1.5 in balusters: 17 balusters, 3.92 in clear gaps, 5.42 in on-center</div></div>
+<div class="formula-box"><div class="formula-label">Formula</div><div class="formula-text" id="bal-formula">n = floor((96 − 4) ÷ (1.5 + 4)) + 1 = 17 · gap = (96 − 17×1.5) ÷ 18 = 3.92 in</div></div></article>
+<h2 style="margin-top:32px;">Baluster Count Table (4-Inch Max Gap)</h2>
+<div class="ref-table-wrap"><table class="ref-table"><thead><tr><th>Clear length (in)</th><th>Baluster width (in)</th><th>Balusters needed</th><th>Clear gap (in)</th><th>On-center (in)</th></tr></thead><tbody><tr><td>72</td><td class="mono">1.5</td><td class="mono">13</td><td class="mono">3.75</td><td class="mono">5.25</td></tr>
+<tr><td>96</td><td class="mono">1.5</td><td class="mono">17</td><td class="mono">3.92</td><td class="mono">5.42</td></tr>
+<tr><td>96</td><td class="mono">0.75</td><td class="mono">20</td><td class="mono">3.86</td><td class="mono">4.61</td></tr>
+<tr><td>120</td><td class="mono">1.5</td><td class="mono">22</td><td class="mono">3.78</td><td class="mono">5.28</td></tr>
+<tr><td>144</td><td class="mono">1.5</td><td class="mono">26</td><td class="mono">3.89</td><td class="mono">5.39</td></tr></tbody><caption>Equal gaps, including the gaps at each post. The clear gap must stay under 4 inches so a 4-inch sphere cannot pass.</caption></table></div>
+<div class="prose" style="margin-top:32px;">
+<h2>The 4-Inch Sphere Rule</h2>
+<p>Residential guards must be built so a <strong>4-inch sphere cannot pass through any opening</strong> (IRC R312.1.3 in the 2021 edition; renumbered R321.1.3 in 2024). In practice the clear gap between balusters — and under the bottom rail — must stay <strong>under 4 inches</strong>; a gap of exactly 4 inches fails, because the sphere fits. Two stair exceptions exist: openings on the open side of a stair may reject a 4⅜-inch sphere, and the triangular tread-riser-rail opening a 6-inch sphere. Guards are generally required where the drop exceeds 30 inches, at 36 inches minimum height (34 inches on stair open sides). Code text: <a href="https://codes.iccsafe.org/s/IRC2006P7/part-iii-building-planning-and-construction/IRC2006P7-R312.1" target="_blank" rel="noopener noreferrer">ICC Digital Codes, IRC guard requirements</a> — always confirm the edition and amendments your jurisdiction enforces.</p>
+<h3>How the Count Works</h3>
+<p>With <em>n</em> balusters between two posts there are <em>n</em>+1 equal gaps. Solving (length − n × width) ÷ (n+1) &lt; max gap gives the minimum count; the calculator then spreads the leftover evenly so every gap is identical — no wide gap hiding at one end. Mark centers from one post face: first center = gap + half the baluster width, then step by the on-center spacing.</p>
+<p>Step-by-step layout: <a href="/blog/baluster-spacing-layout-guide/">baluster spacing layout guide</a>. Related: <a href="/stair/">stair layout calculator</a>, <a href="/fence-calculator/">fence calculator</a>, <a href="/length/">length and layout converter</a>.</p>
+</div>
+<h2 style="margin-top:32px;">FAQs</h2>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How far apart should balusters be?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>Close enough that the <strong>clear gap stays under 4 inches</strong> (IRC 4-inch sphere rule). With standard 1.5-inch (2×2) balusters that means at most about <strong>5.5 inches on-center</strong>; the calculator equalizes the gaps for your exact rail length.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How many balusters do I need for an 8-foot rail?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>For 96 inches clear between posts with 1.5-inch balusters and a 4-inch max gap: <strong>17 balusters</strong>, giving 3.92-inch clear gaps at 5.42 inches on-center.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Does the 4-inch rule apply on stairs?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>Mostly — openings on the open side of a stair may reject a <strong>4⅜-inch sphere</strong> instead of 4 inches, and the triangular opening at the tread/riser/bottom rail a 6-inch sphere. Enter 4.375 as the max gap for stair guards where your code allows it.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Do I measure baluster spacing center-to-center or gap?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>Code checks the <strong>clear gap</strong> between balusters. On-center spacing = clear gap + baluster width, which is what you mark on the rail.</p></div></div>
+</section>
+<aside class="sidebar"><div class="sidebar-card accent-top"><h3 class="sidebar-title">Quick Answer</h3><div class="prose" style="font-size:12px"><p>96 in rail, 1.5 in balusters → <strong>17 balusters</strong>, 3.92 in gaps.</p><p><a href="/blog/baluster-spacing-layout-guide/">Layout guide →</a></p></div></div><div class="sidebar-card accent-top"><h3 class="sidebar-title">Related Tools</h3><div class="prose" style="font-size:12px"><p><a href="/stair/">Stair layout</a><br><a href="/fence-calculator/">Fence calculator</a><br><a href="/length/">Length &amp; layout</a></p></div></div></aside>
+</div>
+</main>

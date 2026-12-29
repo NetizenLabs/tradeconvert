@@ -397,6 +397,15 @@ function calcLumber() {
   if (elFormula) elFormula.textContent = `(${t} × ${w} × ${l}) ÷ 12 = ${bf.toFixed(2)} BF`;
 }
 
+
+/* ── TONS TO CUBIC YARDS ── */
+function tcMaterial(){var m=document.getElementById('tc-material'),d=document.getElementById('tc-density');if(m&&d){d.value=m.value;calcTonsYards();}}
+function calcTonsYards(){var a=document.getElementById('tc-amount');if(!a)return;var amt=parseFloat(a.value)||0,d=parseFloat(document.getElementById('tc-density').value)||0,u=document.getElementById('tc-unit').value;var res=d>0?(u==='tons'?amt/d:amt*d):0;var unit=u==='tons'?'Cubic Yards':'Tons';document.getElementById('tc-result-n').textContent=res.toFixed(2);document.querySelector('#tc-result-n + .result-unit').textContent=unit;document.getElementById('tc-result-eq').textContent=u==='tons'?amt+' tons at '+d.toFixed(2)+' t/yd³ = '+res.toFixed(2)+' yd³':amt+' yd³ at '+d.toFixed(2)+' t/yd³ = '+res.toFixed(2)+' tons';document.getElementById('tc-formula').textContent=u==='tons'?'Cubic yards = tons ÷ density = '+amt+' ÷ '+d.toFixed(2)+' = '+res.toFixed(2)+' yd³':'Tons = cubic yards × density = '+amt+' × '+d.toFixed(2)+' = '+res.toFixed(2)+' tons';}
+/* ── BALUSTER SPACING ── */
+function calcBaluster(){var el=document.getElementById('bal-length');if(!el)return;var L=parseFloat(el.value)||0,w=parseFloat(document.getElementById('bal-width').value)||0,m=parseFloat(document.getElementById('bal-gap').value)||0;var n=(L>0&&m>0)?Math.max(0,Math.floor((L-m)/(w+m))+1):0;var gap=n>=0?(L-n*w)/(n+1):0;var oc=gap+w;document.getElementById('bal-result-n').textContent=n;document.getElementById('bal-result-eq').textContent=L+' in clear, '+w+' in balusters: '+n+' balusters, '+gap.toFixed(2)+' in clear gaps, '+oc.toFixed(2)+' in on-center, first center '+(gap+w/2).toFixed(2)+' in from post';document.getElementById('bal-formula').textContent='n = floor(('+L+' − '+m+') ÷ ('+w+' + '+m+')) + 1 = '+n+' · gap = ('+L+' − '+n+'×'+w+') ÷ '+(n+1)+' = '+gap.toFixed(2)+' in';}
+/* ── FENCE ── */
+function calcFence(){var el=document.getElementById('fen-length');if(!el)return;var len=parseFloat(el.value)||0,style=document.getElementById('fen-style').value,spacing=parseFloat(document.getElementById('fen-spacing').value)||8;var sections=spacing>0?Math.ceil(len/spacing):0,posts=sections+1;var bags=posts*(parseFloat(document.getElementById('fen-bags').value)||0);var detail;if(style==='panel'){detail=sections+' panels';}else{var pw=parseFloat(document.getElementById('fen-picket').value)||0,g=parseFloat(document.getElementById('fen-gap').value)||0;var pickets=(pw+g)>0?Math.ceil(len*12/(pw+g)):0;var rails=sections*(parseFloat(document.getElementById('fen-rails').value)||0);detail=pickets+' pickets, '+rails+' rails';}document.getElementById('fen-result-n').textContent=posts;document.getElementById('fen-result-eq').textContent=len+' ft fence, '+spacing+' ft spacing: '+sections+' sections, '+posts+' posts, '+detail+', '+bags+' concrete bags';document.getElementById('fen-formula').textContent='Sections = ceil('+len+' ÷ '+spacing+') = '+sections+' · posts = sections + 1 = '+posts;}
+
 /* ── FAQ TOGGLE ── */
 function toggleFaq(el) {
   const answer = el.nextElementSibling;
@@ -429,4 +438,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (document.getElementById('v-from')) calcVol();
   if (document.getElementById('con-l')) calcConcrete();
   if (document.getElementById('lum-t')) calcLumber();
+  if (document.getElementById('tc-amount')) calcTonsYards();
+  if (document.getElementById('bal-length')) calcBaluster();
+  if (document.getElementById('fen-length')) calcFence();
 });

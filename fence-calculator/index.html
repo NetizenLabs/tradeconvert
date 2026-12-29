@@ -1,0 +1,100 @@
+---
+layout: base.njk
+title: "Fence Calculator — Posts, Panels, Pickets & Concrete | TradeConvert"
+description: "Fence calculator: enter length and post spacing to get posts, sections, panels or pickets, rails and concrete bags for a straight fence run."
+keywords: "fence calculator, how many fence posts, fence panels calculator, picket calculator, fence materials estimator"
+og_title: "Fence Calculator — Posts, Panels, Pickets & Concrete | TradeConvert"
+og_description: "Fence calculator: enter length and post spacing to get posts, sections, panels or pickets, rails and concrete bags for a straight fence run."
+breadcrumbs:
+  - name: Building
+  - name: Fence Calculator
+    url: "/fence-calculator/"
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Fence Calculator \u2014 Posts, Panels, Pickets & Concrete",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://tradeconvert.pro/fence-calculator/",
+  "description": "Fence calculator: enter length and post spacing to get posts, sections, panels or pickets, rails and concrete bags for a straight fence run.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many posts do I need for a 100-foot fence?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 8-foot post spacing: ceil(100 \u00f7 8) = 13 sections, so 14 posts for a straight run. Add posts for corners and both sides of any gate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many pickets do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pickets = fence length in inches \u00f7 (picket width + gap). Example: 100 ft = 1,200 in; 5.5-inch pickets with 0.5-inch gaps \u2192 1,200 \u00f7 6 = 200 pickets, plus spares for cuts and damage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much concrete per fence post?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on hole diameter, depth and soil \u2014 commonly 1\u20132 bags per post for residential fences. The calculator multiplies your bags-per-post input by the post count; check the bag yield on the product you buy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this include gates and corners?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No \u2014 it estimates a straight run. Each corner and each gate side needs its own post, and gates need hinges, latches and usually wider posts."
+      }
+    }
+  ]
+}
+</script>
+<script src="/js/converters.js"></script>
+<main class="site-wrapper">
+<section class="page-hero"><h1>Fence Calculator</h1><p class="hero-desc">Estimate posts, panels or pickets, rails and post concrete for a straight fence run before you order materials.</p></section>
+<div class="answer-capsule"><p>A 100-foot fence at 8-foot post spacing needs <strong>13 sections and 14 posts</strong> (posts = sections + 1), 13 panels, and about 28 concrete bags at 2 bags per post. Picket version: 5.5-inch pickets with 0.5-inch gaps need <strong>200 pickets</strong> for 100 feet.</p></div>
+<div class="content-grid"><section>
+<article class="tool-card"><header class="tool-card-header"><h2 class="tool-card-title">Fence Calculator</h2><div class="tool-card-sub">Posts · panels/pickets · rails · post concrete</div></header>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px"><div class="input-group"><label class="input-label" for="fen-length">Fence length (feet)</label><input data-agent-input="fen-length" aria-label="Input field for Fence length (feet)" class="input-field" id="fen-length" type="number" value="100" step="any" min="0" oninput="calcFence()"></div><div class="input-group"><label class="input-label" for="fen-style">Style</label><select class="unit-select" id="fen-style" aria-label="Select fence style" onchange="calcFence()"><option value="panel" selected>Panels</option><option value="picket">Pickets on rails</option></select></div><div class="input-group"><label class="input-label" for="fen-panel">Panel width (feet)</label><input data-agent-input="fen-panel" aria-label="Input field for Panel width (feet)" class="input-field" id="fen-panel" type="number" value="8" step="any" min="0" oninput="calcFence()"></div><div class="input-group"><label class="input-label" for="fen-spacing">Post spacing (feet)</label><input data-agent-input="fen-spacing" aria-label="Input field for Post spacing (feet)" class="input-field" id="fen-spacing" type="number" value="8" step="any" min="0" oninput="calcFence()"></div><div class="input-group"><label class="input-label" for="fen-picket">Picket width (inches)</label><input data-agent-input="fen-picket" aria-label="Input field for Picket width (inches)" class="input-field" id="fen-picket" type="number" value="5.5" step="0.25" min="0" oninput="calcFence()"></div><div class="input-group"><label class="input-label" for="fen-gap">Picket gap (inches)</label><input data-agent-input="fen-gap" aria-label="Input field for Picket gap (inches)" class="input-field" id="fen-gap" type="number" value="0.5" step="0.25" min="0" oninput="calcFence()"></div><div class="input-group"><label class="input-label" for="fen-rails">Rails per section</label><input data-agent-input="fen-rails" aria-label="Input field for Rails per section" class="input-field" id="fen-rails" type="number" value="2" step="1" min="0" oninput="calcFence()"></div><div class="input-group"><label class="input-label" for="fen-bags">Concrete bags per post</label><input data-agent-input="fen-bags" aria-label="Input field for Concrete bags per post" class="input-field" id="fen-bags" type="number" value="2" step="1" min="0" oninput="calcFence()"></div></div>
+<div class="result-display"><span class="result-number" id="fen-result-n" aria-live="polite" role="status" data-agent-output="fen-result-n">14</span> <span class="result-unit">Posts</span>
+<div class="result-eq" id="fen-result-eq" aria-live="polite" role="status" data-agent-output="fen-result-eq">100 ft fence, 8 ft spacing: 13 sections, 14 posts, 13 panels, 28 concrete bags</div></div>
+<div class="formula-box"><div class="formula-label">Formula</div><div class="formula-text" id="fen-formula">Sections = ceil(100 ÷ 8) = 13 · posts = sections + 1 = 14</div></div></article>
+<h2 style="margin-top:32px;">Posts and Panels by Fence Length (8-Ft Panels)</h2>
+<div class="ref-table-wrap"><table class="ref-table"><thead><tr><th>Fence length (ft)</th><th>Post spacing (ft)</th><th>Sections</th><th>Posts</th><th>Panels</th></tr></thead><tbody><tr><td>50</td><td class="mono">8</td><td class="mono">7</td><td class="mono">8</td><td class="mono">7</td></tr>
+<tr><td>100</td><td class="mono">8</td><td class="mono">13</td><td class="mono">14</td><td class="mono">13</td></tr>
+<tr><td>100</td><td class="mono">6</td><td class="mono">17</td><td class="mono">18</td><td class="mono">17</td></tr>
+<tr><td>150</td><td class="mono">8</td><td class="mono">19</td><td class="mono">20</td><td class="mono">19</td></tr>
+<tr><td>200</td><td class="mono">8</td><td class="mono">25</td><td class="mono">26</td><td class="mono">25</td></tr></tbody><caption>Straight run, no gates or corners. Add a post for each corner and each side of a gate.</caption></table></div>
+<div class="prose" style="margin-top:32px;">
+<h2>How Fence Materials Are Counted</h2>
+<p>A straight fence run is divided into <strong>sections</strong> by its posts: sections = length ÷ post spacing, rounded up, and <strong>posts = sections + 1</strong> because both ends need a post. Panel fences need one panel per section. Picket fences need pickets = length in inches ÷ (picket width + gap), rails = sections × rails per section, and concrete for setting posts — commonly 1–2 bags per post depending on hole size and soil, which is why bags per post is an input, not a fixed claim.</p>
+<h3>Before You Order</h3>
+<p>Check local rules first: fence height limits, setbacks and permit requirements vary by jurisdiction, and buried utilities must be located before digging post holes — in the US, call <strong>811</strong> before you dig (<a href="https://call811.com/" target="_blank" rel="noopener noreferrer">call811.com</a>). Add 5–10% spare pickets/panels for cuts and damage, and remember gates need their own posts and hardware, which this straight-run estimate excludes.</p>
+<p>Full materials walkthrough: <a href="/blog/fence-materials-calculator-guide/">fence materials guide</a>. Related: <a href="/concrete/">concrete and bags calculator</a>, <a href="/lumber/">lumber board feet calculator</a>, <a href="/baluster-spacing-calculator/">baluster spacing calculator</a> for deck rails.</p>
+</div>
+<h2 style="margin-top:32px;">FAQs</h2>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How many posts do I need for a 100-foot fence?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>At 8-foot post spacing: ceil(100 ÷ 8) = 13 sections, so <strong>14 posts</strong> for a straight run. Add posts for corners and both sides of any gate.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How many pickets do I need?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>Pickets = fence length in inches ÷ (picket width + gap). Example: 100 ft = 1,200 in; 5.5-inch pickets with 0.5-inch gaps → 1,200 ÷ 6 = <strong>200 pickets</strong>, plus spares for cuts and damage.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How much concrete per fence post?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>It depends on hole diameter, depth and soil — commonly <strong>1–2 bags per post</strong> for residential fences. The calculator multiplies your bags-per-post input by the post count; check the bag yield on the product you buy.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Does this include gates and corners?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>No — it estimates a straight run. Each corner and each gate side needs its own post, and gates need hinges, latches and usually wider posts.</p></div></div>
+</section>
+<aside class="sidebar"><div class="sidebar-card accent-top"><h3 class="sidebar-title">Quick Answer</h3><div class="prose" style="font-size:12px"><p>100 ft, 8 ft spacing → <strong>14 posts, 13 panels</strong>.</p><p><a href="/blog/fence-materials-calculator-guide/">Materials guide →</a></p></div></div><div class="sidebar-card accent-top"><h3 class="sidebar-title">Related Tools</h3><div class="prose" style="font-size:12px"><p><a href="/concrete/">Concrete &amp; bags</a><br><a href="/lumber/">Lumber &amp; board feet</a><br><a href="/baluster-spacing-calculator/">Baluster spacing</a></p></div></div></aside>
+</div>
+</main>
