@@ -1,0 +1,105 @@
+---
+layout: base.njk
+title: "Tons to Cubic Yards Calculator — Gravel, Sand, Topsoil | TradeConvert"
+description: "Convert tons to cubic yards by material: 1 ton of gravel = 0.71 yd³ at 1.40 t/yd³. Density table for gravel, sand, topsoil, fill dirt and mulch, with editable density."
+keywords: "tons to cubic yards, cubic yards to tons, tons per cubic yard gravel, how many tons in a cubic yard, gravel tons to yards"
+og_title: "Tons to Cubic Yards Calculator — Gravel, Sand, Topsoil | TradeConvert"
+og_description: "Convert tons to cubic yards by material: 1 ton of gravel = 0.71 yd³ at 1.40 t/yd³. Density table for gravel, sand, topsoil, fill dirt and mulch, with editable density."
+breadcrumbs:
+  - name: Site
+  - name: Tons to Cubic Yards Calculator
+    url: "/tons-to-cubic-yards/"
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tons to Cubic Yards Calculator \u2014 Gravel, Sand, Topsoil",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://tradeconvert.pro/tons-to-cubic-yards/",
+  "description": "Convert tons to cubic yards by material: 1 ton of gravel = 0.71 yd\u00b3 at 1.40 t/yd\u00b3. Density table for gravel, sand, topsoil, fill dirt and mulch, with editable density.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many cubic yards are in a ton of gravel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At a typical loose density of 1.40 tons per cubic yard, 1 ton of gravel = 1 \u00f7 1.40 = 0.71 yd\u00b3. Across the typical 1.25\u20131.50 t/yd\u00b3 range, a ton fills 0.67\u20130.80 yd\u00b3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert tons to cubic yards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide tons by the material density in tons per cubic yard: cubic yards = tons \u00f7 density. Reverse: tons = cubic yards \u00d7 density. Example: 10 tons of gravel \u00f7 1.40 = 7.14 yd\u00b3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many tons is 5 cubic yards of topsoil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Screened topsoil is typically about 1.10 t/yd\u00b3, so 5 yd\u00b3 \u00d7 1.10 = about 5.5 tons. Wet or clay-heavy topsoil can run heavier; the typical range is 0.80\u20131.30 t/yd\u00b3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a ton here a US ton or a metric tonne?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This calculator uses the US short ton (2,000 lb), which is what US aggregate suppliers quote. A metric tonne is 1,000 kg \u2248 1.102 short tons."
+      }
+    }
+  ]
+}
+</script>
+<script src="/js/converters.js"></script>
+<main class="site-wrapper">
+<section class="page-hero"><h1>Tons to Cubic Yards Calculator</h1><p class="hero-desc">Convert tons to cubic yards (and back) using real material densities — gravel, sand, topsoil, fill dirt, mulch and concrete.</p></section>
+<div class="answer-capsule"><p>There is no single tons-to-cubic-yards number — it depends on the material. At typical loose densities, <strong>1 ton of gravel = 0.71 yd³</strong> (1.40 t/yd³), 1 ton of sand = 0.74 yd³, 1 ton of topsoil = 0.91 yd³ and 1 ton of mulch = 2.50 yd³. Formula: <strong>cubic yards = tons ÷ density</strong>.</p></div>
+<div class="content-grid"><section>
+<article class="tool-card"><header class="tool-card-header"><h2 class="tool-card-title">Tons to Cubic Yards Calculator</h2><div class="tool-card-sub">US short tons (2,000 lb) · density depends on material</div></header>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px"><div class="input-group"><label class="input-label" for="tc-amount">Amount</label><input data-agent-input="tc-amount" aria-label="Input field for Amount" class="input-field" id="tc-amount" type="number" value="10" step="any" min="0" oninput="calcTonsYards()"></div><div class="input-group"><label class="input-label" for="tc-unit">Convert From</label><select class="unit-select" id="tc-unit" aria-label="Select unit" onchange="calcTonsYards()"><option value="tons" selected>Tons → Cubic Yards</option><option value="yards">Cubic Yards → Tons</option></select></div>
+<div class="input-group"><label class="input-label" for="tc-material">Material (typical density)</label><select class="unit-select" id="tc-material" aria-label="Select material" onchange="tcMaterial()"><option value="1.40" selected>Gravel / crushed stone — 1.40 t/yd³</option><option value="1.35">Sand (dry–damp) — 1.35 t/yd³</option><option value="1.60">Sand (wet) — 1.60 t/yd³</option><option value="1.10">Topsoil (screened) — 1.10 t/yd³</option><option value="1.25">Fill dirt — 1.25 t/yd³</option><option value="0.40">Mulch — 0.40 t/yd³</option><option value="2.03">Concrete — 2.03 t/yd³</option></select></div><div class="input-group"><label class="input-label" for="tc-density">Density (tons per cubic yard, editable)</label><input data-agent-input="tc-density" aria-label="Input field for Density (tons per cubic yard, editable)" class="input-field" id="tc-density" type="number" value="1.40" step="0.01" min="0" oninput="calcTonsYards()"></div></div>
+<div class="result-display"><span class="result-number" id="tc-result-n" aria-live="polite" role="status" data-agent-output="tc-result-n">7.14</span> <span class="result-unit">Cubic Yards</span>
+<div class="result-eq" id="tc-result-eq" aria-live="polite" role="status" data-agent-output="tc-result-eq">10 tons of gravel at 1.40 t/yd³ = 7.14 yd³ · about 1 load in a 7–8 yd³ truck</div></div>
+<div class="formula-box"><div class="formula-label">Formula</div><div class="formula-text" id="tc-formula">Cubic yards = tons ÷ density = 10 ÷ 1.40 = 7.14 yd³</div></div></article>
+<h2 style="margin-top:32px;">Material Density Table (Typical Loose Values)</h2>
+<div class="ref-table-wrap"><table class="ref-table"><thead><tr><th>Material</th><th>Typical tons / yd³</th><th>Typical range</th><th>Cubic yards in 1 ton</th></tr></thead><tbody><tr><td>Gravel / crushed stone</td><td class="mono">1.40</td><td class="mono">1.25–1.50</td><td class="mono">0.71</td></tr>
+<tr><td>Sand (dry–damp)</td><td class="mono">1.35</td><td class="mono">1.20–1.45</td><td class="mono">0.74</td></tr>
+<tr><td>Sand (wet)</td><td class="mono">1.60</td><td class="mono">1.50–1.70</td><td class="mono">0.63</td></tr>
+<tr><td>Topsoil (screened)</td><td class="mono">1.10</td><td class="mono">0.80–1.30</td><td class="mono">0.91</td></tr>
+<tr><td>Fill dirt</td><td class="mono">1.25</td><td class="mono">1.00–1.40</td><td class="mono">0.80</td></tr>
+<tr><td>Mulch</td><td class="mono">0.40</td><td class="mono">0.30–0.50</td><td class="mono">2.50</td></tr>
+<tr><td>Concrete</td><td class="mono">2.03</td><td class="mono">1.89–2.03</td><td class="mono">0.49</td></tr></tbody><caption>Loose, as-delivered material. Moisture is the biggest variable — wet sand and soil run 20% or more heavier than dry. If your supplier quotes a density for their product, use theirs in the editable field above.</caption></table></div>
+<div class="prose" style="margin-top:32px;">
+<h2>Why Tons Do Not Convert to Cubic Yards Without a Material</h2>
+<p>A ton is weight and a cubic yard is volume, so the bridge between them is <strong>bulk density</strong> — how much a loose cubic yard of that specific material weighs. One ton of gravel fills only about 0.71 yd³, while one ton of mulch fills about 2.50 yd³. Any converter that gives a single tons-to-yards number without asking the material is guessing.</p>
+<h3>Worked Examples</h3>
+<p><strong>10 tons of gravel</strong> at 1.40 t/yd³ = 10 ÷ 1.40 = <strong>7.14 yd³</strong> — roughly one load in a typical 7–8 yd³ dump truck, and check the truck's legal payload before assuming it can carry all 10 tons at once. <strong>5 yd³ of topsoil</strong> at 1.10 t/yd³ = 5 × 1.10 = <strong>5.50 tons</strong>. <strong>3 tons of mulch</strong> at 0.40 t/yd³ = <strong>7.50 yd³</strong>, which is why mulch is usually sold by the yard, not the ton.</p>
+<h3>Truck Loads and Ordering</h3>
+<p>Suppliers sell aggregate by the ton (scale weight) and mulch/topsoil often by the cubic yard (loader bucket volume). Convert before you compare quotes, add 5–10% for compaction and spillage on base material, and confirm whether the price includes delivery. Density references: <a href="https://www.engineeringtoolbox.com/amp/soil-rock-bulking-factor-d_1557.html" target="_blank" rel="noopener noreferrer">Engineering ToolBox soil and rock bulk factors</a> (dry gravel and sand densities, swell factors). Full ordering walkthrough: <a href="/blog/how-many-tons-in-a-cubic-yard-guide/">how many tons in a cubic yard — ordering guide</a>.</p>
+<p>Related: <a href="/volume/">volume converter (yd³ to m³)</a>, <a href="/weight/">weight and ton converter</a>, <a href="/dirt-removal/">dirt removal calculator</a>, <a href="/excavation/">excavation calculator</a>. Adding a waste percentage? The <a href="https://wtkpro.site/tools/percentage-calc/" target="_blank" rel="noopener noreferrer">percentage calculator on WebToolkit Pro</a> handles the markup maths.</p>
+</div>
+<h2 style="margin-top:32px;">FAQs</h2>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How many cubic yards are in a ton of gravel?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>At a typical loose density of <strong>1.40 tons per cubic yard</strong>, 1 ton of gravel = 1 ÷ 1.40 = <strong>0.71 yd³</strong>. Across the typical 1.25–1.50 t/yd³ range, a ton fills 0.67–0.80 yd³.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How do I convert tons to cubic yards?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>Divide tons by the material density in tons per cubic yard: <strong>cubic yards = tons ÷ density</strong>. Reverse: <strong>tons = cubic yards × density</strong>. Example: 10 tons of gravel ÷ 1.40 = 7.14 yd³.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How many tons is 5 cubic yards of topsoil?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>Screened topsoil is typically about 1.10 t/yd³, so 5 yd³ × 1.10 = <strong>about 5.5 tons</strong>. Wet or clay-heavy topsoil can run heavier; the typical range is 0.80–1.30 t/yd³.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Is a ton here a US ton or a metric tonne?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>This calculator uses the <strong>US short ton (2,000 lb)</strong>, which is what US aggregate suppliers quote. A metric tonne is 1,000 kg ≈ 1.102 short tons.</p></div></div>
+</section>
+<aside class="sidebar"><div class="sidebar-card accent-top"><h3 class="sidebar-title">Quick Answer</h3><div class="prose" style="font-size:12px"><p>10 tons gravel = <strong>7.14 yd³</strong><br>5 yd³ topsoil = <strong>5.50 tons</strong><br>1 ton mulch = <strong>2.50 yd³</strong></p><p><a href="/blog/how-many-tons-in-a-cubic-yard-guide/">Ordering guide →</a></p></div></div><div class="sidebar-card accent-top"><h3 class="sidebar-title">Related Tools</h3><div class="prose" style="font-size:12px"><p><a href="/volume/">Volume converter</a><br><a href="/weight/">Weight &amp; tons</a><br><a href="/dirt-removal/">Dirt removal</a><br><a href="/excavation/">Excavation</a></p></div></div></aside>
+</div>
+</main>

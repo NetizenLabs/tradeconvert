@@ -33,6 +33,10 @@ TradeConvert is a high-precision reference suite designed for contractors, elect
 - **Weight**: `/weight`
 - **Temperature**: `/temperature`
 - **Volume**: `/volume`
+- **Tons to Cubic Yards**: `/tons-to-cubic-yards` (tons↔yd³ by material density; 1 ton gravel = 0.71 yd³)
+- **Baluster Spacing**: `/baluster-spacing-calculator` (count/gap/on-center, IRC 4-inch sphere rule)
+- **Fence Calculator**: `/fence-calculator` (posts, panels/pickets, rails, post concrete)
+- **Guides**: `/blog/how-many-tons-in-a-cubic-yard-guide`, `/blog/baluster-spacing-layout-guide`, `/blog/fence-materials-calculator-guide`
 
 ## Meta Information
 
