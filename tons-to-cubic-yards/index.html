@@ -1,8 +1,8 @@
 ---
 layout: base.njk
-title: "Tons to Cubic Yards Calculator — Gravel, Sand, Topsoil | TradeConvert"
-description: "Convert tons to cubic yards by material: 1 ton of gravel = 0.71 yd³ at 1.40 t/yd³. Density table for gravel, sand, topsoil, fill dirt and mulch, with editable density."
-keywords: "tons to cubic yards, cubic yards to tons, tons per cubic yard gravel, how many tons in a cubic yard, gravel tons to yards"
+title: "Tons to Cubic Yards & Pea Gravel Calculator — Gravel, Sand, Topsoil | TradeConvert"
+description: "How many yards in a ton of gravel? About 0.71 yd³. Tons to cubic yards by material, a pea gravel calculator (yards, tons, bags), density and coverage tables."
+keywords: "tons to cubic yards, cubic yards to tons, how many yards in a ton of gravel, pea gravel calculator, tons per cubic yard gravel, how many tons in a cubic yard"
 og_title: "Tons to Cubic Yards Calculator — Gravel, Sand, Topsoil | TradeConvert"
 og_description: "Convert tons to cubic yards by material: 1 ton of gravel = 0.71 yd³ at 1.40 t/yd³. Density table for gravel, sand, topsoil, fill dirt and mulch, with editable density."
 breadcrumbs:
@@ -33,7 +33,7 @@ breadcrumbs:
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How many cubic yards are in a ton of gravel?",
+      "name": "How many yards in a ton of gravel?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "At a typical loose density of 1.40 tons per cubic yard, 1 ton of gravel = 1 \u00f7 1.40 = 0.71 yd\u00b3. Across the typical 1.25\u20131.50 t/yd\u00b3 range, a ton fills 0.67\u20130.80 yd\u00b3."
@@ -57,6 +57,14 @@ breadcrumbs:
     },
     {
       "@type": "Question",
+      "name": "How much pea gravel do I need for a 12 by 10 ft patio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 3 inches deep with 10% extra: 12 x 10 x 3 / 324 x 1.10 = 1.22 cubic yards, about 1.74 tons at 1.42 tons per cubic yard, or 66 bags of 0.5 cubic feet."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Is a ton here a US ton or a metric tonne?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -73,18 +81,52 @@ breadcrumbs:
 <div class="content-grid"><section>
 <article class="tool-card"><header class="tool-card-header"><h2 class="tool-card-title">Tons to Cubic Yards Calculator</h2><div class="tool-card-sub">US short tons (2,000 lb) · density depends on material</div></header>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px"><div class="input-group"><label class="input-label" for="tc-amount">Amount</label><input data-agent-input="tc-amount" aria-label="Input field for Amount" class="input-field" id="tc-amount" type="number" value="10" step="any" min="0" oninput="calcTonsYards()"></div><div class="input-group"><label class="input-label" for="tc-unit">Convert From</label><select class="unit-select" id="tc-unit" aria-label="Select unit" onchange="calcTonsYards()"><option value="tons" selected>Tons → Cubic Yards</option><option value="yards">Cubic Yards → Tons</option></select></div>
-<div class="input-group"><label class="input-label" for="tc-material">Material (typical density)</label><select class="unit-select" id="tc-material" aria-label="Select material" onchange="tcMaterial()"><option value="1.40" selected>Gravel / crushed stone — 1.40 t/yd³</option><option value="1.35">Sand (dry–damp) — 1.35 t/yd³</option><option value="1.60">Sand (wet) — 1.60 t/yd³</option><option value="1.10">Topsoil (screened) — 1.10 t/yd³</option><option value="1.25">Fill dirt — 1.25 t/yd³</option><option value="0.40">Mulch — 0.40 t/yd³</option><option value="2.03">Concrete — 2.03 t/yd³</option></select></div><div class="input-group"><label class="input-label" for="tc-density">Density (tons per cubic yard, editable)</label><input data-agent-input="tc-density" aria-label="Input field for Density (tons per cubic yard, editable)" class="input-field" id="tc-density" type="number" value="1.40" step="0.01" min="0" oninput="calcTonsYards()"></div></div>
+<div class="input-group"><label class="input-label" for="tc-material">Material (typical density)</label><select class="unit-select" id="tc-material" aria-label="Select material" onchange="tcMaterial()"><option value="1.40" selected>Gravel / crushed stone — 1.40 t/yd³</option><option value="1.42">Pea gravel (dry) — 1.42 t/yd³</option><option value="1.35">Sand (dry–damp) — 1.35 t/yd³</option><option value="1.60">Sand (wet) — 1.60 t/yd³</option><option value="1.10">Topsoil (screened) — 1.10 t/yd³</option><option value="1.25">Fill dirt — 1.25 t/yd³</option><option value="0.40">Mulch — 0.40 t/yd³</option><option value="2.03">Concrete — 2.03 t/yd³</option></select></div><div class="input-group"><label class="input-label" for="tc-density">Density (tons per cubic yard, editable)</label><input data-agent-input="tc-density" aria-label="Input field for Density (tons per cubic yard, editable)" class="input-field" id="tc-density" type="number" value="1.40" step="0.01" min="0" oninput="calcTonsYards()"></div></div>
 <div class="result-display"><span class="result-number" id="tc-result-n" aria-live="polite" role="status" data-agent-output="tc-result-n">7.14</span> <span class="result-unit">Cubic Yards</span>
 <div class="result-eq" id="tc-result-eq" aria-live="polite" role="status" data-agent-output="tc-result-eq">10 tons of gravel at 1.40 t/yd³ = 7.14 yd³ · about 1 load in a 7–8 yd³ truck</div></div>
 <div class="formula-box"><div class="formula-label">Formula</div><div class="formula-text" id="tc-formula">Cubic yards = tons ÷ density = 10 ÷ 1.40 = 7.14 yd³</div></div></article>
 <h2 style="margin-top:32px;">Material Density Table (Typical Loose Values)</h2>
 <div class="ref-table-wrap"><table class="ref-table"><thead><tr><th>Material</th><th>Typical tons / yd³</th><th>Typical range</th><th>Cubic yards in 1 ton</th></tr></thead><tbody><tr><td>Gravel / crushed stone</td><td class="mono">1.40</td><td class="mono">1.25–1.50</td><td class="mono">0.71</td></tr>
+<tr><td>Pea gravel (dry)</td><td class="mono">1.42</td><td class="mono">1.30–1.50</td><td class="mono">0.70</td></tr>
 <tr><td>Sand (dry–damp)</td><td class="mono">1.35</td><td class="mono">1.20–1.45</td><td class="mono">0.74</td></tr>
 <tr><td>Sand (wet)</td><td class="mono">1.60</td><td class="mono">1.50–1.70</td><td class="mono">0.63</td></tr>
 <tr><td>Topsoil (screened)</td><td class="mono">1.10</td><td class="mono">0.80–1.30</td><td class="mono">0.91</td></tr>
 <tr><td>Fill dirt</td><td class="mono">1.25</td><td class="mono">1.00–1.40</td><td class="mono">0.80</td></tr>
 <tr><td>Mulch</td><td class="mono">0.40</td><td class="mono">0.30–0.50</td><td class="mono">2.50</td></tr>
 <tr><td>Concrete</td><td class="mono">2.03</td><td class="mono">1.89–2.03</td><td class="mono">0.49</td></tr></tbody><caption>Loose, as-delivered material. Moisture is the biggest variable — wet sand and soil run 20% or more heavier than dry. If your supplier quotes a density for their product, use theirs in the editable field above.</caption></table></div>
+
+<h2 id="how-many-yards-in-a-ton-of-gravel" style="margin-top:32px;">How Many Yards in a Ton of Gravel?</h2>
+<div class="prose"><p><strong>One ton of gravel is about 0.71 cubic yards</strong> at the typical loose density of 1.40 tons per cubic yard (1 ÷ 1.40 = 0.71 yd³, about 19 cubic feet). Across the usual 1.25–1.50 t/yd³ range a ton fills 0.67–0.80 yd³ — wet or compacted stone sits at the heavy end, so a wet ton fills fewer yards. At 0.71 yd³, one ton covers about <strong>116 sq ft at 2 inches deep</strong> or <strong>77 sq ft at 3 inches deep</strong>, before settling. Work out your area first with the <a href="/length/#square-feet">square feet calculator</a>, then use the chart:</p></div>
+<div class="ref-table-wrap"><table class="ref-table"><thead><tr><th>Tons of gravel</th><th>Cubic yards (at 1.40 t/yd³)</th><th>Covers at 2 in deep</th><th>Covers at 3 in deep</th></tr></thead><tbody>
+<tr><td class="mono">1 ton</td><td class="mono">0.71 yd³</td><td class="mono">116 sq ft</td><td class="mono">77 sq ft</td></tr>
+<tr><td class="mono">2 tons</td><td class="mono">1.43 yd³</td><td class="mono">231 sq ft</td><td class="mono">154 sq ft</td></tr>
+<tr><td class="mono">3 tons</td><td class="mono">2.14 yd³</td><td class="mono">347 sq ft</td><td class="mono">231 sq ft</td></tr>
+<tr><td class="mono">5 tons</td><td class="mono">3.57 yd³</td><td class="mono">578 sq ft</td><td class="mono">385 sq ft</td></tr>
+<tr><td class="mono">10 tons</td><td class="mono">7.14 yd³</td><td class="mono">1,157 sq ft</td><td class="mono">771 sq ft</td></tr>
+<tr><td class="mono">15 tons</td><td class="mono">10.71 yd³</td><td class="mono">1,736 sq ft</td><td class="mono">1,157 sq ft</td></tr>
+<tr><td class="mono">20 tons</td><td class="mono">14.29 yd³</td><td class="mono">2,314 sq ft</td><td class="mono">1,543 sq ft</td></tr>
+</tbody><caption>Cubic yards = tons ÷ 1.40. Coverage = cubic feet × 12 ÷ depth in inches, loose and before compaction. Density basis: dry gravel about 105 lb/ft³ (1.42 t/yd³) in the <a href="https://www.engineeringtoolbox.com/dirt-mud-densities-d_1727.html" target="_blank" rel="noopener noreferrer">Engineering ToolBox dirt and mud density table</a>; your supplier's figure for their stone wins.</caption></table></div>
+
+<h2 id="pea-gravel-calculator" style="margin-top:32px;">Pea Gravel Calculator</h2>
+<div class="prose"><p>For a path, patio or play area, <strong>cubic yards of pea gravel = length (ft) × width (ft) × depth (in) ÷ 324</strong>, then <strong>tons = cubic yards × 1.42</strong> at the typical dry pea gravel density of about 105 lb per cubic foot (2,835 lb, or 1.42 tons, per cubic yard). Example: a 12 × 10 ft patio at 3 inches deep with 10% extra for settling needs 12 × 10 × 3 ÷ 324 × 1.10 = <strong>1.22 yd³, about 1.74 tons, or 66 bags</strong> of 0.5 cu ft. One ton of pea gravel is about 0.70 yd³. Enter your own size — the density field is editable if your supplier quotes a different weight:</p></div>
+<article class="tool-card"><header class="tool-card-header"><h3 class="tool-card-title">Pea Gravel Calculator — Yards, Tons &amp; Bags</h3><div class="tool-card-sub">0.5 cu ft bags · density editable · no prices, quantities only</div></header>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+<div class="input-group"><label class="input-label" for="pg-l">Length (ft)</label><input data-agent-input="pg-l" class="input-field" id="pg-l" type="number" value="12" step="any" min="0" oninput="calcPeaGravel()"></div>
+<div class="input-group"><label class="input-label" for="pg-w">Width (ft)</label><input data-agent-input="pg-w" class="input-field" id="pg-w" type="number" value="10" step="any" min="0" oninput="calcPeaGravel()"></div>
+<div class="input-group"><label class="input-label" for="pg-depth">Depth (inches)</label><input data-agent-input="pg-depth" class="input-field" id="pg-depth" type="number" value="3" step="any" min="0" oninput="calcPeaGravel()"></div>
+<div class="input-group"><label class="input-label" for="pg-extra">Extra for settling (%)</label><input data-agent-input="pg-extra" class="input-field" id="pg-extra" type="number" value="10" step="any" min="0" oninput="calcPeaGravel()"></div>
+<div class="input-group"><label class="input-label" for="pg-density">Pea gravel density (tons per cubic yard)</label><input data-agent-input="pg-density" class="input-field" id="pg-density" type="number" value="1.42" step="0.01" min="0" oninput="calcPeaGravel()"></div>
+</div>
+<div class="result-display"><span class="result-number" id="pg-result-n" aria-live="polite" role="status" data-agent-output="pg-result-n">1.22</span> <span class="result-unit">Cubic Yards</span>
+<div class="result-eq" id="pg-result-eq" aria-live="polite" role="status" data-agent-output="pg-result-eq">12 × 10 ft at 3 in deep +10% extra = 1.22 yd³ · 1.74 tons · 66 × 0.5 cu ft bags</div></div>
+<div class="formula-box"><div class="formula-label">Formula</div><div class="formula-text" id="pg-formula">Cubic yards = length × width × depth (in) ÷ 324 × (1 + extra) = 12 × 10 × 3 ÷ 324 × 1.10 = 1.22 yd³ · tons = yd³ × 1.42</div></div></article>
+<div class="ref-table-wrap" style="margin-top:16px"><table class="ref-table"><thead><tr><th>Pea gravel depth</th><th>1 cubic yard covers</th><th>1 ton covers (at 1.42 t/yd³)</th><th>One 0.5 cu ft bag covers</th></tr></thead><tbody>
+<tr><td class="mono">1 in</td><td class="mono">324 sq ft</td><td class="mono">228 sq ft</td><td class="mono">6 sq ft</td></tr>
+<tr><td class="mono">2 in</td><td class="mono">162 sq ft</td><td class="mono">114 sq ft</td><td class="mono">3 sq ft</td></tr>
+<tr><td class="mono">3 in</td><td class="mono">108 sq ft</td><td class="mono">76 sq ft</td><td class="mono">2 sq ft</td></tr>
+<tr><td class="mono">4 in</td><td class="mono">81 sq ft</td><td class="mono">57 sq ft</td><td class="mono">1.5 sq ft</td></tr>
+</tbody><caption>Pea gravel coverage by depth, loose and before settling — add about 10% extra when ordering. Paths and patios are commonly 2–3 inches of pea gravel over a compacted base; pea gravel is rounded and does not lock together, so it is a surface layer, not a structural base. Related: <a href="/excavation/">excavation calculator</a>, <a href="/concrete/">concrete calculator</a>, <a href="/volume/">volume converter</a>.</caption></table></div>
+
 <div class="prose" style="margin-top:32px;">
 <h2>Why Tons Do Not Convert to Cubic Yards Without a Material</h2>
 <p>A ton is weight and a cubic yard is volume, so the bridge between them is <strong>bulk density</strong> — how much a loose cubic yard of that specific material weighs. One ton of gravel fills only about 0.71 yd³, while one ton of mulch fills about 2.50 yd³. Any converter that gives a single tons-to-yards number without asking the material is guessing.</p>
@@ -95,9 +137,10 @@ breadcrumbs:
 <p>Related: <a href="/volume/">volume converter (yd³ to m³)</a>, <a href="/weight/">weight and ton converter</a>, <a href="/dirt-removal/">dirt removal calculator</a>, <a href="/excavation/">excavation calculator</a>. Adding a waste percentage? The <a href="https://wtkpro.site/tools/percentage-calc/" target="_blank" rel="noopener noreferrer">percentage calculator on WebToolkit Pro</a> handles the markup maths.</p>
 </div>
 <h2 style="margin-top:32px;">FAQs</h2>
-<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How many cubic yards are in a ton of gravel?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>At a typical loose density of <strong>1.40 tons per cubic yard</strong>, 1 ton of gravel = 1 ÷ 1.40 = <strong>0.71 yd³</strong>. Across the typical 1.25–1.50 t/yd³ range, a ton fills 0.67–0.80 yd³.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How many yards in a ton of gravel?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>At a typical loose density of <strong>1.40 tons per cubic yard</strong>, 1 ton of gravel = 1 ÷ 1.40 = <strong>0.71 yd³</strong>. Across the typical 1.25–1.50 t/yd³ range, a ton fills 0.67–0.80 yd³.</p></div></div>
 <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How do I convert tons to cubic yards?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>Divide tons by the material density in tons per cubic yard: <strong>cubic yards = tons ÷ density</strong>. Reverse: <strong>tons = cubic yards × density</strong>. Example: 10 tons of gravel ÷ 1.40 = 7.14 yd³.</p></div></div>
 <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How many tons is 5 cubic yards of topsoil?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>Screened topsoil is typically about 1.10 t/yd³, so 5 yd³ × 1.10 = <strong>about 5.5 tons</strong>. Wet or clay-heavy topsoil can run heavier; the typical range is 0.80–1.30 t/yd³.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How much pea gravel do I need for a 12 × 10 ft patio?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>At 3 inches deep with 10% extra: 12 × 10 × 3 ÷ 324 × 1.10 = <strong>1.22 cubic yards</strong>, about <strong>1.74 tons</strong> at 1.42 t/yd³, or <strong>66 bags</strong> of 0.5 cu ft. Use the pea gravel calculator above for your own size and depth.</p></div></div>
 <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Is a ton here a US ton or a metric tonne?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>This calculator uses the <strong>US short ton (2,000 lb)</strong>, which is what US aggregate suppliers quote. A metric tonne is 1,000 kg ≈ 1.102 short tons.</p></div></div>
 </section>
 <aside class="sidebar"><div class="sidebar-card accent-top"><h3 class="sidebar-title">Quick Answer</h3><div class="prose" style="font-size:12px"><p>10 tons gravel = <strong>7.14 yd³</strong><br>5 yd³ topsoil = <strong>5.50 tons</strong><br>1 ton mulch = <strong>2.50 yd³</strong></p><p><a href="/blog/how-many-tons-in-a-cubic-yard-guide/">Ordering guide →</a></p></div></div><div class="sidebar-card accent-top"><h3 class="sidebar-title">Related Tools</h3><div class="prose" style="font-size:12px"><p><a href="/volume/">Volume converter</a><br><a href="/weight/">Weight &amp; tons</a><br><a href="/dirt-removal/">Dirt removal</a><br><a href="/excavation/">Excavation</a></p></div></div></aside>

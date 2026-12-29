@@ -1,7 +1,8 @@
 ---
 layout: base.njk
 title: "Length & Linear Dimension Converter | TradeConvert"
-description: "Convert linear dimensions between inches, millimeters, feet, and meters. A quick, precise reference tool for framing and layout construction."
+description: "Convert inches, feet, millimeters and meters, plus how to calculate square feet: length × width, shape formulas, room-size table and a square feet calculator."
+keywords: "length converter, inches to mm, feet to meters, how to calculate square feet, square feet calculator, square footage formula"
 og_title: "Length Converter | Inches to mm & Feet to m | TradeConvert 2026"
 og_description: "Professional length converter for carpentry and engineering. Convert inches to mm, feet to meters, and more with verified accuracy. Updated for 2026."
 breadcrumbs:
@@ -25,6 +26,13 @@ breadcrumbs:
     "priceCurrency": "USD"
   }
 }
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do you calculate square feet?","acceptedAnswer":{"@type":"Answer","text":"Multiply length in feet by width in feet. A 12 by 10 ft room is 120 square feet. Turn any inches into feet first by dividing by 12 (6 in = 0.5 ft), or work in inches throughout and divide by 144."}},
+{"@type":"Question","name":"How do you figure out square footage of an L-shaped room?","acceptedAnswer":{"@type":"Answer","text":"Split the L into two rectangles where it turns, calculate each one, and add them: a 12 by 10 ft main area plus a 6 by 4 ft alcove is 120 + 24 = 144 square feet."}},
+{"@type":"Question","name":"How many square feet are in a square yard and an acre?","acceptedAnswer":{"@type":"Answer","text":"One square yard is 9 square feet, so divide square feet by 9 for square yards. One acre is 43,560 square feet. One square metre is about 10.764 square feet."}}
+]}
 </script>
 <script src="/js/converters.js"></script>
 
@@ -87,6 +95,55 @@ breadcrumbs:
             <!-- Populated by JS -->
           </div>
         </div>
+
+
+        <section id="square-feet" class="prose" style="margin-top:32px">
+          <h2>How to Calculate Square Feet</h2>
+          <p><strong>Square feet = length (ft) × width (ft).</strong> A room 12 ft long and 10 ft wide is 12 × 10 = <strong>120 square feet</strong>. If your tape reads feet and inches, turn the inches into part of a foot first by dividing by 12 — 12 ft 6 in is 12.5 ft, not 12.6 ft — then multiply. Measured entirely in inches instead, multiply the two sides and divide by 144, because one square foot is 12 in × 12 in = 144 square inches. That is the whole method for flooring, tile, paint, drywall and roof planes; the shape table below covers rooms that are not simple rectangles.</p>
+          <div class="tool-card">
+            <div class="tool-card-header"><div class="tool-card-title">Square Feet Calculator</div><div class="tool-card-sub">length × width, feet and inches</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+              <div class="input-group"><label class="input-label" for="sq-l">Length (ft)</label><input data-agent-input="sq-l" class="input-field" id="sq-l" type="number" value="12" step="any" min="0" oninput="calcSqFt()"></div>
+              <div class="input-group"><label class="input-label" for="sq-li">Length (extra inches)</label><input data-agent-input="sq-li" class="input-field" id="sq-li" type="number" value="0" step="any" min="0" oninput="calcSqFt()"></div>
+              <div class="input-group"><label class="input-label" for="sq-w">Width (ft)</label><input data-agent-input="sq-w" class="input-field" id="sq-w" type="number" value="10" step="any" min="0" oninput="calcSqFt()"></div>
+              <div class="input-group"><label class="input-label" for="sq-wi">Width (extra inches)</label><input data-agent-input="sq-wi" class="input-field" id="sq-wi" type="number" value="0" step="any" min="0" oninput="calcSqFt()"></div>
+            </div>
+            <div class="result-display"><span class="result-number" id="sq-result-n" aria-live="polite" role="status" data-agent-output="sq-result-n">120.00</span> <span class="result-unit">Square Feet</span>
+            <div class="result-eq" id="sq-result-eq" aria-live="polite" role="status" data-agent-output="sq-result-eq">12.00 ft × 10.00 ft = 120.00 sq ft · 13.33 sq yd · 11.15 m²</div></div>
+            <div class="formula-box"><div class="formula-label">Formula</div><div class="formula-text" id="sq-formula">Square feet = length (ft) × width (ft) = 12.00 × 10.00 = 120.00 sq ft</div></div>
+          </div>
+          <h3>Square Footage Formulas by Shape</h3>
+          <div class="ref-table-wrap"><table class="ref-table">
+            <thead><tr><th>Shape</th><th>Formula</th><th>Worked example</th><th>Square feet</th></tr></thead>
+            <tbody>
+              <tr><td>Rectangle / room</td><td class="mono">length × width</td><td class="mono">12 × 10 ft</td><td class="mono">120</td></tr>
+              <tr><td>L-shaped room</td><td class="mono">(length A × width A) + (length B × width B)</td><td class="mono">(12 × 10) + (6 × 4)</td><td class="mono">144</td></tr>
+              <tr><td>Triangle</td><td class="mono">base × height ÷ 2</td><td class="mono">10 × 6 ÷ 2</td><td class="mono">30</td></tr>
+              <tr><td>Circle</td><td class="mono">3.1416 × radius × radius</td><td class="mono">10 ft across: 3.1416 × 5 × 5</td><td class="mono">78.5</td></tr>
+              <tr><td>Trapezoid</td><td class="mono">(side 1 + side 2) ÷ 2 × height</td><td class="mono">(16 + 10) ÷ 2 × 9</td><td class="mono">117</td></tr>
+              <tr><td>Wall (for paint)</td><td class="mono">width × height, minus doors/windows</td><td class="mono">14 × 8 ft wall</td><td class="mono">112</td></tr>
+            </tbody>
+            <caption>Split odd shapes into rectangles, triangles and circles, work out each piece, then add them. Subtract cut-outs you do not want to count.</caption>
+          </table></div>
+          <h3>Common Room Sizes in Square Feet</h3>
+          <div class="ref-table-wrap"><table class="ref-table">
+            <thead><tr><th>Room size</th><th>Square feet</th><th>Square yards (÷ 9)</th><th>Square metres (× 0.09290304)</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">10 × 10 ft</td><td class="mono">100</td><td class="mono">11.1</td><td class="mono">9.29</td></tr>
+              <tr><td class="mono">10 × 12 ft</td><td class="mono">120</td><td class="mono">13.3</td><td class="mono">11.15</td></tr>
+              <tr><td class="mono">12 × 12 ft</td><td class="mono">144</td><td class="mono">16.0</td><td class="mono">13.38</td></tr>
+              <tr><td class="mono">12 × 14 ft</td><td class="mono">168</td><td class="mono">18.7</td><td class="mono">15.61</td></tr>
+              <tr><td class="mono">14 × 16 ft</td><td class="mono">224</td><td class="mono">24.9</td><td class="mono">20.81</td></tr>
+              <tr><td class="mono">16 × 20 ft</td><td class="mono">320</td><td class="mono">35.6</td><td class="mono">29.73</td></tr>
+            </tbody>
+            <caption>One square foot is exactly 0.09290304 m² (the foot is exactly 0.3048 m, squared). Conversion factors: <a href="https://www.nist.gov/system/files/documents/2024/01/14/NIST%20HB%2044%202024%20Appendix%20C%20General%20Tables%20of%20Units%20of%20Measurement.pdf" target="_blank" rel="noopener noreferrer">NIST Handbook 44, Appendix C — General Tables of Units of Measurement</a>.</caption>
+          </table></div>
+          <p>Once you have the area, the next step depends on the job: order tile with the <a href="/tile/">tile calculator</a>, wall paint with the <a href="/paint/">paint calculator</a>, sheets with the <a href="/drywall/">drywall calculator</a>, or a sloped surface with the <a href="/roofing/">roofing material calculator</a> (roof area is footprint × pitch factor, then ÷ 100 for squares). For gravel and other loose material, area × depth gives volume — see the <a href="/tons-to-cubic-yards/#pea-gravel-calculator">pea gravel calculator</a> — and the <a href="/volume/">volume converter</a> handles cubic feet, yards and metres.</p>
+          <h3>Square Feet — Frequently Asked Questions</h3>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How do you calculate square feet?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>Multiply length in feet by width in feet. A 12 × 10 ft room is <strong>120 square feet</strong>. Turn any inches into feet first by dividing by 12 (6 in = 0.5 ft), or work in inches throughout and divide by 144.</p></div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How do you figure out square footage of an L-shaped room?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>Split the L into two rectangles where it turns, calculate each one, and add them: a 12 × 10 ft main area plus a 6 × 4 ft alcove is 120 + 24 = <strong>144 square feet</strong>. The same split-and-add method works for any irregular room.</p></div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How many square feet are in a square yard and an acre?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>One square yard is <strong>9 square feet</strong> (3 ft × 3 ft), so divide square feet by 9 for square yards. One acre is <strong>43,560 square feet</strong>. One square metre is about <strong>10.764 square feet</strong>.</p></div></div>
+        </section>
 
         <h2>Standard Trade Benchmarks</h2>
         <div class="ref-table-wrap">
