@@ -1,8 +1,8 @@
 ---
 layout: base.njk
-title: "Roof Shingle Estimator — Squares & Bundles | TradeConvert"
+title: "Roofing Material Calculator — Squares, Bundles & Underlayment | TradeConvert"
 description: "1 roofing square = 100 sq ft, 3 bundles per square. A 30×24 ft roof at 4/12 pitch: 877 ft², 8.77 squares, buy 29 bundles. Roofing squares, bundles and waste."
-keywords: "roofing calculator, shingles calculator square feet, roof square foot calculator, roof square footage calculator, shingle estimate calculator, shingle square footage calculator, roofing shingle estimator, roof pitch slope factor, roof area calculation"
+keywords: "roofing material calculator, roofing calculator, shingles calculator square feet, roof square foot calculator, roof square footage calculator, shingle estimate calculator, shingle square footage calculator, roofing shingle estimator, roof pitch slope factor, roof area calculation"
 og_title: "Roof Shingle Estimator — Squares & Bundles | TradeConvert"
 og_description: "1 square = 100 sq ft, 3 bundles per square. 30×24 ft roof at 4/12 pitch: 877 ft², 8.77 squares, 29 bundles. Roof area, squares, bundles and underlayment."
 breadcrumbs:
@@ -52,6 +52,11 @@ breadcrumbs:
       "@type": "Question",
       "name": "How much waste should I add for shingles?",
       "acceptedAnswer": { "@type": "Answer", "text": "10% for a simple gable roof, 15% for a hip roof or one with valleys, and 15–20% for a cut-up roof with dormers, skylights or many valleys. The waste covers starter strips, ridge caps, cutting at hips and valleys, and breakage." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a roofing material calculator include?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Everything on the order, not just shingles: squares (roof area divided by 100), shingle bundles at 3 per square plus waste, underlayment rolls, starter strip and ridge cap by linear feet, drip edge, and nails. A 2,000 square foot roof at 10% waste is 20 squares and 66 bundles, plus 3 synthetic underlayment rolls." }
     },
     {
       "@type": "Question",
@@ -233,7 +238,7 @@ breadcrumbs:
 
 <header class="tcs-head">
   <p class="tcs-eyebrow">TradeConvert · Building · Roofing</p>
-  <h1 class="tcs-h1">Roofing Shingle &amp; Square Calculator — Bundle Estimator</h1>
+  <h1 class="tcs-h1">Roofing Material Calculator — Shingles, Squares &amp; Bundles</h1>
   <p class="tcs-lede">Turn a building's footprint and roof pitch into an order-ready list: roof area, squares, shingle bundles with waste, underlayment rolls, starter and ridge cap, and nails.</p>
   <div class="tcs-themes" role="group" aria-label="Page theme">
     <span class="tcs-themes-label">Theme</span>
@@ -471,6 +476,26 @@ breadcrumbs:
   </div>
 </section>
 
+
+<section aria-labelledby="tcs-materials">
+  <h2 id="tcs-materials">Roofing material calculator — materials by squares</h2>
+  <p>This page is a <strong>roofing material calculator</strong>: it turns roof area into the full order list — shingle bundles, underlayment rolls, starter and ridge cap, drip edge and nails — not just a bundle count. The chain is always the same: <strong>squares = roof area (sq ft) ÷ 100</strong>, then <strong>bundles = squares × 3 bundles per square × (1 + waste)</strong>, rounded up, with underlayment rolls counted on the same waste-included area. Starter, ridge cap and drip edge are linear, not area-based, so the calculator above counts them from your eave, rake and ridge lengths. The table below is the area-based part of the order at 10% waste, so you can sanity-check a quote before you measure:</p>
+  <div class="tcs-table-wrap">
+    <table class="tcs-table">
+      <caption>Roofing materials by roof area, 10% waste<small>Standard shingles at 3 bundles per square · synthetic roll ≈ 1,000 ft² · No. 15 felt roll ≈ 400 ft²</small></caption>
+      <thead><tr><th>Roof area (sloped)</th><th>Squares</th><th>Shingle bundles (10% waste)</th><th>Synthetic underlayment rolls</th><th>No. 15 felt rolls</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Roof area" class="mono">1,000 ft²</td><td data-label="Squares" class="mono">10</td><td data-label="Bundles" class="mono tcs-hl">33</td><td data-label="Synthetic rolls" class="mono">2</td><td data-label="Felt rolls" class="mono">3</td></tr>
+        <tr><td data-label="Roof area" class="mono">1,500 ft²</td><td data-label="Squares" class="mono">15</td><td data-label="Bundles" class="mono tcs-hl">50</td><td data-label="Synthetic rolls" class="mono">2</td><td data-label="Felt rolls" class="mono">5</td></tr>
+        <tr><td data-label="Roof area" class="mono">2,000 ft²</td><td data-label="Squares" class="mono">20</td><td data-label="Bundles" class="mono tcs-hl">66</td><td data-label="Synthetic rolls" class="mono">3</td><td data-label="Felt rolls" class="mono">6</td></tr>
+        <tr><td data-label="Roof area" class="mono">2,500 ft²</td><td data-label="Squares" class="mono">25</td><td data-label="Bundles" class="mono tcs-hl">83</td><td data-label="Synthetic rolls" class="mono">3</td><td data-label="Felt rolls" class="mono">7</td></tr>
+        <tr><td data-label="Roof area" class="mono">3,000 ft²</td><td data-label="Squares" class="mono">30</td><td data-label="Bundles" class="mono tcs-hl">99</td><td data-label="Synthetic rolls" class="mono">4</td><td data-label="Felt rolls" class="mono">9</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Roof area here is the true sloped surface, not the footprint — multiply the footprint by the pitch factor first, or just enter footprint and pitch in the calculator above. Quantities only, no prices: what the same order costs depends on the shingle line and your supplier. Background reading: GAF's own explainer, <a href="https://www.gaf.com/en-us/blog/your-home/how-many-bundles-of-shingles-are-in-a-square---63a47862-f7e1-4e73-abcf-8d09917a8b8d" target="_blank" rel="noopener noreferrer">how many bundles of shingles are in a square</a>, and our <a href="/blog/roofing-material-calculator-guide-2026/">roofing material calculator guide</a>. Measuring a flat surface instead? Start with <a href="/length/#square-feet">how to calculate square feet</a>.</p>
+</section>
+
 <section aria-labelledby="tcs-short">
   <h2 id="tcs-short">When the estimate runs short</h2>
   <p>The math assumes a simple gable roof and standard 3-bundle shingles. You will need more material when:</p>
@@ -516,6 +541,7 @@ breadcrumbs:
     <details class="tcs-faq-item"><summary>What is a roofing square?</summary><p>A roofing square is 100 square feet of roof surface — a 10 by 10 ft patch. Roofing materials are priced and sold by the square: a 2,000 square foot roof is 20 squares, or 60 bundles of standard shingles before waste.</p></details>
     <details class="tcs-faq-item"><summary>How does roof pitch change the area?</summary><p>A pitched roof is bigger than the footprint under it. Multiply the footprint by the slope factor, the square root of (1 + (rise divided by 12) squared). A 6/12 roof has 11.8% more surface than its footprint; a steep 12/12 roof has 41.4% more. The pitch table on this page lists the factor for every pitch from 3/12 to 12/12.</p></details>
     <details class="tcs-faq-item"><summary>How much waste should I add for shingles?</summary><p>10% for a simple gable roof, 15% for a hip roof or one with valleys, and 15–20% for a cut-up roof with dormers, skylights or many valleys. The waste covers starter strips, ridge caps, cutting at hips and valleys, and breakage.</p></details>
+    <details class="tcs-faq-item"><summary>What does a roofing material calculator include?</summary><p>Everything on the order, not just shingles: squares (roof area ÷ 100), shingle bundles at 3 per square plus waste, underlayment rolls, starter strip and ridge cap by linear feet, drip edge, and nails. A 2,000 ft² roof at 10% waste is 20 squares and 66 bundles, plus 3 synthetic underlayment rolls — see the materials-by-squares table above.</p></details>
     <details class="tcs-faq-item"><summary>What else do I need besides the shingles?</summary><p>Underlayment (one synthetic roll covers about 1,000 square feet; No. 15 felt covers 400 square feet a roll), starter strip and ridge cap (about 1 bundle per 100 linear feet of eave, rake and ridge combined), drip edge, and nails — about 320 per square, 4 per shingle. This calculator lists all of them for your job.</p></details>
   </div>
   <p class="tcs-updated">Last reviewed: <time datetime="2026-12-06">6 December 2026</time> · Sources: GAF and Owens Corning product data; slope factors from the pitch formula, cross-checked against Owens Corning's published factors. This page is an estimator, not a quote — check the wrapper on the shingle you buy, and measure the roof itself for the final order.</p>
