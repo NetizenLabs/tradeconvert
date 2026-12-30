@@ -1,0 +1,180 @@
+---
+layout: base.njk
+title: "Space Heater Electricity Use — 1500W = 1.5 kWh per Hour | TradeConvert"
+description: "How much electricity does a space heater use? A 1500W heater uses 1.5 kWh (units) per hour, 12 kWh in 8 hours, 360 kWh a month at 8 hours a day. Calculator with 750W/1500W presets and your own price per kWh."
+keywords: "space heater electricity use, how much electricity does a space heater use, do space heaters use a lot of electricity, 1500 watt heater kwh, space heater running cost"
+og_title: "Space Heater Electricity Use — 1500W = 1.5 kWh per Hour"
+og_description: "1500W space heater = 1.5 units per hour. Enter watts, hours and your price per kWh for daily and monthly use and cost."
+breadcrumbs:
+  - name: Electrical
+    url: "/electrical/"
+  - name: Space Heater Electricity Use
+    url: "/space-heater-electricity-use/"
+---
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "TradeConvert Space Heater Electricity Use Calculator",
+"applicationCategory": "BusinessApplication",
+"operatingSystem": "Web Browser",
+"url": "https://tradeconvert.pro/space-heater-electricity-use/",
+"description": "Calculate space heater electricity use in kWh per hour, day and month from watts and running hours, with optional user-entered price per kWh.",
+"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much electricity does a space heater use?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on the wattage setting and hours run. Electricity use in kWh = watts × hours ÷ 1,000. A common 1500W heater on high uses 1.5 kWh per hour, 12 kWh in an 8-hour day, and 360 kWh in a 30-day month at 8 hours a day. On a 750W low setting those figures halve: 0.75 kWh per hour and 180 kWh a month at 8 hours a day." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do space heaters use a lot of electricity?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, relative to most plug-in appliances: a 1500W space heater draws as much as roughly ten 150W loads at once, and because it runs for hours, the kWh add up fast — 1.5 units every hour on high. It is still usually cheaper to heat one occupied room with a space heater than to heat a whole house, provided the central system is turned down." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many units does a 1500W heater use per hour?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1.5 units per hour, because 1 unit is 1 kilowatt-hour and 1500W is 1.5 kilowatts. Running 4 hours uses 6 units; running 8 hours uses 12 units." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a thermostat reduce a space heater's electricity use?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. A heater with a thermostat cycles its element on and off once the room reaches the set temperature, so average draw falls below the nameplate watts. The calculator assumes the element runs continuously for the hours entered; if your heater cycles about half the time, halve the hours or the watts to approximate actual use." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many amps does a 1500W space heater draw?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Amps = watts ÷ volts. A 1500W heater draws 12.5 amps at 120V, about 6.8 amps at 220V, and 6.25 amps at 240V. On a 120V circuit that is most of a 15A breaker's continuous capacity, which is why heaters should not share a circuit with other large loads." }
+    }
+  ]
+}
+</script>
+<script src="/js/converters.js"></script>
+
+<main class="site-wrapper">
+  <section class="page-hero">
+    <h1>Space Heater Electricity Use — 1500W = 1.5 kWh per Hour</h1>
+    <p class="hero-desc">How much electricity a space heater really uses, by setting and hours run — with a calculator that takes your own price per kWh.</p>
+  </section>
+
+  <div class="answer-capsule">
+    <p>A space heater's electricity use is <strong>watts × hours ÷ 1,000 = kWh (units)</strong>. The common 1500W setting uses <strong>1.5 units per hour</strong> — 12 kWh in an 8-hour day and <strong>360 kWh a month</strong> at 8 hours a day. The 750W low setting uses exactly half: 0.75 kWh per hour, 180 kWh a month at 8 hours a day.</p>
+  </div>
+
+  <div class="content-grid">
+    <section>
+      <article class="tool-card">
+        <header class="tool-card-header">
+          <h2 class="tool-card-title">Space Heater Electricity Calculator</h2>
+          <div class="tool-card-sub">kWh = Watts × Hours ÷ 1,000 · 1 Unit = 1 kWh</div>
+        </header>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px">
+          <div class="input-group">
+            <label class="input-label" for="sh-preset">Heater Setting</label>
+            <select class="unit-select" id="sh-preset" aria-label="Select Heater Setting" onchange="shPreset()">
+              <option value="750">Low — 750W</option>
+              <option value="1000">Medium — 1000W</option>
+              <option value="1500" selected>High — 1500W</option>
+              <option value="custom">Custom watts</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="sh-watts">Watts</label>
+            <input data-agent-input="sh-watts" aria-label="Input field for Watts" class="input-field" id="sh-watts" type="number" value="1500" step="any" min="0" oninput="calcSpaceHeater()">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="sh-hours">Hours per Day</label>
+            <input data-agent-input="sh-hours" aria-label="Input field for Hours per Day" class="input-field" id="sh-hours" type="number" value="8" step="any" min="0" max="24" oninput="calcSpaceHeater()">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="sh-days">Days</label>
+            <input data-agent-input="sh-days" aria-label="Input field for Days" class="input-field" id="sh-days" type="number" value="30" step="any" min="0" oninput="calcSpaceHeater()">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="sh-price">Your Price per kWh (optional)</label>
+            <input data-agent-input="sh-price" aria-label="Input field for Price per kWh (optional)" class="input-field" id="sh-price" type="number" value="" step="any" min="0" placeholder="from your electricity bill" oninput="calcSpaceHeater()">
+          </div>
+        </div>
+        <div class="result-display">
+          <span class="result-number" id="sh-result-n" aria-live="polite" role="status" data-agent-output="sh-result-n" aria-label="Output calculation result for kWh per day">12.00</span>
+          <span class="result-unit">kWh / Day</span>
+          <div class="result-eq" id="sh-result-eq" aria-live="polite" role="status" data-agent-output="sh-result-eq" aria-label="Output calculation result for electricity breakdown">1500W = 1.50 kWh/hour · 360.00 kWh in 30 days</div>
+        </div>
+        <div class="formula-box">
+          <div class="formula-label">kWh = Watts × Hours ÷ 1,000</div>
+          <div class="formula-text" id="sh-formula">1500 × 8 ÷ 1,000 = 12.00 kWh/day</div>
+        </div>
+      </article>
+
+      <h2 style="margin-top: 32px;">Space Heater kWh by Setting and Hours</h2>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead><tr><th>Setting</th><th>kWh / Hour</th><th>4 Hours</th><th>8 Hours</th><th>12 Hours</th><th>Month (8 h/day × 30)</th></tr></thead>
+          <tbody>
+            <tr><td>750W (low)</td><td class="mono">0.75</td><td class="mono">3.0</td><td class="mono">6.0</td><td class="mono">9.0</td><td class="mono">180 kWh</td></tr>
+            <tr><td>1000W (medium)</td><td class="mono">1.00</td><td class="mono">4.0</td><td class="mono">8.0</td><td class="mono">12.0</td><td class="mono">240 kWh</td></tr>
+            <tr><td>1500W (high)</td><td class="mono">1.50</td><td class="mono">6.0</td><td class="mono">12.0</td><td class="mono">18.0</td><td class="mono">360 kWh</td></tr>
+          </tbody>
+          <caption>Assumes the element runs continuously. A thermostat that cycles the element half the time roughly halves these figures. Multiply kWh by your price per kWh from your bill for cost — rates vary too much by utility and country to print one here.</caption>
+        </table>
+      </div>
+
+      <div class="prose" style="margin-top: 32px;">
+        <h2>Do Space Heaters Use a Lot of Electricity?</h2>
+        <p>Compared with other plug-in loads, yes. A 1500W heater on high draws about ten times a typical refrigerator's running draw and keeps drawing it for as long as it runs — that combination of high watts and long hours is what makes the monthly kWh large. The honest comparison, though, is against the alternative: heating one occupied room at 1.5 kWh per hour while turning the whole-house system down usually uses less energy than heating every room. Running the space heater <em>and</em> leaving central heat unchanged just adds the 360 kWh a month on top.</p>
+        <h3>Why the Nameplate Watts Are the Whole Story</h3>
+        <p>Electric resistance heat converts essentially all incoming electricity into heat, so there is no efficiency rating to hide behind: a 1500W ceramic heater, oil-filled radiator and fan heater all use 1.5 kWh per hour on high. What differs is how the heat is delivered and how well the thermostat cycles. The US Energy Information Administration's overview of <a href="https://www.eia.gov/energyexplained/use-of-energy/electricity-use-in-homes.php" target="_blank" rel="noopener noreferrer">electricity use in homes</a> puts space heating among the largest residential end uses, which is why hours run matter more than heater type.</p>
+        <h3>Amps, Circuits and Continuous Load</h3>
+        <p>A 1500W heater draws 12.5A at 120V — most of a 15A circuit's continuous capacity under the NEC 80% rule — so it should not share the circuit with another large load, and extension cords are a poor idea. At 220V the same heater draws about 6.8A. Size the circuit with the <a href="/electrical/">watts to amps calculator</a>, convert a measured current to billed units with the <a href="/amps-to-units/">amps to units calculator</a>, and see where a heater ranks against other loads in the <a href="/appliance-electricity-chart/">appliance electricity chart</a>. Our companion guide, <a href="/blog/space-heater-running-cost-guide/">what a space heater costs to run</a>, walks through reading your own bill rate.</p>
+      </div>
+
+      <h2 style="margin-top: 32px;">Space Heater Electricity FAQs</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How much electricity does a space heater use?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>kWh = watts × hours ÷ 1,000. A 1500W heater on high uses <strong>1.5 kWh per hour</strong>, 12 kWh in 8 hours, 360 kWh a month at 8 hours a day. The 750W setting uses half.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Do space heaters use a lot of electricity?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>Yes relative to most appliances — 1.5 units every hour on high adds up over long runs. Heating one room while turning central heat down can still save energy overall.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How many units does a 1500W heater use per hour?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p><strong>1.5 units per hour</strong> (1 unit = 1 kWh). Four hours is 6 units; eight hours is 12 units.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Does a thermostat reduce electricity use?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>Yes — once the room reaches temperature the element cycles off part of the time, so average draw drops below nameplate watts. Halve the hours in the calculator if yours cycles about half the time.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How many amps does a 1500W space heater draw?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>12.5A at 120V, about 6.8A at 220V, 6.25A at 240V (amps = watts ÷ volts). Check circuit sizing in the <a href="/electrical/">watts to amps calculator</a>.</p></div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="sidebar-card accent-top">
+        <h3 class="sidebar-title">Quick Answer</h3>
+        <div class="prose" style="font-size:12px">
+          <p>1500W = <strong>1.5 kWh/hour</strong> · 750W = <strong>0.75 kWh/hour</strong>.</p>
+          <p>8 h/day for 30 days: <strong>360 kWh</strong> on high, <strong>180 kWh</strong> on low.</p>
+        </div>
+      </div>
+      <div class="sidebar-card accent-top" style="margin-top:16px">
+        <h3 class="sidebar-title">Related Electrical Tools</h3>
+        <div class="prose" style="font-size:12px">
+          <p><a href="/appliance-electricity-chart/">Appliance electricity chart</a> — what uses the most electricity at home.</p>
+          <p><a href="/amps-to-units/">Amps to units calculator</a> for billed units from measured amps.</p>
+          <p><a href="/electrical/">Watts to amps calculator &amp; AWG guide</a> for circuit sizing.</p>
+          <p><a href="/blog/space-heater-running-cost-guide/">Space heater running-cost guide</a>.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>

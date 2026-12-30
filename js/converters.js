@@ -175,6 +175,49 @@ function calcAmpsUnits() {
     v + ' × ' + a + ' × ' + pf + ' × ' + hours + ' ÷ 1,000 = ' + fmt(perDay, 2) + ' units/day';
 }
 
+
+/* ── SPACE HEATER ELECTRICITY ── */
+function shPreset() {
+  const sel = document.getElementById('sh-preset');
+  if (!sel) return;
+  if (sel.value !== 'custom') document.getElementById('sh-watts').value = sel.value;
+  calcSpaceHeater();
+}
+function calcSpaceHeater() {
+  const elW = document.getElementById('sh-watts');
+  if (!elW) return;
+  const w = Math.max(parseFloat(elW.value) || 0, 0);
+  const hours = Math.max(parseFloat(document.getElementById('sh-hours').value) || 0, 0);
+  const days = Math.max(parseFloat(document.getElementById('sh-days').value) || 0, 0);
+  const priceRaw = document.getElementById('sh-price').value;
+  const price = priceRaw === '' ? null : Math.max(parseFloat(priceRaw) || 0, 0);
+  const perHour = w / 1000, perDay = perHour * hours, total = perDay * days;
+  const fmt = (n, d) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  document.getElementById('sh-result-n').textContent = fmt(perDay, 2);
+  let eq = fmt(w, 0) + 'W = ' + fmt(perHour, 2) + ' kWh/hour · ' + fmt(total, 2) + ' kWh in ' + days + ' days';
+  if (price !== null) eq += ' · cost ' + fmt(total * price, 2) + ' at ' + price + '/kWh';
+  document.getElementById('sh-result-eq').textContent = eq;
+  document.getElementById('sh-formula').textContent = fmt(w, 0) + ' × ' + hours + ' ÷ 1,000 = ' + fmt(perDay, 2) + ' kWh/day';
+}
+
+/* ── APPLIANCE KWH ── */
+function calcAppliance() {
+  const elW = document.getElementById('ap-watts');
+  if (!elW) return;
+  const w = Math.max(parseFloat(elW.value) || 0, 0);
+  const hours = Math.max(parseFloat(document.getElementById('ap-hours').value) || 0, 0);
+  const days = Math.max(parseFloat(document.getElementById('ap-days').value) || 0, 0);
+  const priceRaw = document.getElementById('ap-price').value;
+  const price = priceRaw === '' ? null : Math.max(parseFloat(priceRaw) || 0, 0);
+  const perDay = w * hours / 1000, total = perDay * days;
+  const fmt = (n, d) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  document.getElementById('ap-result-n').textContent = fmt(total, 2);
+  let eq = fmt(w, 0) + 'W × ' + hours + ' h/day = ' + fmt(perDay, 2) + ' kWh/day';
+  if (price !== null) eq += ' · cost ' + fmt(total * price, 2) + ' at ' + price + '/kWh';
+  document.getElementById('ap-result-eq').textContent = eq;
+  document.getElementById('ap-formula').textContent = fmt(w, 0) + ' × ' + hours + ' × ' + days + ' ÷ 1,000 = ' + fmt(total, 2) + ' kWh';
+}
+
 /* ── ELECTRICAL ── */
 function calcElec() {
   const elWatts = document.getElementById('e-watts');
@@ -436,6 +479,8 @@ window.addEventListener('DOMContentLoaded', () => {
   if (document.getElementById('w-from')) calcWeight();
   if (document.getElementById('e-watts')) calcElec();
   if (document.getElementById('au-amps')) calcAmpsUnits();
+  if (document.getElementById('sh-watts')) calcSpaceHeater();
+  if (document.getElementById('ap-watts')) calcAppliance();
   if (document.getElementById('vd-len')) calcVD();
   if (document.getElementById('t-from')) calcTemp();
   if (document.getElementById('tr-from')) calcTorque();
