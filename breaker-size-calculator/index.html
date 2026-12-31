@@ -1,0 +1,188 @@
+---
+layout: base.njk
+title: "Breaker Size Calculator — Watts/Amps to Breaker Size (NEC 125% Rule) | TradeConvert"
+description: "Size a circuit breaker from load watts or amps and voltage, with the NEC 210.20 continuous-load 125% rule, standard breaker sizes (240.6) and copper wire pairing. Example: 7,200W EV charger at 240V needs a 40A breaker."
+keywords: "breaker size calculator, what size breaker do i need, circuit breaker size calculator, breaker sizing, continuous load 125% rule, standard breaker sizes"
+og_title: "Breaker Size Calculator — NEC 125% Continuous-Load Rule"
+og_description: "Load watts or amps + voltage + continuous or not = minimum breaker rating, next standard size, and matching copper wire."
+breadcrumbs:
+  - name: Electrical
+    url: "/electrical/"
+  - name: Breaker Size Calculator
+    url: "/breaker-size-calculator/"
+---
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "TradeConvert Breaker Size Calculator",
+"applicationCategory": "BusinessApplication",
+"operatingSystem": "Web Browser",
+"url": "https://tradeconvert.pro/breaker-size-calculator/",
+"description": "Calculate minimum circuit breaker size from load watts or amps and voltage, applying the NEC 210.20 continuous-load 125 percent rule and rounding up to a standard rating.",
+"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What size breaker do I need?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Divide load watts by voltage to get amps. If the load runs 3 hours or more it is continuous, so multiply those amps by 1.25 (NEC 210.20), then round up to the next standard breaker size in NEC 240.6(A): 15, 20, 25, 30, 35, 40, 45, 50, 60 A and up. Example: a 7,200W EV charger at 240V draws 30A; continuous, 30 x 1.25 = 37.5A, so it needs a 40A breaker." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the NEC 125% rule for breakers?",
+      "acceptedAnswer": { "@type": "Answer", "text": "NEC 210.20(A) requires the overcurrent device rating to be at least the noncontinuous load plus 125% of the continuous load (a load expected to run at maximum current for 3 hours or more, per Article 100). NEC 210.19(A)(1) applies the same factor to the conductors. It is the same as loading a standard breaker to no more than 80% of its rating with continuous load." }
+    },
+    {
+      "@type": "Question",
+      "name": "What wire size goes with a 20 amp breaker?",
+      "acceptedAnswer": { "@type": "Answer", "text": "12 AWG copper minimum. NEC 240.4(D) caps small conductors: 14 AWG copper at 15A, 12 AWG at 20A and 10 AWG at 30A, regardless of the higher ampacity in the 90C column of Table 310.16. A 30A breaker needs 10 AWG copper, 40A needs 8 AWG, and 60A needs 6 AWG (75C terminations, no derating)." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I put a bigger breaker on existing wire?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The breaker protects the wire, so its rating must not exceed what the conductor can carry (with the small-conductor caps of NEC 240.4(D) and any derating). If a breaker trips on a legitimate load, the fix is a new circuit with larger wire and breaker together, not a larger breaker alone." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a space heater a continuous load?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Electric space heating is treated as continuous in practice because it can run at full current for 3 hours or more. A 1500W heater at 120V draws 12.5A; at 125% that is 15.6A, which is why it effectively wants a 20A circuit to itself rather than sharing a 15A circuit." }
+    }
+  ]
+}
+</script>
+<script src="/js/converters.js"></script>
+
+<main class="site-wrapper">
+  <section class="page-hero">
+    <h1>Breaker Size Calculator — NEC 125% Continuous-Load Rule</h1>
+    <p class="hero-desc">From load watts or amps and voltage to the minimum breaker rating, the next standard size, and the copper wire that pairs with it.</p>
+  </section>
+
+  <div class="answer-capsule">
+    <p>Breaker size = <strong>load amps, × 1.25 if the load is continuous</strong> (runs 3+ hours, NEC 210.20), rounded <strong>up</strong> to the next standard size (NEC 240.6). Worked example: a <strong>7,200W EV charger at 240V draws 30A; continuous, 30 × 1.25 = 37.5A, so it needs a 40A breaker</strong> on 8 AWG copper.</p>
+  </div>
+
+  <div class="content-grid">
+    <section>
+      <article class="tool-card">
+        <header class="tool-card-header">
+          <h2 class="tool-card-title">Breaker Size Calculator</h2>
+          <div class="tool-card-sub">Amps = Watts ÷ Volts · Continuous × 1.25 · Round up to standard size</div>
+        </header>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px">
+          <div class="input-group">
+            <label class="input-label" for="bk-watts">Load Watts</label>
+            <input data-agent-input="bk-watts" aria-label="Input field for Load Watts" class="input-field" id="bk-watts" type="number" value="7200" step="any" min="0" oninput="calcBreaker()">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="bk-amps">…or Load Amps (overrides watts)</label>
+            <input data-agent-input="bk-amps" aria-label="Input field for Load Amps" class="input-field" id="bk-amps" type="number" value="" step="any" min="0" placeholder="leave blank to use watts" oninput="calcBreaker()">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="bk-volts">Voltage</label>
+            <select class="unit-select" id="bk-volts" aria-label="Select Voltage" onchange="calcBreaker()">
+              <option value="120">120V</option>
+              <option value="208">208V</option>
+              <option value="220">220V</option>
+              <option value="240" selected>240V</option>
+              <option value="277">277V</option>
+              <option value="480">480V</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="bk-type">Load Type</label>
+            <select class="unit-select" id="bk-type" aria-label="Select Load Type" onchange="calcBreaker()">
+              <option value="continuous" selected>Continuous (3+ hours)</option>
+              <option value="noncontinuous">Noncontinuous</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-display">
+          <span class="result-number" id="bk-result-n" aria-live="polite" role="status" data-agent-output="bk-result-n" aria-label="Output calculation result for breaker size">40</span>
+          <span class="result-unit">A Breaker</span>
+          <div class="result-eq" id="bk-result-eq" aria-live="polite" role="status" data-agent-output="bk-result-eq" aria-label="Output calculation result for breaker sizing breakdown">30.0A load × 1.25 = 37.5A minimum → 40A standard · 8 AWG copper</div>
+        </div>
+        <div class="formula-box">
+          <div class="formula-label">Minimum rating = noncontinuous amps + 1.25 × continuous amps</div>
+          <div class="formula-text" id="bk-formula">7200W ÷ 240V = 30.0A · 30.0 × 1.25 = 37.5A → next standard size 40A</div>
+        </div>
+      </article>
+
+      <h2 style="margin-top: 32px;">Standard Breaker Sizes &amp; Wire Pairing</h2>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead><tr><th>Breaker</th><th>Max Continuous Load (80%)</th><th>Min Copper Wire (THHN, 75°C)</th><th>Min NM-B Copper (60°C)</th></tr></thead>
+          <tbody>
+            <tr><td>15A</td><td class="mono">12A</td><td class="mono">14 AWG</td><td class="mono">14 AWG</td></tr>
+            <tr><td>20A</td><td class="mono">16A</td><td class="mono">12 AWG</td><td class="mono">12 AWG</td></tr>
+            <tr><td>25A</td><td class="mono">20A</td><td class="mono">10 AWG</td><td class="mono">10 AWG</td></tr>
+            <tr><td>30A</td><td class="mono">24A</td><td class="mono">10 AWG</td><td class="mono">10 AWG</td></tr>
+            <tr><td>35A</td><td class="mono">28A</td><td class="mono">8 AWG</td><td class="mono">8 AWG</td></tr>
+            <tr><td>40A</td><td class="mono">32A</td><td class="mono">8 AWG</td><td class="mono">8 AWG</td></tr>
+            <tr><td>45A</td><td class="mono">36A</td><td class="mono">8 AWG</td><td class="mono">6 AWG</td></tr>
+            <tr><td>50A</td><td class="mono">40A</td><td class="mono">8 AWG</td><td class="mono">6 AWG</td></tr>
+            <tr><td>60A</td><td class="mono">48A</td><td class="mono">6 AWG</td><td class="mono">6 AWG *</td></tr>
+          </tbody>
+          <caption>Standard ratings per NEC 240.6(A) (10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100A …). Wire minima from NEC Table 310.16 with the 240.4(D) small-conductor caps (14 AWG→15A, 12 AWG→20A, 10 AWG→30A), before ambient/bundling derating. * 6 AWG NM-B ampacity is 55A in the 60°C column; a 60A breaker is the next standard size up under 240.4(B) where its conditions are met, and the load must still not exceed 55A.</caption>
+        </table>
+      </div>
+
+      <div class="prose" style="margin-top: 32px;">
+        <h2>How Breaker Sizing Actually Works</h2>
+        <p>Three steps, in order. <strong>First, load amps:</strong> watts ÷ volts for a single-phase resistive load (use the nameplate amps instead when the equipment gives them — motors and HVAC have their own rules in Articles 430 and 440). <strong>Second, the continuous-load factor:</strong> if maximum current is expected to continue for 3 hours or more, the load is continuous (Article 100) and both the breaker (210.20(A)) and the conductors (210.19(A)(1)) are sized at 125% of it, plus 100% of any noncontinuous load. <strong>Third, round up</strong> to a standard rating from 240.6(A) — there is no 37.5A breaker, so the 7,200W charger lands on 40A.</p>
+        <h3>Why 125% and 80% Are the Same Rule</h3>
+        <p>Sizing at 125% of a continuous load is identical to loading the breaker to at most 80% of its rating (1 ÷ 1.25 = 0.80), which is why you will hear both numbers. The margin is thermal: a standard breaker and its terminations are not listed to carry full rating indefinitely. The exception is an assembly, including the breaker, listed for operation at 100% of its rating — rare in residential panels. The NEC itself is <a href="https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70" target="_blank" rel="noopener noreferrer">NFPA 70, published by the National Fire Protection Association</a>; the edition that governs your job is the one your jurisdiction has adopted, so confirm section numbers against that edition.</p>
+        <h3>What This Calculator Does Not Do</h3>
+        <p>It sizes one branch circuit from one load. It does not do Article 220 load calculations for a whole panel, motor branch circuits (430), air-conditioning nameplate MCA/MOCP (440), welder duty cycle (630), or conductor derating for ambient temperature and bundling (310.15) — each of those can push the wire, and sometimes the breaker, a size up. Long runs add a separate check: run the <a href="/voltage-drop/">voltage drop calculator</a> before finalizing wire size, and check how many conductors fit with the <a href="/conduit-fill/">conduit fill chart and calculator</a>. Convert watts and amps generally in the <a href="/electrical/">watts to amps calculator</a>, and see the worked examples in our <a href="/blog/breaker-size-calculator-guide/">breaker sizing guide</a>.</p>
+      </div>
+
+      <h2 style="margin-top: 32px;">Breaker Size FAQs</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>What size breaker do I need?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>Amps = watts ÷ volts; × 1.25 if continuous; round up to a standard size. 7,200W at 240V = 30A continuous → 37.5A minimum → <strong>40A breaker</strong>.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>What is the NEC 125% rule?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>NEC 210.20(A): breaker rating ≥ noncontinuous load + 125% of continuous load (3+ hours). Same as the 80% rule. Conductors get the same factor under 210.19(A)(1).</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>What wire goes with a 20A breaker?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p><strong>12 AWG copper</strong> minimum (240.4(D) cap). 15A→14 AWG, 30A→10 AWG, 40A→8 AWG, 60A→6 AWG, before derating.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Can I put a bigger breaker on existing wire?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>No — the breaker protects the wire. Upsizing the breaker alone removes that protection. A bigger load needs larger wire and breaker together.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Is a space heater a continuous load?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>Effectively yes. 1500W at 120V = 12.5A, × 1.25 = 15.6A — it wants a 20A circuit to itself. See the <a href="/space-heater-electricity-use/">space heater electricity calculator</a> for running use.</p></div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="sidebar-card accent-top">
+        <h3 class="sidebar-title">Quick Answer</h3>
+        <div class="prose" style="font-size:12px">
+          <p>Continuous load: breaker ≥ <strong>1.25 × load amps</strong>, rounded up to a standard size.</p>
+          <p>7,200W EV charger, 240V: 30A × 1.25 = 37.5A → <strong>40A breaker, 8 AWG copper</strong>.</p>
+        </div>
+      </div>
+      <div class="sidebar-card accent-top" style="margin-top:16px">
+        <h3 class="sidebar-title">Related Electrical Tools</h3>
+        <div class="prose" style="font-size:12px">
+          <p><a href="/electrical/">Watts to amps calculator &amp; AWG guide</a>.</p>
+          <p><a href="/voltage-drop/">Voltage drop calculator</a> for long runs.</p>
+          <p><a href="/conduit-fill/">Conduit fill chart &amp; calculator</a> (EMT/PVC).</p>
+          <p><a href="/kwh-calculator/">kWh calculator</a> for energy and running cost.</p>
+          <p><a href="/blog/breaker-size-calculator-guide/">Breaker sizing guide</a> with worked examples.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>

@@ -1,10 +1,10 @@
 ---
 layout: base.njk
-title: "NEC Conduit Fill & Sizing Calculator for Electricians"
-description: "Calculate NEC conduit fill and trade sizing for electrical wire runs. Instant conductor capacity checks on desktop and mobile."
-keywords: "conduit fill calculator, conduit capacity estimator, emt conduit fill, wire area calculator, electrical conduit size chart, nec conduit fill table"
-og_title: "NEC Conduit Fill & Sizing Calculator for Electricians"
-og_description: "Calculate NEC conduit fill and trade sizing for electrical wire runs. Instant conductor capacity checks on desktop and mobile."
+title: "Conduit Fill Chart & Calculator — EMT & PVC Wire Counts (NEC 40% Fill) | TradeConvert"
+description: "Conduit fill chart for EMT and PVC Schedule 40 at the NEC 40% fill limit: how many 14/12/10/8/6 AWG THHN conductors fit each trade size, plus a fill calculator. 3/4 inch EMT holds 16 x 12 AWG; PVC holds 15."
+keywords: "conduit fill chart, conduit fill calculator, emt conduit fill chart, pvc conduit fill chart, how many wires in conduit, nec conduit fill table"
+og_title: "Conduit Fill Chart & Calculator — EMT & PVC (NEC 40% Fill)"
+og_description: "EMT and PVC Schedule 40 conductor counts at 40% fill, NEC Chapter 9 Tables 1/4/5, with a live fill calculator."
 breadcrumbs:
   - name: Electrical
   - name: Conduit Fill
@@ -46,7 +46,7 @@ breadcrumbs:
     {
       "@type": "Question",
       "name": "Can I mix wire sizes in one conduit?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add up the cross-sectional area of every conductor from NEC Chapter 9, Table 5, and check the total against the usable area (Table 4 area times the Table 1 limit). This calculator handles one wire size at a time; mixed-conductor runs need the sum done by hand." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add up the cross-sectional area of every conductor from NEC Chapter 9, Table 5, and check the total against the usable area (Table 4 area times the Table 1 limit). Use the mixed wire sizes calculator on this page to sum the areas for you." }
     },
     {
       "@type": "Question",
@@ -67,10 +67,10 @@ breadcrumbs:
   "@type": "WebPage",
   "@id": "https://tradeconvert.pro/conduit-fill/",
   "url": "https://tradeconvert.pro/conduit-fill/",
-  "name": "Conduit Fill Calculator (NEC 2026) | TradeConvert",
-  "description": "Calculate maximum conductor fill capacity inside electrical conduit according to NEC Chapter 9 limits.",
+  "name": "Conduit Fill Chart & Calculator — EMT & PVC (NEC) | TradeConvert",
+  "description": "Conduit fill chart for EMT and PVC Schedule 40 plus calculator, per NEC Chapter 9 Tables 1, 4 and 5.",
   "inLanguage": "en",
-  "dateModified": "2026-12-05"
+  "dateModified": "2026-12-31"
 }
 </script>
 
@@ -205,8 +205,8 @@ breadcrumbs:
 
 <header class="tc2-head">
   <p class="tc2-eyebrow">TradeConvert · Electrical · NEC 2026</p>
-  <h1 class="tc2-h1">Conduit Fill Calculator — NEC Wire Capacity Estimator</h1>
-  <p class="tc2-lede">Calculate wire capacities and conduit sizing ratios. Ensures safe, code-compliant spacing within standard electrical raceways.</p>
+  <h1 class="tc2-h1">Conduit Fill Chart &amp; Calculator — EMT &amp; PVC Wire Counts</h1>
+  <p class="tc2-lede">How many THHN conductors fit each EMT and PVC Schedule 40 trade size at the NEC 40% fill limit — chart first, calculator below. Jump to the <a href="#tc2-capacity">EMT chart</a> or the <a href="#tc2-pvc-chart">PVC chart</a>.</p>
   <div class="tc2-themes" role="group" aria-label="Page theme">
     <span class="tc2-themes-label">Theme</span>
     <button type="button" class="tc2-theme-btn" data-tc-theme="ember" aria-pressed="true"><span class="tc2-swatch" style="background:linear-gradient(135deg,#232323 50%,#C75B2A 50%)"></span>Charcoal &amp; Orange</button>
@@ -399,6 +399,26 @@ calcMixed();
   <p class="tc2-table-note">* NEC Table C.1 lists 45 wires for 1-1/4″ EMT × 12 AWG THHN; the rounded-area division (0.598 ÷ 0.0133 = 44.96) rounds down to 44 — the published table governs, and this calculator uses 45.</p>
 </section>
 
+<section aria-labelledby="tc2-pvc-chart">
+  <h2 id="tc2-pvc-chart">PVC Schedule 40 conduit fill chart (40% fill rule)</h2>
+  <p>PVC Schedule 40 has a thicker wall than EMT, so at the same trade size it holds fewer conductors: ¾″ PVC holds <strong>15 × 12 AWG THHN</strong> where ¾″ EMT holds 16. Schedule 80 PVC is tighter still — always use the row for the exact raceway type. How the counts are derived is explained in our <a href="/blog/conduit-fill-chart-guide/">conduit fill chart guide</a>.</p>
+  <div class="tc2-table-wrap">
+    <table class="tc2-table" id="tc-pvc-capacity-table">
+      <caption>Table 1b — Maximum THHN copper conductors in PVC Schedule 40 at 40% fill (NEC Chapter 9, Tables 4 &amp; 5)<small>Checked Dec 2026 · Usable area = total internal area × 40%; max wires = usable area ÷ conductor area, rounded down</small></caption>
+      <thead><tr><th>Conduit size (PVC Sch 40)</th><th>Total area</th><th>Usable area (40%)</th><th>Max 14 AWG</th><th>Max 12 AWG</th><th>Max 10 AWG</th><th>Max 8 AWG</th><th>Max 6 AWG</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Conduit size (PVC Sch 40)"><strong>1/2″ PVC</strong></td><td data-label="Total area" class="mono">0.285 in²</td><td data-label="Usable area (40%)" class="mono">0.114 in²</td><td data-label="Max 14 AWG" class="mono">11 wires</td><td data-label="Max 12 AWG" class="mono">8 wires</td><td data-label="Max 10 AWG" class="mono">5 wires</td><td data-label="Max 8 AWG" class="mono">3 wires</td><td data-label="Max 6 AWG" class="mono">2 wires</td></tr>
+        <tr><td data-label="Conduit size (PVC Sch 40)"><strong>3/4″ PVC</strong></td><td data-label="Total area" class="mono">0.508 in²</td><td data-label="Usable area (40%)" class="mono">0.203 in²</td><td data-label="Max 14 AWG" class="mono">20 wires</td><td data-label="Max 12 AWG" class="mono">15 wires</td><td data-label="Max 10 AWG" class="mono">9 wires</td><td data-label="Max 8 AWG" class="mono">5 wires</td><td data-label="Max 6 AWG" class="mono">4 wires</td></tr>
+        <tr><td data-label="Conduit size (PVC Sch 40)"><strong>1″ PVC</strong></td><td data-label="Total area" class="mono">0.832 in²</td><td data-label="Usable area (40%)" class="mono">0.333 in²</td><td data-label="Max 14 AWG" class="mono">34 wires</td><td data-label="Max 12 AWG" class="mono">25 wires</td><td data-label="Max 10 AWG" class="mono">15 wires</td><td data-label="Max 8 AWG" class="mono">9 wires</td><td data-label="Max 6 AWG" class="mono">6 wires</td></tr>
+        <tr><td data-label="Conduit size (PVC Sch 40)"><strong>1-1/4″ PVC</strong></td><td data-label="Total area" class="mono">1.453 in²</td><td data-label="Usable area (40%)" class="mono">0.581 in²</td><td data-label="Max 14 AWG" class="mono">59 wires</td><td data-label="Max 12 AWG" class="mono">43 wires</td><td data-label="Max 10 AWG" class="mono">27 wires</td><td data-label="Max 8 AWG" class="mono">15 wires</td><td data-label="Max 6 AWG" class="mono">11 wires</td></tr>
+        <tr><td data-label="Conduit size (PVC Sch 40)"><strong>1-1/2″ PVC</strong></td><td data-label="Total area" class="mono">1.986 in²</td><td data-label="Usable area (40%)" class="mono">0.794 in²</td><td data-label="Max 14 AWG" class="mono">81 wires</td><td data-label="Max 12 AWG" class="mono">59 wires</td><td data-label="Max 10 AWG" class="mono">37 wires</td><td data-label="Max 8 AWG" class="mono">21 wires</td><td data-label="Max 6 AWG" class="mono">15 wires</td></tr>
+        <tr><td data-label="Conduit size (PVC Sch 40)"><strong>2″ PVC</strong></td><td data-label="Total area" class="mono">3.291 in²</td><td data-label="Usable area (40%)" class="mono">1.316 in²</td><td data-label="Max 14 AWG" class="mono">135 wires</td><td data-label="Max 12 AWG" class="mono">98 wires</td><td data-label="Max 10 AWG" class="mono">62 wires</td><td data-label="Max 8 AWG" class="mono">35 wires</td><td data-label="Max 6 AWG" class="mono">25 wires</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tc2-table-note">Counts assume one conductor size, THHN copper, three or more conductors (40% limit). Fill is only one of three checks: conductor derating for bundling (NEC 310.15) and <a href="/voltage-drop/">voltage drop</a> can each force a larger wire or raceway, and the <a href="/breaker-size-calculator/">breaker size calculator</a> sizes the overcurrent device for the load. The NEC is <a href="https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70" target="_blank" rel="noopener noreferrer">NFPA 70</a> — confirm values against the edition your jurisdiction enforces.</p>
+</section>
+
 <section aria-labelledby="tc2-areas">
   <h2 id="tc2-areas">Reference areas — NEC Tables 4 &amp; 5</h2>
   <div class="tc2-areas">
@@ -472,7 +492,7 @@ calcMixed();
     <details class="tc2-faq-item"><summary>Does the fill limit change for a single wire?</summary><p>Yes. A single conductor may fill 53% of the conduit, and two conductors 31%. The familiar 40% limit applies only to three or more conductors (NEC Chapter 9, Table 1).</p></details>
     <details class="tc2-faq-item"><summary>What happens if a conduit is overfilled?</summary><p>Overfilled conductors overheat, insulation degrades and can fail, pulls become hard enough to tear insulation, and the installation fails inspection. Size up the conduit or split the run.</p></details>
   </div>
-  <p class="tc2-updated">Last reviewed: <time datetime="2026-12-05">5 December 2026</time> · Sources: NEC Chapter 9, Tables 1, 4, 5 and Table C.1. This page is a calculator, not a code book — always confirm with the NEC edition your jurisdiction enforces and your local inspector.</p>
+  <p class="tc2-updated">Last reviewed: <time datetime="2026-12-31">31 December 2026</time> · Sources: NEC Chapter 9, Tables 1, 4, 5 and Table C.1. This page is a calculator, not a code book — always confirm with the NEC edition your jurisdiction enforces and your local inspector.</p>
 </section>
 
 <div class="tc2-sticky" aria-hidden="true"><span id="tc-sticky-pct">22.5% fill</span><span id="tc-sticky-chip" class="tc2-chip tc2-chip-pass">✔ PASS</span></div>

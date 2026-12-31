@@ -1,0 +1,67 @@
+---
+layout: base.njk
+title: "Conduit Fill Chart Guide: EMT vs PVC, 40% Fill and Conductor Counts"
+description: "How to read a conduit fill chart: NEC Chapter 9 Table 1 limits, EMT vs PVC Schedule 40 areas, and worked conductor counts — 3/4 inch EMT holds 16 x 12 AWG THHN, 3/4 inch PVC holds 15."
+keywords: "conduit fill chart guide, emt vs pvc conduit fill, nec chapter 9, how many wires in conduit"
+og_title: "Conduit Fill Chart Guide: EMT vs PVC at 40% Fill"
+og_description: "NEC Chapter 9 fill limits, why PVC holds fewer conductors than EMT at the same trade size, and worked counts."
+breadcrumbs:
+  - name: Blog
+    url: "/blog/"
+  - name: Guide
+    url: "/blog/conduit-fill-chart-guide/"
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Conduit Fill Chart Guide: EMT vs PVC, 40% Fill and Conductor Counts",
+  "description": "How to read a conduit fill chart: NEC Chapter 9 Table 1 limits, EMT vs PVC Schedule 40 areas, and worked conductor counts.",
+  "author": { "@type": "Organization", "name": "TradeConvert Experts" },
+  "publisher": { "@type": "Organization", "name": "TradeConvert", "logo": { "@type": "ImageObject", "url": "https://tradeconvert.pro/assets/logo.png" } },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://tradeconvert.pro/blog/conduit-fill-chart-guide/" },
+  "datePublished": "2026-12-31"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many 12 AWG wires fit in 3/4 inch conduit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In EMT, 16 x 12 AWG THHN at the 40% fill limit. In PVC Schedule 40, 15 — PVC has a thicker wall, so its internal area at the same trade size is smaller (0.508 vs 0.533 square inches)." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does PVC conduit hold fewer wires than EMT?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, at the same trade size. NEC Chapter 9 Table 4 internal areas: 1/2 inch EMT 0.304 vs PVC Schedule 40 0.285 square inches; 1 inch EMT 0.864 vs PVC 0.832. Always use the row for the exact raceway type, and Schedule 80 PVC is tighter still." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 40% conduit fill rule?",
+      "acceptedAnswer": { "@type": "Answer", "text": "NEC Chapter 9 Table 1: one conductor may fill 53% of a conduit, two conductors 31%, and three or more 40%. A nipple 24 inches or shorter may fill 60% under Note 4." }
+    }
+  ]
+</script>
+<main class="site-wrapper">
+<section class="page-hero"><h1>Conduit Fill Chart Guide: EMT vs PVC at 40% Fill</h1><p class="hero-desc">Same trade size does not mean same room inside. Reading the chart by raceway type.</p></section>
+<div class="content-grid"><section><div class="prose">
+
+<p>The full EMT and PVC conductor-count tables live on our <a href="/conduit-fill/">conduit fill chart and calculator</a>. This guide explains how those numbers are derived, so you can check any row by hand and spot the chart errors that circulate online.</p>
+<h2>The Three NEC Tables Behind Every Chart</h2>
+<p>Chapter 9 of the NEC does all the work. <strong>Table 1</strong> sets the fill limit by conductor count: 53% for one conductor, 31% for two, <strong>40% for three or more</strong>, and 60% for a nipple 24 inches or shorter (Note 4). <strong>Table 4</strong> gives each raceway's internal area by type and trade size. <strong>Table 5</strong> gives each conductor's area including insulation — 12 AWG THHN is 0.0133 in². Maximum count = usable area (Table 4 × Table 1 limit) ÷ conductor area (Table 5), rounded down. The NEC is <a href="https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70" target="_blank" rel="noopener noreferrer">NFPA 70</a>; confirm against the edition your jurisdiction enforces.</p>
+<h2>EMT vs PVC: Why the Counts Differ</h2>
+<p>Trade size is a label, not a measurement. PVC Schedule 40 has a thicker wall than EMT, so at every trade size its internal area is smaller: ¾″ EMT is 0.533 in² against PVC's 0.508 in², and 1″ EMT is 0.864 in² against 0.832 in². At 40% fill that is the difference between <strong>16 and 15 × 12 AWG THHN in ¾″ conduit</strong>, and between 26 and 25 in 1″. Schedule 80 PVC, with a thicker wall again, holds fewer still — a chart that does not name the raceway type is guessing. Grounding conductors count toward fill; the equipment grounding conductor is a conductor in the raceway like any other for area purposes.</p>
+<h2>Fill Is Not Ampacity</h2>
+<p>Passing the fill chart does not mean the conductors can carry their table ampacity: more than three current-carrying conductors in a raceway triggers adjustment factors under NEC 310.15, and ambient temperature correction applies on top. Fill, derating and voltage drop are three separate checks — size the breaker and wire with the <a href="/breaker-size-calculator/">breaker size calculator</a>, check the run length with the <a href="/voltage-drop/">voltage drop calculator</a>, and only then confirm the bundle fits. When a pull is long or bendy, sizing the conduit up one trade size is cheap insurance even when the chart says the smaller size passes.</p>
+
+<h2>FAQs</h2>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>How many 12 AWG wires in ¾″ conduit?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p><strong>16 in EMT, 15 in PVC Schedule 40</strong> (THHN, 40% fill). PVC's thicker wall leaves less internal area at the same trade size.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Does PVC hold fewer wires than EMT?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>Yes — ½″: 0.285 vs 0.304 in²; 1″: 0.832 vs 0.864 in² (NEC Chapter 9 Table 4). Schedule 80 PVC is tighter still.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>What is the 40% rule?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>Three or more conductors may fill 40% of the conduit (Table 1). One conductor 53%, two 31%, short nipples 60%.</p></div></div>
+</div></section>
+<aside class="sidebar"><div class="sidebar-card accent-top"><h3 class="sidebar-title">TradeConvert</h3><div class="prose" style="font-size:12px"><p>Free calculators for the building trades — verified formulas, no sign-up.</p><p><a href="/conduit-fill/">Conduit fill chart &amp; calculator</a> · <a href="/breaker-size-calculator/">Breaker size calculator</a></p></div></div></aside>
+</div>
+</main>

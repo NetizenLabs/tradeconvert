@@ -38,10 +38,13 @@ TradeConvert is a high-precision reference suite designed for contractors, elect
 - **Fence Calculator**: `/fence-calculator` (posts, panels/pickets, rails, post concrete)
 - **Space Heater Electricity**: `/space-heater-electricity-use` (750/1500W presets, kWh per hour/day/month; 1500W = 1.5 units/hour)
 - **Appliance Electricity Chart**: `/appliance-electricity-chart` (typical assumed watts, kWh/month, central AC, cooler vs AC)
-- **Guides**: `/blog/how-many-tons-in-a-cubic-yard-guide`, `/blog/baluster-spacing-layout-guide`, `/blog/fence-materials-calculator-guide`, `/blog/space-heater-running-cost-guide`, `/blog/appliance-electricity-use-guide`
+- **Breaker Size Calculator**: `/breaker-size-calculator` (watts/amps + voltage, NEC 210.20 continuous 125% rule, standard sizes + wire pairing; 7200W EV at 240V = 40A breaker)
+- **kWh Calculator**: `/kwh-calculator` (watts to kWh, Ah to kWh, user-entered price per kWh; 1000W x 5h = 5 kWh, 100Ah x 12V = 1.2 kWh)
+- **Conduit Fill Chart**: `/conduit-fill` (EMT and PVC Schedule 40 conductor counts at NEC 40% fill; 3/4in EMT = 16 x 12 AWG THHN, PVC = 15)
+- **Guides**: `/blog/how-many-tons-in-a-cubic-yard-guide`, `/blog/baluster-spacing-layout-guide`, `/blog/fence-materials-calculator-guide`, `/blog/space-heater-running-cost-guide`, `/blog/appliance-electricity-use-guide`, `/blog/breaker-size-calculator-guide`, `/blog/kwh-calculator-guide`, `/blog/conduit-fill-chart-guide`
 
 ## Meta Information
 
 - **Verification**: NIST & SI Standards
 - **Development**: WebToolkit-Pro project
-- **Last updated**: May 15, 2026
+- **Last updated**: December 31, 2026

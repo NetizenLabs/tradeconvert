@@ -1,0 +1,197 @@
+---
+layout: base.njk
+title: "kWh Calculator — Watts to kWh, Ah to kWh & Price per kWh | TradeConvert"
+description: "Calculate kilowatt-hours from watts and hours, amp-hours and volts, or an electric bill: kWh = watts x hours / 1,000, kWh = Ah x V / 1,000. Enter your own price per kWh for cost — no printed rates."
+keywords: "kwh calculator, kwh price calculator, watts to kwh, ah to kwh, amp hours to kwh, electric bill kwh, kilowatt hour calculator"
+og_title: "kWh Calculator — Watts to kWh, Ah to kWh, Cost per kWh"
+og_description: "Watts x hours, amp-hours x volts, and your own price per kWh from your bill. 1,000W for 5 hours = 5 kWh."
+breadcrumbs:
+  - name: Electrical
+    url: "/electrical/"
+  - name: kWh Calculator
+    url: "/kwh-calculator/"
+---
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "TradeConvert kWh Calculator",
+"applicationCategory": "BusinessApplication",
+"operatingSystem": "Web Browser",
+"url": "https://tradeconvert.pro/kwh-calculator/",
+"description": "Calculate kilowatt-hours from watts and hours or amp-hours and volts, with optional user-entered price per kWh for electricity cost.",
+"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate kWh from watts?",
+      "acceptedAnswer": { "@type": "Answer", "text": "kWh = watts x hours / 1,000. A 1,000W appliance running 5 hours uses 5 kWh; a 100W bulb running 10 hours uses 1 kWh. One kilowatt-hour is 1,000 watts used for one hour." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert amp-hours (Ah) to kWh?",
+      "acceptedAnswer": { "@type": "Answer", "text": "kWh = amp-hours x volts / 1,000. A 100Ah battery at 12V stores 100 x 12 / 1,000 = 1.2 kWh nominal; a 200Ah battery at 24V stores 4.8 kWh. Usable energy is less once depth-of-discharge and inverter losses are counted." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does 1 kWh cost?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on your utility and tariff, which is why this calculator asks for your own price per kWh instead of printing one. Find it on your electric bill: divide the variable energy charge by the kWh used, excluding fixed monthly fees. Then cost = kWh x your price per kWh." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many kWh does a home use per day?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Read it off your bill: monthly kWh divided by days in the billing period. To estimate from appliances instead, add up watts x hours / 1,000 for each load — heating, cooling and water heating usually dominate the total." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many kWh does a solar panel produce?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Roughly panel watts x peak sun hours / 1,000 per day before losses: a 400W panel at 5 peak sun hours yields about 2 kWh/day on paper. Real output depends on location, tilt, shading, temperature and inverter losses, so treat that as an upper-bound estimate, not a sizing claim." }
+    }
+  ]
+}
+</script>
+<script src="/js/converters.js"></script>
+
+<main class="site-wrapper">
+  <section class="page-hero">
+    <h1>kWh Calculator — Watts to kWh, Ah to kWh, Price per kWh</h1>
+    <p class="hero-desc">Kilowatt-hours from watts and hours, from battery amp-hours and volts, and what they cost at your own price per kWh.</p>
+  </section>
+
+  <div class="answer-capsule">
+    <p><strong>kWh = watts × hours ÷ 1,000</strong> and <strong>kWh = amp-hours × volts ÷ 1,000</strong>. So 1,000W for 5 hours is <strong>5 kWh</strong>, and a 100Ah 12V battery holds <strong>1.2 kWh</strong> nominal. Cost is kWh × <em>your</em> price per kWh from your bill — rates vary too much to print one here.</p>
+  </div>
+
+  <div class="content-grid">
+    <section>
+      <article class="tool-card">
+        <header class="tool-card-header">
+          <h2 class="tool-card-title">Watts to kWh Calculator</h2>
+          <div class="tool-card-sub">kWh = Watts × Hours ÷ 1,000 · Cost = kWh × Your Price per kWh</div>
+        </header>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px">
+          <div class="input-group">
+            <label class="input-label" for="kwh-watts">Watts</label>
+            <input data-agent-input="kwh-watts" aria-label="Input field for Watts" class="input-field" id="kwh-watts" type="number" value="1000" step="any" min="0" oninput="calcKwh()">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="kwh-hours">Hours per Day</label>
+            <input data-agent-input="kwh-hours" aria-label="Input field for Hours per Day" class="input-field" id="kwh-hours" type="number" value="5" step="any" min="0" max="24" oninput="calcKwh()">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="kwh-days">Days</label>
+            <input data-agent-input="kwh-days" aria-label="Input field for Days" class="input-field" id="kwh-days" type="number" value="30" step="any" min="0" oninput="calcKwh()">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="kwh-price">Your Price per kWh (optional)</label>
+            <input data-agent-input="kwh-price" aria-label="Input field for Price per kWh (optional)" class="input-field" id="kwh-price" type="number" value="" step="any" min="0" placeholder="from your electricity bill" oninput="calcKwh()">
+          </div>
+        </div>
+        <div class="result-display">
+          <span class="result-number" id="kwh-result-n" aria-live="polite" role="status" data-agent-output="kwh-result-n" aria-label="Output calculation result for kWh per day">5.00</span>
+          <span class="result-unit">kWh / Day</span>
+          <div class="result-eq" id="kwh-result-eq" aria-live="polite" role="status" data-agent-output="kwh-result-eq" aria-label="Output calculation result for kWh breakdown">1000W × 5 h = 5.00 kWh/day · 150.00 kWh in 30 days</div>
+        </div>
+        <div class="formula-box">
+          <div class="formula-label">kWh = Watts × Hours ÷ 1,000</div>
+          <div class="formula-text" id="kwh-formula">1000 × 5 ÷ 1,000 = 5.00 kWh/day</div>
+        </div>
+      </article>
+
+      <article class="tool-card" style="margin-top:24px">
+        <header class="tool-card-header">
+          <h2 class="tool-card-title">Amp-Hours (Ah) to kWh Calculator</h2>
+          <div class="tool-card-sub">kWh = Ah × Volts ÷ 1,000 · Battery nominal energy</div>
+        </header>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px">
+          <div class="input-group">
+            <label class="input-label" for="kwh-ah">Amp-Hours (Ah)</label>
+            <input data-agent-input="kwh-ah" aria-label="Input field for Amp-Hours" class="input-field" id="kwh-ah" type="number" value="100" step="any" min="0" oninput="calcKwh()">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="kwh-bvolts">Battery Voltage (V)</label>
+            <input data-agent-input="kwh-bvolts" aria-label="Input field for Battery Voltage" class="input-field" id="kwh-bvolts" type="number" value="12" step="any" min="0" oninput="calcKwh()">
+          </div>
+        </div>
+        <div class="result-display">
+          <span class="result-number" id="kwh-ah-result-n" aria-live="polite" role="status" data-agent-output="kwh-ah-result-n" aria-label="Output calculation result for battery kWh">1.20</span>
+          <span class="result-unit">kWh</span>
+          <div class="result-eq" id="kwh-ah-result-eq" aria-live="polite" role="status" data-agent-output="kwh-ah-result-eq" aria-label="Output calculation result for Ah to kWh breakdown">100Ah × 12V = 1,200Wh = 1.20 kWh nominal</div>
+        </div>
+      </article>
+
+      <h2 style="margin-top: 32px;">Watts to kWh Quick Table</h2>
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead><tr><th>Load</th><th>kWh / Hour</th><th>5 Hours</th><th>8 Hours</th><th>Month (8 h/day × 30)</th></tr></thead>
+          <tbody>
+            <tr><td>100W</td><td class="mono">0.10</td><td class="mono">0.50</td><td class="mono">0.80</td><td class="mono">24 kWh</td></tr>
+            <tr><td>500W</td><td class="mono">0.50</td><td class="mono">2.50</td><td class="mono">4.00</td><td class="mono">120 kWh</td></tr>
+            <tr><td>1000W</td><td class="mono">1.00</td><td class="mono">5.00</td><td class="mono">8.00</td><td class="mono">240 kWh</td></tr>
+            <tr><td>1500W</td><td class="mono">1.50</td><td class="mono">7.50</td><td class="mono">12.00</td><td class="mono">360 kWh</td></tr>
+            <tr><td>2000W</td><td class="mono">2.00</td><td class="mono">10.00</td><td class="mono">16.00</td><td class="mono">480 kWh</td></tr>
+          </tbody>
+          <caption>Assumes the load draws nameplate watts continuously. Cycling loads (fridges, thermostatic heaters, AC) average less — use equivalent full-power hours. Multiply kWh by your price per kWh for cost.</caption>
+        </table>
+      </div>
+
+      <div class="prose" style="margin-top: 32px;">
+        <h2>kW vs kWh, and Reading Your Electric Bill</h2>
+        <p>A kilowatt (kW) is a rate — how fast electricity is being used right now. A kilowatt-hour (kWh) is an amount — that rate sustained over time, and the unit your meter counts and your bill charges for. The US Energy Information Administration's overview of <a href="https://www.eia.gov/energyexplained/use-of-energy/electricity-use-in-homes.php" target="_blank" rel="noopener noreferrer">electricity use in homes</a> is a good plain-language reference for where household kWh go. On the bill itself, separate the fixed monthly fee (which does not change with use) from the per-kWh energy charge; dividing the variable portion by kWh billed gives your real marginal price per kWh for the calculator above. Tiered slabs and time-of-use rates mean the next kWh may cost more than the average — another reason we ask for your rate instead of printing one.</p>
+        <h3>Batteries: Ah Needs Volts</h3>
+        <p>Amp-hours alone do not state energy: 100Ah at 12V is 1.2 kWh, while 100Ah at 48V is 4.8 kWh — four times the energy at the same Ah. That is why battery banks are compared in kWh. Nominal kWh also overstates usable energy: lead-acid banks are typically cycled to about half their nominal capacity, lithium further, and an inverter takes its cut on the way to AC loads. Use the Ah calculator for nominal size, then apply your depth-of-discharge and efficiency honestly.</p>
+        <h3>Solar kWh, Without the Sizing Claims</h3>
+        <p>The same watts × hours arithmetic bounds solar output: panel watts × peak sun hours ÷ 1,000 is an upper-bound daily yield before temperature, shading, soiling and inverter losses. A 400W panel at 5 peak sun hours is 2 kWh/day on paper and less in practice. We deliberately stop there — panel count for a home depends on local irradiance data and a load profile, not a single multiplication.</p>
+        <p>Related tools: convert measured current to billed units with the <a href="/amps-to-units/">amps to units calculator</a>, price a heater specifically with the <a href="/space-heater-electricity-use/">space heater electricity calculator</a>, rank household loads in the <a href="/appliance-electricity-chart/">appliance electricity chart</a>, and size the circuit feeding a load with the <a href="/breaker-size-calculator/">breaker size calculator</a>. The companion <a href="/blog/kwh-calculator-guide/">kWh guide</a> walks through a full bill audit.</p>
+      </div>
+
+      <h2 style="margin-top: 32px;">kWh FAQs</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How do I calculate kWh from watts?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>kWh = watts × hours ÷ 1,000. 1,000W for 5 hours = <strong>5 kWh</strong>; 100W for 10 hours = 1 kWh.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How do I convert Ah to kWh?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>kWh = Ah × volts ÷ 1,000. 100Ah at 12V = <strong>1.2 kWh</strong> nominal; 200Ah at 24V = 4.8 kWh. Usable energy is less after depth-of-discharge and inverter losses.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How much does 1 kWh cost?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>Whatever your tariff says — divide the variable energy charge on your bill by kWh used, excluding fixed fees, and enter that price per kWh above. We do not print a rate.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How many kWh per day does a home use?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>Monthly kWh on your bill ÷ days in the period. Estimating appliance by appliance, heating, cooling and water heating usually dominate.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>How many kWh does a solar panel produce?</span><span class="faq-arrow">▶</span></div>
+        <div class="faq-a"><p>Upper bound: panel watts × peak sun hours ÷ 1,000 per day (400W × 5 h = 2 kWh/day on paper). Real output is lower; that is an estimate, not a sizing claim.</p></div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="sidebar-card accent-top">
+        <h3 class="sidebar-title">Quick Answer</h3>
+        <div class="prose" style="font-size:12px">
+          <p>1,000W × 1 hour = <strong>1 kWh</strong> · 100W × 10 hours = <strong>1 kWh</strong>.</p>
+          <p>100Ah × 12V = <strong>1.2 kWh</strong> nominal battery energy.</p>
+        </div>
+      </div>
+      <div class="sidebar-card accent-top" style="margin-top:16px">
+        <h3 class="sidebar-title">Related Electrical Tools</h3>
+        <div class="prose" style="font-size:12px">
+          <p><a href="/amps-to-units/">Amps to units calculator</a> for billed units from measured amps.</p>
+          <p><a href="/space-heater-electricity-use/">Space heater electricity calculator</a>.</p>
+          <p><a href="/appliance-electricity-chart/">Appliance electricity chart</a> — what uses the most.</p>
+          <p><a href="/breaker-size-calculator/">Breaker size calculator</a> (NEC 125% rule).</p>
+          <p><a href="/blog/kwh-calculator-guide/">kWh guide</a> — auditing your bill.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
