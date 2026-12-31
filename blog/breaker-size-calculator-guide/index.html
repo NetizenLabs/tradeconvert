@@ -1,0 +1,70 @@
+---
+layout: base.njk
+title: "How to Size a Circuit Breaker: Watts to Breaker Size, Worked Examples"
+description: "Size a breaker in three steps: watts to amps, the NEC 210.20 continuous-load 125% rule, then round up to a standard size. Worked examples for an EV charger, space heater and water heater."
+keywords: "how to size a circuit breaker, breaker size calculator guide, watts to breaker size, NEC 210.20, continuous load"
+og_title: "How to Size a Circuit Breaker: Watts to Breaker Size"
+og_description: "Watts to amps, x1.25 for continuous loads, round up to a standard breaker size — with EV charger, heater and water heater examples."
+breadcrumbs:
+  - name: Blog
+    url: "/blog/"
+  - name: Guide
+    url: "/blog/breaker-size-calculator-guide/"
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Size a Circuit Breaker: Watts to Breaker Size, Worked Examples",
+  "description": "Size a breaker in three steps: watts to amps, the NEC 210.20 continuous-load 125% rule, then round up to a standard size.",
+  "author": { "@type": "Organization", "name": "TradeConvert Experts" },
+  "publisher": { "@type": "Organization", "name": "TradeConvert", "logo": { "@type": "ImageObject", "url": "https://tradeconvert.pro/assets/logo.png" } },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://tradeconvert.pro/blog/breaker-size-calculator-guide/" },
+  "datePublished": "2026-12-31"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What breaker size for a 7,200W EV charger at 240V?",
+      "acceptedAnswer": { "@type": "Answer", "text": "40A. The charger draws 30A, EV charging is a continuous load, and 30 x 1.25 = 37.5A rounds up to the next standard size, 40A, on 8 AWG copper." }
+    },
+    {
+      "@type": "Question",
+      "name": "What breaker size for a 4,500W water heater at 240V?",
+      "acceptedAnswer": { "@type": "Answer", "text": "30A. It draws 18.75A; treated as continuous, 18.75 x 1.25 = 23.4A rounds up to 25A minimum, and the standard residential pairing is a 30A breaker on 10 AWG copper." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my breaker trip below its rating?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Standard breakers are thermal-magnetic: sustained load near rating heats the trip element, and a hot panel or neighbouring loaded breakers lower the trip point. That heat behaviour is exactly why continuous loads are sized at 125% under NEC 210.20." }
+    }
+  ]
+}
+</script>
+<main class="site-wrapper">
+<section class="page-hero"><h1>How to Size a Circuit Breaker: Watts to Breaker Size</h1><p class="hero-desc">Three steps, three worked examples, and the mistakes that fail inspection.</p></section>
+<div class="content-grid"><section><div class="prose">
+
+<p>Breaker sizing is not "amps, rounded up." It is amps, adjusted for how long the load runs, then rounded up to a size that actually exists. Run any load through the <a href="/breaker-size-calculator/">breaker size calculator</a> for the number; this guide shows the reasoning so you can sanity-check it.</p>
+<h2>Step 1: Watts to Amps</h2>
+<p>For a single-phase resistive load, <strong>amps = watts ÷ volts</strong>. A 7,200W EV charger at 240V draws 30A. A 1500W space heater at 120V draws 12.5A. A 4,500W water heater at 240V draws 18.75A. If the nameplate states amps, use those instead — and for motors and air conditioning, the nameplate rules in NEC Articles 430 and 440 override this simple division. The <a href="/electrical/">watts to amps calculator</a> covers the general conversion.</p>
+<h2>Step 2: The Continuous-Load 125% Rule</h2>
+<p>A continuous load is one whose maximum current is expected to continue for 3 hours or more (NEC Article 100). EV charging, electric space heat, water heating and commercial lighting all qualify in practice. NEC 210.20(A) requires the breaker rating to be at least the noncontinuous load plus <strong>125% of the continuous load</strong>, and 210.19(A)(1) applies the same factor to conductor ampacity before derating. That is the same rule stated as "load a standard breaker to no more than 80% continuously" — 1 ÷ 1.25 = 0.80. The NEC is <a href="https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70" target="_blank" rel="noopener noreferrer">NFPA 70</a>; your jurisdiction's adopted edition governs.</p>
+<h2>Step 3: Round Up to a Standard Size — and Match the Wire</h2>
+<p>Standard ratings (NEC 240.6(A)) run 15, 20, 25, 30, 35, 40, 45, 50, 60A and up, with no 55A. The three examples land as follows: EV charger 30A × 1.25 = 37.5A → <strong>40A breaker, 8 AWG copper</strong>. Space heater 12.5A × 1.25 = 15.6A → <strong>20A circuit</strong>, which is why a 1500W heater should not share a 15A circuit (its running energy is a separate question — see the <a href="/space-heater-electricity-use/">space heater calculator</a>). Water heater 18.75A × 1.25 = 23.4A → 25A minimum, conventionally installed as <strong>30A on 10 AWG</strong>. Wire minima come from Table 310.16 with the 240.4(D) caps: 14 AWG copper never above 15A, 12 AWG never above 20A, 10 AWG never above 30A.</p>
+<h2>Mistakes That Fail Inspection</h2>
+<p>Putting a larger breaker on existing wire to stop trips — the breaker exists to protect that wire. Forgetting derating: bundled conductors and hot attics reduce ampacity under 310.15, and the 125% factor and derating are separate checks, not multiplied together. Ignoring voltage drop on long runs, which can force a wire size up even when ampacity passes — check with the <a href="/voltage-drop/">voltage drop calculator</a>, and confirm the conductors fit the raceway with the <a href="/conduit-fill/">conduit fill chart</a>. Finally, sizing a whole panel from one load: service and feeder sizing is an Article 220 load calculation, not this three-step branch-circuit method. For the deeper 80% rule discussion, see our earlier <a href="/blog/circuit-breaker-sizing-guide-2026/">NEC circuit breaker sizing guide</a>.</p>
+
+<h2>FAQs</h2>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>What breaker for a 7,200W EV charger at 240V?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>30A load, continuous, × 1.25 = 37.5A → <strong>40A breaker</strong> on 8 AWG copper.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>What breaker for a 4,500W water heater at 240V?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>18.75A × 1.25 = 23.4A minimum; standard install is <strong>30A on 10 AWG copper</strong>.</p></div></div>
+<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span>Why does a breaker trip below its rating?</span><span class="faq-arrow">▶</span></div><div class="faq-a"><p>Thermal trip elements respond to heat: sustained near-rating load, a hot panel and adjacent loaded breakers all lower the trip point — the reason continuous loads get the 125% factor.</p></div></div>
+</div></section>
+<aside class="sidebar"><div class="sidebar-card accent-top"><h3 class="sidebar-title">TradeConvert</h3><div class="prose" style="font-size:12px"><p>Free calculators for the building trades — verified formulas, no sign-up.</p><p><a href="/breaker-size-calculator/">Breaker size calculator</a> · <a href="/conduit-fill/">Conduit fill chart</a></p></div></div></aside>
+</div>
+</main>

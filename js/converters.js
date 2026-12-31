@@ -218,6 +218,54 @@ function calcAppliance() {
   document.getElementById('ap-formula').textContent = fmt(w, 0) + ' × ' + hours + ' × ' + days + ' ÷ 1,000 = ' + fmt(total, 2) + ' kWh';
 }
 
+/* ── BREAKER SIZE ── */
+function calcBreaker() {
+  const elW = document.getElementById('bk-watts');
+  if (!elW) return;
+  const w = Math.max(parseFloat(elW.value) || 0, 0);
+  const ampsRaw = document.getElementById('bk-amps').value;
+  const volts = parseFloat(document.getElementById('bk-volts').value) || 240;
+  const continuous = document.getElementById('bk-type').value === 'continuous';
+  const loadAmps = ampsRaw !== '' ? Math.max(parseFloat(ampsRaw) || 0, 0) : (volts > 0 ? w / volts : 0);
+  const required = continuous ? loadAmps * 1.25 : loadAmps;
+  const standard = [10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400, 450, 500, 600, 700, 800, 1000, 1200, 1600, 2000, 2500, 3000, 4000, 5000, 6000];
+  let breaker = null;
+  for (const s of standard) { if (s >= required - 1e-9) { breaker = s; break; } }
+  const wireMap = { 10: '14 AWG', 15: '14 AWG', 20: '12 AWG', 25: '10 AWG', 30: '10 AWG', 35: '8 AWG', 40: '8 AWG', 45: '8 AWG', 50: '8 AWG', 60: '6 AWG', 70: '4 AWG', 80: '4 AWG', 90: '3 AWG', 100: '3 AWG' };
+  const wire = breaker !== null && wireMap[breaker] ? wireMap[breaker] + ' copper' : 'size wire from NEC Table 310.16';
+  const fmt = (n, d) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  document.getElementById('bk-result-n').textContent = breaker === null ? '—' : breaker;
+  document.getElementById('bk-result-eq').textContent = breaker === null
+    ? fmt(loadAmps, 1) + 'A load exceeds the largest standard rating — engineered design required'
+    : fmt(loadAmps, 1) + 'A load' + (continuous ? ' × 1.25' : '') + ' = ' + fmt(required, 1) + 'A minimum → ' + breaker + 'A standard · ' + wire;
+  document.getElementById('bk-formula').textContent = (ampsRaw !== '' ? fmt(loadAmps, 1) + 'A entered' : fmt(w, 0) + 'W ÷ ' + volts + 'V = ' + fmt(loadAmps, 1) + 'A')
+    + (continuous ? ' · ' + fmt(loadAmps, 1) + ' × 1.25 = ' + fmt(required, 1) + 'A' : ' · noncontinuous, no 125% factor')
+    + (breaker === null ? '' : ' → next standard size ' + breaker + 'A');
+}
+
+/* ── KWH ── */
+function calcKwh() {
+  const elW = document.getElementById('kwh-watts');
+  if (!elW) return;
+  const w = Math.max(parseFloat(elW.value) || 0, 0);
+  const hours = Math.max(parseFloat(document.getElementById('kwh-hours').value) || 0, 0);
+  const days = Math.max(parseFloat(document.getElementById('kwh-days').value) || 0, 0);
+  const priceRaw = document.getElementById('kwh-price').value;
+  const price = priceRaw === '' ? null : Math.max(parseFloat(priceRaw) || 0, 0);
+  const perDay = w * hours / 1000, total = perDay * days;
+  const fmt = (n, d) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  document.getElementById('kwh-result-n').textContent = fmt(perDay, 2);
+  let eq = fmt(w, 0) + 'W × ' + hours + ' h = ' + fmt(perDay, 2) + ' kWh/day · ' + fmt(total, 2) + ' kWh in ' + days + ' days';
+  if (price !== null) eq += ' · cost ' + fmt(total * price, 2) + ' at ' + price + '/kWh';
+  document.getElementById('kwh-result-eq').textContent = eq;
+  document.getElementById('kwh-formula').textContent = fmt(w, 0) + ' × ' + hours + ' ÷ 1,000 = ' + fmt(perDay, 2) + ' kWh/day';
+  const ah = Math.max(parseFloat(document.getElementById('kwh-ah').value) || 0, 0);
+  const bv = Math.max(parseFloat(document.getElementById('kwh-bvolts').value) || 0, 0);
+  const battKwh = ah * bv / 1000;
+  document.getElementById('kwh-ah-result-n').textContent = fmt(battKwh, 2);
+  document.getElementById('kwh-ah-result-eq').textContent = fmt(ah, 0) + 'Ah × ' + bv + 'V = ' + fmt(ah * bv, 0) + 'Wh = ' + fmt(battKwh, 2) + ' kWh nominal';
+}
+
 /* ── ELECTRICAL ── */
 function calcElec() {
   const elWatts = document.getElementById('e-watts');
@@ -481,6 +529,8 @@ window.addEventListener('DOMContentLoaded', () => {
   if (document.getElementById('au-amps')) calcAmpsUnits();
   if (document.getElementById('sh-watts')) calcSpaceHeater();
   if (document.getElementById('ap-watts')) calcAppliance();
+  if (document.getElementById('bk-watts')) calcBreaker();
+  if (document.getElementById('kwh-watts')) calcKwh();
   if (document.getElementById('vd-len')) calcVD();
   if (document.getElementById('t-from')) calcTemp();
   if (document.getElementById('tr-from')) calcTorque();
