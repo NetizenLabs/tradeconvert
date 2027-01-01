@@ -1,10 +1,10 @@
 ---
 layout: base.njk
-title: "Stair Riser & Stringer Layout Calculator | TradeConvert"
-description: "Stair stringer calculator: riser height, tread run, stringer board length and angle, checked against IRC limits (7.75-inch max rise, 10-inch min tread). Railing and baluster spacing included."
-keywords: "stair calculator, stair stringer calculator, stair riser calculator, stair stringer calculations, rise and run stairs, stair stringer code, stair tread calculator, stairs rise and run, stair angle formula"
-og_title: "Stair Calculator | Rise, Run & Stringer Layout Estimator | TradeConvert"
-og_description: "Calculate professional stair risers, treads, stringer length, and incline angle. Based on IRC stair building codes. Instantly computes precise run adjustments."
+title: "Stair Calculator — Stringer, Railing & L-Shaped Layout | TradeConvert"
+description: "Stair calculator for risers, treads and stringer length, with railing and baluster spacing rules and the L-shaped (two-flight landing) layout method, checked against IRC limits."
+keywords: "stair calculator, stair stringer calculator, stair railing calculator, l shaped stair calculator, stair riser calculator, stair stringer calculations, rise and run stairs, stair stringer code, stair tread calculator, stairs rise and run, stair angle formula"
+og_title: "Stair Calculator — Stringer, Railing & L-Shaped Layout | TradeConvert"
+og_description: "Calculate stair risers, treads, stringer length and incline angle, with railing spacing rules and the L-shaped two-flight landing method. Based on IRC stair building codes."
 breadcrumbs:
   - name: Building
   - name: Stair
@@ -18,7 +18,7 @@ breadcrumbs:
 "applicationCategory": "BusinessApplication",
 "operatingSystem": "Web Browser",
 "url": "https://tradeconvert.pro/stair/",
-"description": "Professional stair riser, tread, stringer length, and incline angle calculator.",
+"description": "Stair riser, tread, stringer length and incline angle calculator, with railing spacing rules and L-shaped stair layout method.",
 "offers": {
   "@type": "Offer",
   "price": "0",
@@ -89,8 +89,8 @@ breadcrumbs:
 
 <main class="site-wrapper">
     <div class="page-hero">
-      <h1>Stair Calculator — Riser, Tread &amp; Stringer Estimator</h1>
-      <p class="hero-desc">Determine stair layouts automatically. Enter total vertical rise to calculate perfect tread counts, exact riser heights, total run, stringer length, and incline angles.</p>
+      <h1>Stair Calculator — Stringer, Railing &amp; L-Shaped Stairs</h1>
+      <p class="hero-desc">Enter total vertical rise to calculate tread counts, exact riser heights, total run, stringer length and incline angle — plus the railing spacing rules and the L-shaped two-flight landing method below.</p>
     </div>
 
     <div class="answer-capsule">
@@ -241,11 +241,20 @@ breadcrumbs:
 
           <h2>Railing Calculations: Guard Height and Baluster Spacing</h2>
           <p>Residential guards must be at least <strong>36 inches high</strong> (IRC R312.1.2), handrails sit <strong>34–38 inches</strong> above the tread nosings, and baluster openings must reject a <strong>4-inch sphere</strong> (IRC R312.1.3) — so no gap between balusters may exceed 4 inches. Baluster count for a straight rail: keep adding balusters until (rail length − balusters × baluster width) ÷ (balusters + 1) is 4 inches or less.</p>
+          <p>For the full layout sequence — measuring the clear opening, equalizing end gaps and marking centers — see the <a href="/blog/baluster-spacing-layout-guide/">baluster spacing layout guide</a>, or run the numbers in the <a href="/baluster-spacing-calculator/">baluster spacing calculator</a>.</p>
           <p><strong>Worked example:</strong> a 10 ft (120 in) rail with 1.5-inch balusters needs <strong>22 balusters</strong>. Check: (120 − 22 × 1.5) ÷ 23 gaps = 3.78 inches per gap, under the 4-inch limit. With 21 balusters the gap is 4.02 inches — just over. On a sloped stair rail, measure the rail length along the slope and space balusters so the horizontal opening still rejects the 4-inch sphere.</p>
+
+          <h2>L-Shaped Stair Calculator Method: Two Flights and a Landing</h2>
+          <p>An L-shaped stair is two straight flights joined by a landing, so you calculate it flight by flight — there is no separate L-shaped formula. First fix the riser count for the <strong>whole</strong> stair from the total rise, exactly as the calculator above does, so every riser in both flights is the same height. Then split those risers between the lower and upper flights; the landing takes the place of one tread surface between them. Run the calculator once per flight, entering that flight's rise (its riser count × the exact riser height), to get each flight's tread count, run and stringer length. Size the landing at least as wide as the stair and at least 36 inches deep in the direction of travel (IRC R311.7.6).</p>
+          <p><strong>Worked example:</strong> a 108-inch total rise at a 7.2-inch target riser gives 15 risers of exactly 7.2 inches. Split them 8 risers in the lower flight and 7 in the upper: the lower flight has 7 treads plus the landing, the upper flight 6 treads plus the upper floor. At a 10-inch tread depth the lower run is 70 inches and the upper run 60 inches; with a 36-inch-wide stair and a 36 × 36 inch landing, the L-shaped footprint is about 106 inches along the lower leg (70 + 36) and 96 inches along the upper leg (60 + 36). Each flight gets its own stringers, cut to that flight's rise and run.</p>
 
           <h2>Frequently asked questions</h2>
           <h3>How do I calculate stair stringer length?</h3>
           <p>Stringer length is the hypotenuse of total rise and total run: √(rise² + run²). Add about 14 inches before ordering the 2x12 board so the notched corners can be cut from full stock — this calculator reports both the raw length and the board length to buy.</p>
+          <h3>How do I calculate an L-shaped staircase?</h3>
+          <p>Fix the riser count and exact riser height from the total rise first, split the risers between the two flights with the landing replacing one tread surface, then run the calculator once per flight using that flight's rise. The landing must be at least as wide as the stair and at least 36 inches deep in the direction of travel.</p>
+          <h3>How high should a stair railing be, and how far apart can balusters be?</h3>
+          <p>Residential guards must be at least 36 inches high, handrails sit 34–38 inches above the tread nosings, and baluster openings must reject a 4-inch sphere — no gap over 4 inches. See the <a href="/blog/baluster-spacing-layout-guide/">baluster spacing layout guide</a> for the marking-out sequence.</p>
           <h3>What are the IRC stair limits?</h3>
           <p>Maximum riser height 7.75 inches, minimum tread depth 10 inches, minimum headroom 6 ft 8 in, guard height at least 36 inches, and baluster openings that reject a 4-inch sphere.</p>
         </div>
@@ -276,7 +285,7 @@ breadcrumbs:
         </div>
       </aside>
     </div>
-  <section class="prose" style="margin-top:24px"><p>Spacing guard balusters? Use the <a href="/baluster-spacing-calculator/">baluster spacing calculator</a> (IRC 4-inch sphere rule).</p></section>
+  <section class="prose" style="margin-top:24px"><p>Spacing guard balusters? Use the <a href="/baluster-spacing-calculator/">baluster spacing calculator</a> (IRC 4-inch sphere rule), then follow the <a href="/blog/baluster-spacing-layout-guide/">baluster spacing layout guide</a> to mark them out without a wide end gap.</p></section>
 </main>
 
   
