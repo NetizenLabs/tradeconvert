@@ -36,6 +36,7 @@ TradeConvert is a high-precision reference suite designed for contractors, elect
 - **Tons to Cubic Yards**: `/tons-to-cubic-yards` (tons↔yd³ by material density; 1 ton gravel = 0.71 yd³)
 - **Baluster Spacing**: `/baluster-spacing-calculator` (count/gap/on-center, IRC 4-inch sphere rule)
 - **Fence Calculator**: `/fence-calculator` (posts, panels/pickets, rails, post concrete)
+- **Shingle Calculator**: `/roofing` (roof shingles calculator: squares, bundles, roof pitch slope factors, underlayment; 1 square = 100 ft², 3 bundles per square)
 - **Space Heater Electricity**: `/space-heater-electricity-use` (750/1500W presets, kWh per hour/day/month; 1500W = 1.5 units/hour)
 - **Appliance Electricity Chart**: `/appliance-electricity-chart` (typical assumed watts, kWh/month, central AC, cooler vs AC)
 - **Breaker Size Calculator**: `/breaker-size-calculator` (watts/amps + voltage, NEC 210.20 continuous 125% rule, standard sizes + wire pairing; 7200W EV at 240V = 40A breaker)

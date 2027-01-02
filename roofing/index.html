@@ -1,10 +1,10 @@
 ---
 layout: base.njk
-title: "Roofing Material Calculator — Squares, Bundles & Underlayment | TradeConvert"
-description: "1 roofing square = 100 sq ft, 3 bundles per square. A 30×24 ft roof at 4/12 pitch: 877 ft², 8.77 squares, buy 29 bundles. Roofing squares, bundles and waste."
-keywords: "roofing material calculator, roofing calculator, shingles calculator square feet, roof square foot calculator, roof square footage calculator, shingle estimate calculator, shingle square footage calculator, roofing shingle estimator, roof pitch slope factor, roof area calculation"
-og_title: "Roof Shingle Estimator — Squares & Bundles | TradeConvert"
-og_description: "1 square = 100 sq ft, 3 bundles per square. 30×24 ft roof at 4/12 pitch: 877 ft², 8.77 squares, 29 bundles. Roof area, squares, bundles and underlayment."
+title: "Shingle Calculator — Squares, Bundles & Roof Area | TradeConvert"
+description: "Shingle calculator and roofing material calculator: 1 square of shingles = 100 sq ft, 3 bundles per square. A 30×24 ft roof at 4/12 pitch: 877 ft², 8.77 squares, buy 29 bundles."
+keywords: "shingle calculator, roof shingles calculator, roof shingle calculator, roof shingle estimator, shingles calculator, square of shingles calculator, asphalt shingle calculator, roofing material calculator, roof pitch calculator, roof area calculator"
+og_title: "Shingle Calculator — Squares, Bundles & Roof Area | TradeConvert"
+og_description: "Roof shingles calculator: 1 square of shingles = 100 sq ft, 3 bundles per square. 30×24 ft roof at 4/12 pitch: 877 ft², 8.77 squares, 29 bundles, plus underlayment."
 breadcrumbs:
   - name: Building
   - name: Roofing
@@ -14,11 +14,11 @@ breadcrumbs:
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "TradeConvert Roofing Shingle & Square Calculator",
+  "name": "TradeConvert Shingle Calculator",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web Browser",
   "url": "https://tradeconvert.pro/roofing/",
-  "description": "Roofing calculator: roof surface area from footprint and pitch, roofing squares, shingle bundles with waste allowance, underlayment rolls, starter and ridge cap estimate, and a pitch multiplier reference table.",
+  "description": "Shingle calculator and roofing material calculator: roof surface area from footprint and pitch, roofing squares, shingle bundles with waste allowance, underlayment rolls, starter and ridge cap estimate, and a pitch multiplier reference table.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "featureList": "Roof area from footprint and pitch, roofing squares, shingle bundles with waste allowance, underlayment rolls for synthetic and felt, starter and ridge cap estimate, pitch multiplier table"
 }
@@ -28,6 +28,11 @@ breadcrumbs:
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does this roof shingle estimator work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Enter the building length, width, roof pitch, overhang and waste allowance. The shingle calculator adds the overhangs, applies the pitch slope factor to get sloped roof area, divides by 100 for squares, then multiplies by 3 bundles per square for standard asphalt shingles and rounds up." }
+    },
     {
       "@type": "Question",
       "name": "How many bundles of shingles are in a square?",
@@ -72,10 +77,10 @@ breadcrumbs:
   "@type": "WebPage",
   "@id": "https://tradeconvert.pro/roofing/",
   "url": "https://tradeconvert.pro/roofing/",
-  "name": "Roofing Shingle & Square Calculator | TradeConvert",
+  "name": "Shingle Calculator — Squares, Bundles & Roof Area | TradeConvert",
   "description": "Calculate roofing squares and shingle bundles based on roof length, width, and pitch rise-to-run slope multipliers. Includes starter strip math.",
   "inLanguage": "en",
-  "dateModified": "2026-12-06"
+  "dateModified": "2027-01-02"
 }
 </script>
 
@@ -238,8 +243,8 @@ breadcrumbs:
 
 <header class="tcs-head">
   <p class="tcs-eyebrow">TradeConvert · Building · Roofing</p>
-  <h1 class="tcs-h1">Roofing Material Calculator — Shingles, Squares &amp; Bundles</h1>
-  <p class="tcs-lede">Turn a building's footprint and roof pitch into an order-ready list: roof area, squares, shingle bundles with waste, underlayment rolls, starter and ridge cap, and nails.</p>
+  <h1 class="tcs-h1">Shingle Calculator — Squares, Bundles &amp; Roof Area</h1>
+  <p class="tcs-lede">This roof shingles calculator turns a building's footprint and roof pitch into an order-ready list: roof area, squares, shingle bundles with waste, underlayment rolls, starter and ridge cap, and nails. Use it as an asphalt shingle calculator and roof shingle estimator — one square of shingles covers 100 ft².</p>
   <div class="tcs-themes" role="group" aria-label="Page theme">
     <span class="tcs-themes-label">Theme</span>
     <button type="button" class="tcs-theme-btn" data-tcs-theme="ember" aria-pressed="true"><span class="tcs-swatch" style="background:linear-gradient(135deg,#232323 50%,#C75B2A 50%)"></span>Charcoal &amp; Orange</button>
@@ -269,7 +274,7 @@ breadcrumbs:
   </div>
 </section>
 
-<section class="tcs-tool" aria-label="Roofing shingle calculator">
+<section class="tcs-tool" aria-label="Shingle calculator">
   <div class="tcs-panel">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
       <div>
@@ -414,7 +419,8 @@ breadcrumbs:
 </section>
 
 <section aria-labelledby="tcs-pitch">
-  <h2 id="tcs-pitch">Roof pitch multiplier table</h2>
+  <h2 id="tcs-pitch">Roof pitch calculator — multiplier table</h2>
+  <p>Use this roof pitch calculator table to convert footprint to sloped roof area before counting squares and bundles: multiply the footprint (with overhangs) by the slope factor for your pitch.</p>
   <div class="tcs-table-wrap">
     <table class="tcs-table">
       <caption>Slope factors — multiply the footprint (with overhangs) by the factor to get the sloped roof area<small>Checked Dec 2026 · Every factor is √(1 + (rise ÷ 12)²); every angle is atan(rise ÷ 12). Owens Corning's published factors agree to three decimals.</small></caption>
@@ -534,8 +540,9 @@ breadcrumbs:
 </section>
 
 <section aria-labelledby="tcs-faq">
-  <h2 id="tcs-faq">Roofing shingles — frequently asked questions</h2>
+  <h2 id="tcs-faq">Shingle calculator — frequently asked questions</h2>
   <div class="tcs-faq">
+    <details class="tcs-faq-item"><summary>How does this roof shingle estimator work?</summary><p>Enter the building length, width, roof pitch, overhang and waste allowance. The shingle calculator adds the overhangs, applies the pitch slope factor to get sloped roof area, divides by 100 for squares, then multiplies by 3 bundles per square for standard asphalt shingles and rounds up.</p></details>
     <details class="tcs-faq-item"><summary>How many bundles of shingles are in a square?</summary><p>Three, for standard 3-tab and most architectural (laminated) asphalt shingles — each bundle covers about 33.3 square feet, and a square is 100 square feet of roof. Heavier designer lines run 4 or even 5 bundles per square, so check the wrapper on the shingle you actually buy. One common line, Owens Corning Duration, covers 98.4 square feet per square — a 1.6% shortfall the waste allowance absorbs.</p></details>
     <details class="tcs-faq-item"><summary>How many bundles of shingles do I need for a 30×24 ft roof at 4/12 pitch?</summary><p>29 bundles. A 30 by 24 ft building with 12 inch overhangs has 832 square feet of footprint; the 4/12 slope factor of 1.0541 makes it 877 square feet of roof, or 8.77 squares. With a 10% waste allowance that is 965 square feet to cover, and 965 divided by 33.3 square feet per bundle is 28.94 — round up to 29 bundles.</p></details>
     <details class="tcs-faq-item"><summary>What is a roofing square?</summary><p>A roofing square is 100 square feet of roof surface — a 10 by 10 ft patch. Roofing materials are priced and sold by the square: a 2,000 square foot roof is 20 squares, or 60 bundles of standard shingles before waste.</p></details>
